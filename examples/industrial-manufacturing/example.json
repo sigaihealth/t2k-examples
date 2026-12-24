@@ -1,0 +1,100 @@
+{
+  "title": "Industrial manufacturing — trace inspection evidence to its machine",
+  "data": "data.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": false,
+  "queries": [
+    {
+      "file": "question.rq",
+      "expected": [
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w1",
+          "evidence": "https://example.org/t2k/story/manufacturing/e1",
+          "id": "I-001",
+          "disposition": "pass",
+          "anchor": "inspection-v1#row-1",
+          "observed": "2026-12-01T10:00:00Z"
+        },
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w2",
+          "evidence": "https://example.org/t2k/story/manufacturing/e2",
+          "id": "I-002",
+          "disposition": "fail",
+          "anchor": "inspection-v1#row-2",
+          "observed": "2026-12-01T10:05:00Z"
+        },
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w3"
+        },
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w4",
+          "evidence": "https://example.org/t2k/story/manufacturing/e4",
+          "id": "I-004",
+          "disposition": "pass",
+          "anchor": "inspection-v1#row-4",
+          "observed": "2026-12-01T10:15:00Z"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w1",
+          "evidence": "https://example.org/t2k/story/manufacturing/e1",
+          "id": "I-001",
+          "disposition": "pass",
+          "anchor": "inspection-v1#row-1",
+          "observed": "2026-12-01T10:00:00Z"
+        },
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w2",
+          "evidence": "https://example.org/t2k/story/manufacturing/e2",
+          "id": "I-002",
+          "disposition": "fail",
+          "anchor": "inspection-v1#row-2",
+          "observed": "2026-12-01T10:05:00Z"
+        },
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w3"
+        },
+        {
+          "weld": "https://example.org/t2k/story/manufacturing/w4",
+          "evidence": "https://example.org/t2k/story/manufacturing/e4",
+          "id": "I-004",
+          "disposition": "pass",
+          "anchor": "inspection-v1#row-4",
+          "observed": "2026-12-01T10:15:00Z"
+        }
+      ]
+    },
+    {
+      "file": "duplicate-ids.rq",
+      "expected": [
+        {
+          "id": "I-004",
+          "recordCount": "2"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "id": "I-004",
+          "recordCount": "2"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "https://example.org/t2k/story/manufacturing/e1",
+      "p": "https://example.org/t2k/story/manufacturing/inspectedMachine",
+      "o": "https://example.org/t2k/story/manufacturing/machineA"
+    },
+    "remove": {
+      "s": "https://example.org/t2k/story/manufacturing/e1",
+      "p": "https://example.org/t2k/story/manufacturing/forOperation",
+      "o": "https://example.org/t2k/story/manufacturing/w1"
+    }
+  },
+  "expectedViolationCount": 1,
+  "expectedAfterViolationCount": 2,
+  "expectedAfterConforms": false
+}

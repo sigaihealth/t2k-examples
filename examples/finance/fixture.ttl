@@ -1,0 +1,87 @@
+@prefix ex: <https://example.org/t2k/finance-story/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/t2k/finance-story/fictional/position/POS-1> a ex:FictionalPosition ;
+    ex:amount 1200000 ;
+    ex:asOf "2026-12-23"^^xsd:date ;
+    ex:assumedCounterpartyCik "0000320193" ;
+    ex:currency "USD" ;
+    ex:observation <https://example.org/t2k/finance-story/fictional/observation/fictional-desk-ledger/1>,
+        <https://example.org/t2k/finance-story/fictional/observation/fictional-risk-feed/2> ;
+    ex:positionId "POS-1" .
+
+<https://example.org/t2k/finance-story/fictional/position/POS-2> a ex:FictionalPosition ;
+    ex:amount 800000 ;
+    ex:asOf "2026-12-23"^^xsd:date ;
+    ex:assumedCounterpartyCik "0000320193" ;
+    ex:currency "USD" ;
+    ex:observation <https://example.org/t2k/finance-story/fictional/observation/fictional-desk-ledger/3> ;
+    ex:positionId "POS-2" .
+
+<https://example.org/t2k/finance-story/public/filer/0000320193> a ex:PublicFiler ;
+    ex:accession "0000320193-26-000026" ;
+    ex:checkedUtc "2026-12-24"^^xsd:date ;
+    ex:cik "0000320193" ;
+    ex:filed "2026-11-03"^^xsd:date ;
+    ex:legalName "Apple Inc." ;
+    ex:reportPeriodEnd "2026-09-26"^^xsd:date ;
+    ex:reportedFact <https://example.org/t2k/finance-story/public/fact/1>,
+        <https://example.org/t2k/finance-story/public/fact/2>,
+        <https://example.org/t2k/finance-story/public/fact/3> ;
+    ex:source <https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html> ;
+    ex:ticker "AAPL" .
+
+<https://example.org/t2k/finance-story/fictional/observation/fictional-desk-ledger/1> a ex:FictionalObservation ;
+    ex:amount 1200000 ;
+    ex:asOf "2026-12-23"^^xsd:date ;
+    ex:assumedCounterpartyCik "0000320193" ;
+    ex:currency "USD" ;
+    ex:displayName "Apple Inc." ;
+    ex:positionId "POS-1" ;
+    ex:row "1" ;
+    ex:source "fictional-desk-ledger" .
+
+<https://example.org/t2k/finance-story/fictional/observation/fictional-desk-ledger/3> a ex:FictionalObservation ;
+    ex:amount 800000 ;
+    ex:asOf "2026-12-23"^^xsd:date ;
+    ex:assumedCounterpartyCik "0000320193" ;
+    ex:currency "USD" ;
+    ex:displayName "Apple Inc" ;
+    ex:positionId "POS-2" ;
+    ex:row "3" ;
+    ex:source "fictional-desk-ledger" .
+
+<https://example.org/t2k/finance-story/fictional/observation/fictional-risk-feed/2> a ex:FictionalObservation ;
+    ex:amount 1200000 ;
+    ex:asOf "2026-12-23"^^xsd:date ;
+    ex:assumedCounterpartyCik "0000320193" ;
+    ex:currency "USD" ;
+    ex:displayName "AAPL" ;
+    ex:positionId "POS-1" ;
+    ex:row "2" ;
+    ex:source "fictional-risk-feed" .
+
+<https://example.org/t2k/finance-story/public/fact/1> a ex:PublicReportedFact ;
+    ex:asOf "2026-09-26"^^xsd:date ;
+    ex:concept "Total assets" ;
+    ex:locator "Consolidated Balance Sheets / Total assets / FY2026 column" ;
+    ex:source <https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm> ;
+    ex:unit "USD millions" ;
+    ex:value 404548 .
+
+<https://example.org/t2k/finance-story/public/fact/2> a ex:PublicReportedFact ;
+    ex:asOf "2025-09-27"^^xsd:date ;
+    ex:concept "Total assets" ;
+    ex:locator "Consolidated Balance Sheets / Total assets / FY2025 column" ;
+    ex:source <https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm> ;
+    ex:unit "USD millions" ;
+    ex:value 359241 .
+
+<https://example.org/t2k/finance-story/public/fact/3> a ex:PublicReportedFact ;
+    ex:concept "Total net sales" ;
+    ex:locator "MD&A / Products and Services Performance / Total net sales / FY2026 column" ;
+    ex:periodEnd "2026-09-26"^^xsd:date ;
+    ex:source <https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm> ;
+    ex:unit "USD millions" ;
+    ex:value 478834 .
+

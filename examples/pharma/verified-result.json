@@ -1,0 +1,21 @@
+{
+  "classification": "Actual selected NDC fields; fictional conflict only in test copy. No IDMP-O conformance or clinical decision.",
+  "sourceSha256": "ef278010d84724f6086461d9e55cdb75abf2552ccaf57e9e6aa97e3d577bfc3a",
+  "assertedTriples": 47,
+  "shaclAndSparql": {
+    "status": "complete",
+    "value": {
+      "distinctListings": 2,
+      "distinctPackages": 4
+    }
+  },
+  "fictionalConflict": {
+    "status": "needs_review",
+    "value": null
+  },
+  "missingStrength": {
+    "status": "needs_review",
+    "value": null
+  },
+  "editedProjectionRejected": true
+}

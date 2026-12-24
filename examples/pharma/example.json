@@ -1,0 +1,30 @@
+{
+  "title": "Pharma: exact public listing reconciliation",
+  "data": "fixture.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": true,
+  "queries": [
+    {
+      "file": "question.rq",
+      "expected": [
+        {
+          "listingCount": "2",
+          "packageCount": "4"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "https://example.org/t2k/pharma-story/package/50580-496-60",
+      "p": "https://example.org/t2k/pharma-story/listedIngredientOfPackage",
+      "o": "https://example.org/t2k/pharma-story/ingredient/362O9ITL9D"
+    },
+    "remove": {
+      "s": "https://example.org/t2k/pharma-story/listing/50580-496_52cd19e4-a4b4-ecee-e063-6394a90ac33b",
+      "p": "https://example.org/t2k/pharma-story/package",
+      "o": "https://example.org/t2k/pharma-story/package/50580-496-60"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+# Pharma: same medicine name, different listing identities
+
+A small public-data example, not a clinical or regulatory system. Two selected
+openFDA NDC API listings observed 2026-12-24 UTC (dataset update 2026-12-23)
+share a brand, ingredient, strength and UNII/RxCUIs, but have different NDC
+and SPL identity and dosage form.
+
+| Product NDC | Dosage form | Listed ingredient/strength | Distinct package NDCs |
+|---|---|---|---|
+| 50580-496 | TABLET | acetaminophen, 325 mg/1 | 50580-496-60, 50580-496-98 |
+| 50580-458 | TABLET, FILM COATED | acetaminophen, 325 mg/1 | 50580-458-11, 50580-458-50 |
+
+## Run
+
+From the repository root:
+
+```sh
+npm ci
+npm run example -- pharma
+```
+
+The shared runner validates local shapes and executes the declared SPARQL queries. The stable published Core
+`@t2kai/core@0.10.0` computes and replays bounded OWL lineage for the local
+ontology and exact RDF graph. No model, database or FDA login is required.
+
+Independently run the source projection, SHACL validation and SPARQL:
+
+```sh
+cd examples/pharma
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python verify.py
+node check.mjs
+```
+
+Expected: 47 asserted source triples, two distinct listing identities and
+four package NDCs. Source SHA and reconstructed projection must match the
+checked snapshot. Local SHACL checks fail for a fictional catalog conflict
+or missing strength; no count when nonconformant.
+
+## T2K Core inference
+
+The original local OWL chain in `ontology.ttl` expresses a package's listed
+ingredient by traversing the inverse of the listing→package link followed by
+listing→ingredient. The published Core derives
+`package/50580-496-60 listedIngredientOfPackage ingredient/362O9ITL9D`
+from the actual two listing assertions (neither derived relation is
+asserted). Removing the listing→package statement from a test copy removes
+this conclusion; replay using the altered graph fails. This is evidence
+of a listed relationship, not ingredient authenticity, clinical equivalence,
+complete FDA data or verification of regulatory approval.
+
+The SHACL/SPARQL questions use the asserted source projection independently;
+the Core proof attaches a meaningful relation but does not itself perform
+the whole reconciliation, establish coverage or execute SHACL.
+
+## Source rights and limits
+
+- [openFDA NDC 50580-496](https://api.fda.gov/drug/ndc.json?search=product_ndc:%2250580-496%22&limit=1) and [50580-458](https://api.fda.gov/drug/ndc.json?search=product_ndc:%2250580-458%22&limit=1), exact selected fields, SPL versions, response digests and dates in `case-data.json`. Data provided by the U.S. Food and Drug Administration (open.fda.gov). [Usage/licensing](https://open.fda.gov/terms/) generally CC0 subject to exceptions and trademarks; selected factual fields only.
+- [NDC disclaimer](https://open.fda.gov/apis/drug/ndc/): listing does not imply FDA verification, approval, coverage or treatment recommendation. Brand/reference names identify public records only; no logo, endorsement or affiliation.
+- [Pistoia Alliance IDMP-O 1.5.0](https://github.com/Pistoia-Alliance-Inc/Pistoia-Alliance-Ontologies/blob/d867ac225db42a3c89116c19dfe9f4a3a261d447/IDMP-O/1.5.0/IdentificationOfMedicinalProductsOntology.rdf) is a linked public MIT reference, not copied or imported. All local ontology terms, axioms, shapes and queries are independently authored for this narrow fixture, not ISO IDMP or OWL 2 profile conformance.
+- The mismatch test is explicitly invented; never redistributed as an FDA or manufacturer assertion. No real patient data, manufacturing-site identity, clinical advice, or automatic product-master writeback.
+- Further details and evidence links are in `story.md`.

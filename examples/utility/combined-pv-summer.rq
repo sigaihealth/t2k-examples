@@ -1,0 +1,1 @@
+PREFIX s: <https://example.org/t2k/energy-story/> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT ?mw ?estimate WHERE { s:pv-all prov:wasDerivedFrom <https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html> ; s:referenceYear 2025 ; s:facilityScope "Utility and Small Scale" ; s:capacityUnit "MW" ; s:netSummerMw ?mw ; s:estimateStatus ?estimate . }

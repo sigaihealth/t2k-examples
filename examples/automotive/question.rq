@@ -1,0 +1,5 @@
+PREFIX ex: <https://t2k.ai/examples/automotive/>
+SELECT DISTINCT ?assembly ?lot WHERE {
+ ?assembly a ex:Assembly .
+ OPTIONAL { ?assembly ex:hasPart/ex:fromLot ?lot . }
+} ORDER BY ?assembly

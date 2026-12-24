@@ -1,0 +1,47 @@
+{
+  "checkedDate": "2026-12-23 Pacific / 2026-12-24 UTC",
+  "sources": [
+    {
+      "id": "bosch-sib-2020",
+      "citation": "Kalaycı et al., Semantic Integration of Bosch Manufacturing Data Using Virtual Knowledge Graphs, ISWC 2020, DOI 10.1007/978-3-030-62466-8_29 (Bosch research coauthors)",
+      "url": "https://www.inf.unibz.it/~calvanese/papers/guze-etal-ISWC-2020.pdf",
+      "locator": "sections 1, 4.1–4.2, printed pp. 465,474–476; 59 GB and 1,332,161 SMD rows, 13 queries all expressible",
+      "rights": "Springer copyrighted; factual paraphrases and source link only. No paper images, exact query IDs, ontology files or production data copied."
+    },
+    {
+      "id": "bosch-semcloud-2023",
+      "citation": "Zhou, Nikolov et al., Scaling Data Science Solutions with Semantics and Machine Learning: Bosch Case, ISWC 2023, DOI 10.1007/978-3-031-47243-5_21",
+      "url": "https://iswc2023.semanticweb.org/wp-content/uploads/2023/11/142660376.pdf#page=12",
+      "locator": "section 4.1: anonymized simulated data based on a German factory because real data NDA; 3 production lines, 46 machines, 389.42 GB, 3.1M spots",
+      "rights": "Factual paraphrase only, no data acquired. Do not claim real production data or T2K scale/performance."
+    },
+    {
+      "id": "rswo",
+      "citation": "Yahya et al., Semantic Modeling, Development and Evaluation for the Resistance Spot Welding Industry, IEEE Access 2023, RSWO 1.0.0",
+      "url": "https://w3id.org/def/mo-rswo",
+      "repo": "https://github.com/nsai-uio/RSWO/tree/f89a23cd47970bdce6ad4cbf58a9260bea35f4aa",
+      "pinnedCommit": "f89a23cd47970bdce6ad4cbf58a9260bea35f4aa",
+      "commitDate": "2023-02-02T12:41:04Z",
+      "file": "https://github.com/nsai-uio/RSWO/blob/f89a23cd47970bdce6ad4cbf58a9260bea35f4aa/rswo.owl",
+      "versionInfo": "1.0.0",
+      "rights": "Pinned OWL embeds CC BY 4.0 metadata, repository LICENSE GPL-3.0; conflicting indicators, artifact not redistributed/imported. Reference official URIs and facts only; no ontology content or endorsement implied."
+    },
+    {
+      "id": "uci-secom",
+      "citation": "McCann, M. & Johnston, A. (2008). SECOM [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C54305.",
+      "url": "https://archive.ics.uci.edu/dataset/179/secom",
+      "release": "Donated 2008-11-18, current official immutable downloaded archive bytes verified below",
+      "file": "https://archive.ics.uci.edu/static/public/179/secom.zip",
+      "sha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "rights": "Official dataset page permits reuse/adaptation with attribution. Raw archive not bundled; only derived aggregate secom-summary.json; official source URL and archived hash allow separate retrieval. Timestamp lexical values retained without claiming UTC. No Bosch association."
+    },
+    {
+      "id": "t2k-original",
+      "citation": "Original independent fictional fixture (2026-12-23)",
+      "file": "data.ttl",
+      "rights": "Authored in this task. Synthetic placeholders, no copied Bosch ontology or production rows. All outcome labels supplied, not predicted. No operational authorization."
+    }
+  ]
+}

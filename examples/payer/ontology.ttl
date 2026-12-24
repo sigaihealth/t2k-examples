@@ -1,0 +1,16 @@
+# Original bounded teaching ontology for this local source-selected graph only.
+# No HL7 axioms imported. No clinical, eligibility or adjudication entailments.
+@prefix story: <https://example.org/t2k/healthcare-story/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+story:PublishedExampleFinancialObservation a owl:Class .
+story:ReportedBenefitAllowance rdfs:subClassOf story:PublishedExampleFinancialObservation .
+story:ReportedClaimOutcome rdfs:subClassOf story:PublishedExampleFinancialObservation .
+
+# Precisely the inverse of the EXPLICIT provenance edge in this teaching
+# mapping: source document -> mapped observation. This does not assert
+# authorship, authority, truth, source completeness or payment entitlement.
+story:isSourceOfMappedObservation a owl:ObjectProperty ;
+  owl:inverseOf prov:wasDerivedFrom .

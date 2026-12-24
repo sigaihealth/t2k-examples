@@ -1,0 +1,8 @@
+@prefix t: <https://example.org/t2k/story/manufacturing/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# Original overlay over the synthetic data fixture, not an RSWO implementation.
+# A supplied inspection identifies the machine via the operation it describes.
+t:inspectedMachine a owl:ObjectProperty ;
+  rdfs:domain t:InspectionEvidence ; rdfs:range t:Machine ;
+  owl:propertyChainAxiom ( t:forOperation t:onMachine ) .

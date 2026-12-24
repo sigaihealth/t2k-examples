@@ -1,0 +1,82 @@
+{
+  "industry": "healthcare-payer",
+  "title": "A benefit limit is not a benefit balance",
+  "headline": "Know what the plan allowed. Know what you still don't know.",
+  "audience": "Benefits operations directors, payer integration architects, claims quality reviewers",
+  "status": "public-standard-informative-examples; local teaching mapping; not real member data or coverage advice",
+  "sources": [
+    {
+      "id": "fhir-r5-E2501",
+      "title": "HL7 FHIR R5 CoverageEligibilityResponse/E2501 informative example",
+      "version": "5.0.0",
+      "specPublicationDate": "2023-03-26",
+      "url": "https://hl7.org/fhir/R5/coverageeligibilityresponse-example-benefits.json.html",
+      "rawUrl": "https://hl7.org/fhir/R5/coverageeligibilityresponse-example-benefits.json",
+      "rdfUrl": "https://hl7.org/fhir/R5/coverageeligibilityresponse-example-benefits.ttl.html",
+      "rawSha256": "e6e355f7808d5bb543180459a13d26483a3a271eeb07e39c3a8ca173bdaf4af8",
+      "retrievedDateUtc": "2026-12-24",
+      "license": "CC0-1.0 specification; selected informative example facts",
+      "licenseUrl": "https://hl7.org/fhir/R5/license.html"
+    },
+    {
+      "id": "fhir-r5-R3500",
+      "title": "HL7 FHIR R5 ClaimResponse/R3500 informative example",
+      "version": "5.0.0",
+      "specPublicationDate": "2023-03-26",
+      "url": "https://hl7.org/fhir/R5/claimresponse-example.json.html",
+      "rawUrl": "https://hl7.org/fhir/R5/claimresponse-example.json",
+      "rdfUrl": "https://hl7.org/fhir/R5/claimresponse-example.ttl.html",
+      "rawSha256": "4b65b3df2cbc3a04570ae9647d2a16395a6ca35577b5d3692d9dad339b56b8eb",
+      "retrievedDateUtc": "2026-12-24",
+      "license": "CC0-1.0 specification; selected informative example facts",
+      "licenseUrl": "https://hl7.org/fhir/R5/license.html"
+    }
+  ],
+  "observations": {
+    "eligibilityExample": {
+      "source": "fhir-r5-E2501",
+      "resourceId": "E2501",
+      "resourceCreatedDate": "2014-08-16",
+      "exampleServiceDate": "2014-09-17",
+      "itemPointer": "/insurance/0/item/2",
+      "categorySystem": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+      "categoryCode": "F3",
+      "network": "in",
+      "unit": "individual",
+      "term": "annual",
+      "benefitType": "benefit",
+      "allowedMoney": {"value": "2000", "currency": "SAR", "pointer": "/insurance/0/item/2/benefit/0/allowedMoney"},
+      "usedMoney": null,
+      "usedMoneyStatus": "absent in cited example",
+      "benefitPeriodStatus": "not supplied in cited example; do not infer dates"
+    },
+    "claimExample": {
+      "source": "fhir-r5-R3500",
+      "resourceId": "R3500",
+      "resourceCreatedDate": "2014-08-16",
+      "paymentDate": "2014-08-31",
+      "submittedMoney": {"value": "135.57", "currency": "USD", "pointer": "/total/0/amount"},
+      "totalBenefitMoney": {"value": "90.47", "currency": "USD", "pointer": "/total/1/amount"},
+      "paymentMoney": {"value": "100.47", "currency": "USD", "pointer": "/payment/amount"},
+      "lineBenefitReason": {"system": "http://terminology.hl7.org/CodeSystem/adjudication-reason", "code": "ar002", "pointer": "/item/0/adjudication/3/reason/coding/0"},
+      "scope": "separate from E2501; no cross-example identity link"
+    }
+  },
+  "ontologyReferences": {
+    "namespace": "http://hl7.org/fhir/",
+    "classes": ["CoverageEligibilityResponse", "ClaimResponse", "Money"],
+    "relationshipNames": ["insurance", "item", "benefit", "allowed", "used", "value", "currency", "total", "payment"],
+    "coverageModel": "https://hl7.org/fhir/R5/coverageeligibilityresponse.html",
+    "claimsModel": "https://hl7.org/fhir/R5/claimresponse.html",
+    "localMapping": "authored derivative example; not an HL7 FHIR conformance profile"
+  },
+  "expected": [
+    {"question": "What allowance does the cited dental item report?", "status": "supported", "value": "2000 SAR", "scope": "in-network, annual, individual, F3; informative example only"},
+    {"question": "How much remains?", "status": "unknown", "value": null, "reason": "usage, full history and precise benefit-period evidence absent"},
+    {"question": "What is the separate claim example payment minus total benefit?", "status": "supported-observation", "value": "10.00 USD", "reason": "equal currency; reported field delta only; not overpayment or claim determination"}
+  ],
+  "counterexample": {"label": "Synthetic alternative; not published source", "fictionalUsedMoney": "600 SAR", "arithmeticRemainingIfAllScopeComplete": "1400 SAR", "authorized": false},
+  "architecture": ["HL7 FHIR API export and claim/remittance evidence", "Versioned source mapping and receipt", "RDF/OWL domain model", "SHACL required scope and typed amounts", "SPARQL lookup, deterministic replay and abstention", "Independent review / no activation"],
+  "cta": {"label": "Explore synthetic dental decision trace", "url": "https://studio.t2k.ai/workbench?sample=dental-v3&view=debugger"},
+  "authorization": "not_authorized"
+}

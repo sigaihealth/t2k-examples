@@ -1,0 +1,54 @@
+{
+  "title": "Healthcare payer: A benefit allowance is not a balance",
+  "data": "data.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": true,
+  "expectedAfterConforms": false,
+  "queries": [
+    {
+      "file": "reported-allowance.rq",
+      "expected": [
+        {
+          "allowed": "2000",
+          "currency": "SAR"
+        }
+      ],
+      "expectedAfter": []
+    },
+    {
+      "file": "remaining-unknown.rq",
+      "expected": [],
+      "expectedAfter": []
+    },
+    {
+      "file": "separate-claim-gap.rq",
+      "expected": [
+        {
+          "gap": "10",
+          "currency": "USD"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "gap": "10",
+          "currency": "USD"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "https://hl7.org/fhir/R5/coverageeligibilityresponse-example-benefits.json.html",
+      "p": "https://example.org/t2k/healthcare-story/isSourceOfMappedObservation",
+      "o": "https://example.org/t2k/healthcare-story/E2501-F3"
+    },
+    "remove": {
+      "s": "https://example.org/t2k/healthcare-story/E2501-F3",
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://hl7.org/fhir/R5/coverageeligibilityresponse-example-benefits.json.html"
+    }
+  },
+  "expectedViolationCount": 0,
+  "expectedAfterViolationCount": 1
+}

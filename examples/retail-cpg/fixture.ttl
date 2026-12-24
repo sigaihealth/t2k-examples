@@ -1,0 +1,12 @@
+@prefix ex: <https://t2k.ai/examples/retail/> .
+# Fictional local model. Not store data or an EPCIS-certified event.
+ex:storeA a ex:Store ; ex:acceptedReceipt ex:R1 .
+ex:storeB a ex:Store ; ex:acceptedReceipt ex:R2 .
+ex:storeC a ex:Store ; ex:acceptedReceipt ex:R3 .
+ex:storeD a ex:Store ; ex:acceptedReceipt ex:R4 .
+ex:R1 a ex:Receipt ; ex:product ex:P-42 ; ex:lot ex:L-7 ; ex:eventId "R1" .
+ex:R2 a ex:Receipt ; ex:product ex:P-42 ; ex:lot ex:L-7 ; ex:eventId "R2" .
+ex:R3 a ex:Receipt ; ex:product ex:P-42 ; ex:eventId "R3" .
+ex:R4 a ex:Receipt ; ex:product ex:P-42 ; ex:lot ex:L-8 ; ex:eventId "R4" .
+ex:delivery1 ex:referencesEvent ex:R1 .
+ex:retry1 ex:referencesEvent ex:R1 .

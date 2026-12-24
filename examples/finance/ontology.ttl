@@ -1,0 +1,7 @@
+@prefix ex: <https://example.org/t2k/finance-story/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Original local inverse: source observation -> normalized fictional position.
+# No assertion of real financial exposure or real obligor relationship.
+ex:observation a owl:ObjectProperty .
+ex:describesFictionalPosition a owl:ObjectProperty ; owl:inverseOf ex:observation .

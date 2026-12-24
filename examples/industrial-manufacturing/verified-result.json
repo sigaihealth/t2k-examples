@@ -1,0 +1,38 @@
+{
+  "asOf": "2026-12-01T12:00:00+00:00",
+  "kind": "synthetic-not-authorized",
+  "queryRows": 4,
+  "sha256": {
+    "data.ttl": "5d2595184320ea51b9217ab6c266e06603efca5fcf473cfaed6e72b7432e4ae1",
+    "question.rq": "2a611a238c7b8c5da9079f07d0dcae317748f4b301def4c518eacde3ae7a808e",
+    "shapes.ttl": "0b00a1aacf922ba298534576df7422b4c170f74467cb1ebda0e2b043e7ccab57"
+  },
+  "shaclConforms": false,
+  "states": {
+    "w1": {
+      "evidence": "https://example.org/t2k/story/manufacturing/e1",
+      "recordId": "I-001",
+      "sourceAnchor": "inspection-v1#row-1",
+      "state": "pass-record-supplied"
+    },
+    "w2": {
+      "evidence": "https://example.org/t2k/story/manufacturing/e2",
+      "recordId": "I-002",
+      "sourceAnchor": "inspection-v1#row-2",
+      "state": "fail-record-supplied"
+    },
+    "w3": {
+      "evidence": null,
+      "recordId": null,
+      "sourceAnchor": null,
+      "state": "unknown"
+    },
+    "w4": {
+      "evidence": "https://example.org/t2k/story/manufacturing/e4",
+      "recordId": "I-004",
+      "sourceAnchor": "inspection-v1#row-4",
+      "state": "unknown"
+    }
+  },
+  "triples": 62
+}

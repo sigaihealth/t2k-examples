@@ -1,0 +1,6 @@
+@prefix ex: <https://t2k.ai/examples/retail/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:ReceiptShape a sh:NodeShape ; sh:targetClass ex:Receipt ;
+ sh:property [ sh:path ex:product ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path ex:lot ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path ex:eventId ; sh:minCount 1 ; sh:maxCount 1 ] .

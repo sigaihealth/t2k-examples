@@ -1,0 +1,31 @@
+{
+  "classification": "Public company filing context plus entirely fictional exposure rows",
+  "publicEntity": {
+    "legalName": "Apple Inc.",
+    "cik": "0000320193",
+    "ticker": "AAPL",
+    "checkedUtc": "2026-12-24",
+    "filed": "2026-11-03",
+    "accession": "0000320193-26-000026",
+    "reportPeriodEnd": "2026-09-26",
+    "filingIndex": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+    "filingDocument": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "facts": [
+      {"concept":"Total assets","unit":"USD millions","asOf":"2026-09-26","value":404548,"locator":"Consolidated Balance Sheets / Total assets / FY2026 column"},
+      {"concept":"Total assets","unit":"USD millions","asOf":"2025-09-27","value":359241,"locator":"Consolidated Balance Sheets / Total assets / FY2025 column"},
+      {"concept":"Total net sales","unit":"USD millions","periodEnd":"2026-09-26","value":478834,"locator":"MD&A / Products and Services Performance / Total net sales / FY2026 column"}
+    ]
+  },
+  "fictionalScenario": {
+    "classification":"Invented gross exposure records, not Apple or bank authorizations, financial advice or actual balances",
+    "asOf":"2026-12-23",
+    "measure":"gross booked exposure in USD, no netting, collateral or FX",
+    "rows":[
+      {"source":"fictional-desk-ledger","row":"1","positionId":"POS-1","displayName":"Apple Inc.","cik":"0000320193","amount":1200000,"currency":"USD","asOf":"2026-12-23"},
+      {"source":"fictional-risk-feed","row":"2","positionId":"POS-1","displayName":"AAPL","cik":"0000320193","amount":1200000,"currency":"USD","asOf":"2026-12-23"},
+      {"source":"fictional-desk-ledger","row":"3","positionId":"POS-2","displayName":"Apple Inc","cik":"0000320193","amount":800000,"currency":"USD","asOf":"2026-12-23"}
+    ],
+    "conflict":{"source":"fictional-bad-feed","row":"4","positionId":"POS-1","displayName":"AAPL","cik":"0000320193","amount":1300000,"currency":"USD","asOf":"2026-12-23"}
+  },
+  "reusePolicy":"https://www.sec.gov/about/webmaster-frequently-asked-questions"
+}

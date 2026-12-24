@@ -1,0 +1,78 @@
+# Original local teaching graph; EIA observations are public aggregates.
+
+# Two asset metadata records below are fictional, no actual grid topology or operational attributes.
+
+@prefix story: <https://example.org/t2k/energy-story/> .
+@prefix cim: <http://iec.ch/TC57/CIM100#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+story:PublishedCapacityObservation a owl:Class .
+story:AssetMetadataRecord a owl:Class .
+story:sourceObjectId a owl:DatatypeProperty ; rdfs:seeAlso cim:IdentifiedObject.mRID .
+story:displayName a owl:DatatypeProperty ; rdfs:seeAlso cim:IdentifiedObject.name .
+
+story:pv-utility a story:PublishedCapacityObservation ;
+  prov:wasDerivedFrom <https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html> ;
+  story:sourceRow "Solar Photovoltaic" ;
+  story:facilityScope "Utility Scale" ;
+  story:referenceYear 2025 ;
+  story:sourceRelease "2026-10-21"^^xsd:date ;
+  story:capacityUnit "MW" ;
+  story:estimateStatus "reported" ;
+  story:nameplateMw 152894.7 ;
+  story:netSummerMw 151956.9 ;
+  story:netWinterMw 151206.0 ;
+  story:generatorCount 7999 .
+
+story:thermal-utility a story:PublishedCapacityObservation ;
+  prov:wasDerivedFrom <https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html> ;
+  story:sourceRow "Solar Thermal" ;
+  story:facilityScope "Utility Scale" ;
+  story:referenceYear 2025 ;
+  story:sourceRelease "2026-10-21"^^xsd:date ;
+  story:capacityUnit "MW" ;
+  story:estimateStatus "reported" ;
+  story:nameplateMw 1405.0 ;
+  story:netSummerMw 1392.0 ;
+  story:netWinterMw 1288.5 ;
+  story:generatorCount 12 .
+
+story:pv-small a story:PublishedCapacityObservation ;
+  prov:wasDerivedFrom <https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html> ;
+  story:sourceRow "Small Scale Photovoltaic" ;
+  story:facilityScope "Small Scale" ;
+  story:referenceYear 2025 ;
+  story:sourceRelease "2026-10-21"^^xsd:date ;
+  story:capacityUnit "MW" ;
+  story:estimateStatus "estimated" ;
+  story:netSummerMw 59088.5 .
+
+story:pv-all a story:PublishedCapacityObservation ;
+  prov:wasDerivedFrom <https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html> ;
+  story:sourceRow "Estimated Total Photovoltaic" ;
+  story:facilityScope "Utility and Small Scale" ;
+  story:referenceYear 2025 ;
+  story:sourceRelease "2026-10-21"^^xsd:date ;
+  story:capacityUnit "MW" ;
+  story:estimateStatus "estimated" ;
+  story:netSummerMw 211045.5 .
+
+story:solar-all a story:PublishedCapacityObservation ;
+  prov:wasDerivedFrom <https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html> ;
+  story:sourceRow "Estimated Total Solar" ;
+  story:facilityScope "Utility and Small Scale" ;
+  story:referenceYear 2025 ;
+  story:sourceRelease "2026-10-21"^^xsd:date ;
+  story:capacityUnit "MW" ;
+  story:estimateStatus "estimated" ;
+  story:netSummerMw 212437.5 .
+
+story:fictional-asset-1 a story:AssetMetadataRecord ;
+  story:sourceAuthority "example-register" ; story:sourceObjectId "b1ae9d8b-eaae-4a65-86a2-d7117d4342c2" ;
+  story:displayName "Solar North" ; story:exampleOnly true .
+
+story:fictional-asset-2 a story:AssetMetadataRecord ;
+  story:sourceAuthority "example-register" ; story:sourceObjectId "e6a04a41-cc93-4f68-9e12-e05b17955683" ;
+  story:displayName "Solar North" ; story:exampleOnly true .

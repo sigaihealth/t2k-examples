@@ -1,0 +1,9 @@
+@prefix ex: <https://t2k.ai/examples/retail/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Local teaching ontology, not GS1 EPCIS. This relation only establishes
+# an accepted receipt's recorded lot, not current on-hand inventory.
+ex:acceptedReceipt a owl:ObjectProperty .
+ex:lot a owl:ObjectProperty .
+ex:hasAcceptedReceiptLot a owl:ObjectProperty ;
+  owl:propertyChainAxiom (ex:acceptedReceipt ex:lot) .

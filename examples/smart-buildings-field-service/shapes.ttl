@@ -1,0 +1,6 @@
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix t: <https://example.org/t2k/story/building/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+# Local evidence contract only, NOT the upstream Brick/REC shapes or full conformance.
+t:PointEvidenceShape a sh:NodeShape ; sh:targetClass brick:Variable_Air_Volume_Box_With_Reheat ;
+ sh:property [ sh:path [sh:inversePath brick:isPointOf] ; sh:qualifiedValueShape [sh:class brick:Air_Temperature_Sensor] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .

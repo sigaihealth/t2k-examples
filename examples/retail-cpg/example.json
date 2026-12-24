@@ -1,0 +1,68 @@
+{
+  "title": "Retail/CPG: trace receipts to an example lot",
+  "data": "fixture.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": false,
+  "expectedAfterConforms": false,
+  "expectedViolationCount": 1,
+  "expectedAfterViolationCount": 2,
+  "queries": [
+    {
+      "file": "question.rq",
+      "expected": [
+        {
+          "store": "https://t2k.ai/examples/retail/storeA",
+          "event": "https://t2k.ai/examples/retail/R1",
+          "lot": "https://t2k.ai/examples/retail/L-7"
+        },
+        {
+          "store": "https://t2k.ai/examples/retail/storeB",
+          "event": "https://t2k.ai/examples/retail/R2",
+          "lot": "https://t2k.ai/examples/retail/L-7"
+        },
+        {
+          "store": "https://t2k.ai/examples/retail/storeC",
+          "event": "https://t2k.ai/examples/retail/R3"
+        },
+        {
+          "store": "https://t2k.ai/examples/retail/storeD",
+          "event": "https://t2k.ai/examples/retail/R4",
+          "lot": "https://t2k.ai/examples/retail/L-8"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "store": "https://t2k.ai/examples/retail/storeA",
+          "event": "https://t2k.ai/examples/retail/R1",
+          "lot": "https://t2k.ai/examples/retail/L-7"
+        },
+        {
+          "store": "https://t2k.ai/examples/retail/storeB",
+          "event": "https://t2k.ai/examples/retail/R2"
+        },
+        {
+          "store": "https://t2k.ai/examples/retail/storeC",
+          "event": "https://t2k.ai/examples/retail/R3"
+        },
+        {
+          "store": "https://t2k.ai/examples/retail/storeD",
+          "event": "https://t2k.ai/examples/retail/R4",
+          "lot": "https://t2k.ai/examples/retail/L-8"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "https://t2k.ai/examples/retail/storeB",
+      "p": "https://t2k.ai/examples/retail/hasAcceptedReceiptLot",
+      "o": "https://t2k.ai/examples/retail/L-7"
+    },
+    "remove": {
+      "s": "https://t2k.ai/examples/retail/R2",
+      "p": "https://t2k.ai/examples/retail/lot",
+      "o": "https://t2k.ai/examples/retail/L-7"
+    }
+  }
+}

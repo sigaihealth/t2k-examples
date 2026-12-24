@@ -1,0 +1,22 @@
+@prefix ex: <https://example.org/t2k/pharma-story/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ListingShape a sh:NodeShape ;
+  sh:targetClass ex:PublicListing ;
+  sh:property [ sh:path ex:productNdc ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9]+-[0-9]+$" ] ;
+  sh:property [ sh:path ex:splId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:splSetId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:brand ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:strength ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:dosageForm ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ex:ingredient ; sh:minCount 1 ; sh:class ex:Ingredient ] ;
+  sh:property [ sh:path ex:package ; sh:minCount 1 ; sh:class ex:Package ] ;
+  sh:property [ sh:path ex:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path ex:checked ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+ex:PackageShape a sh:NodeShape ;
+  sh:targetClass ex:Package ;
+  sh:property [ sh:path ex:packageNdc ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+ex:IngredientShape a sh:NodeShape ;
+  sh:targetClass ex:Ingredient ;
+  sh:property [ sh:path ex:unii ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .

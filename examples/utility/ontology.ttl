@@ -1,0 +1,19 @@
+# Original local ontology for the published aggregate teaching graph.
+# No CIM or ENTSO-E axioms imported. No grid operational assertions.
+@prefix story: <https://example.org/t2k/energy-story/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+story:PublishedReportingEvidence a owl:Class .
+story:PublishedCapacityObservation rdfs:subClassOf story:PublishedReportingEvidence .
+
+# The fictional asset metadata records remain SEPARATE from the EIA
+# reporting observations. No sameAs or identity conclusions are inferred.
+story:FictionalMetadataEvidence a owl:Class .
+story:AssetMetadataRecord rdfs:subClassOf story:FictionalMetadataEvidence .
+
+# Inverse of asserted source provenance only. Does not validate the source
+# or infer any missing quantity, count, equipment identity or grid state.
+story:isSourceOfMappedObservation a owl:ObjectProperty ;
+  owl:inverseOf prov:wasDerivedFrom .

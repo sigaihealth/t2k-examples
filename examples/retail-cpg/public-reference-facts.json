@@ -1,0 +1,17 @@
+{
+  "source": "FDA-hosted company announcement",
+  "sourceUrl": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/one-frozen-llc-voluntarily-recalls-good-gathertm-southwest-style-burrito-bowl-blend-frozen-12oz-bags",
+  "publishedDate": "2025-09-10",
+  "statusObserved": "FDA marks recall completed and terminated",
+  "upc": "085239931356",
+  "lotCodes": [
+    "L5055-1",
+    "L5055-2",
+    "L5055-3",
+    "L5055-4",
+    "L5055-5",
+    "L5055-6"
+  ],
+  "reportedDistributedUnits": 57240,
+  "boundary": "Selected factual identifiers from a historical company announcement, not a current consumer alert, real inventory or T2K result. Separate from fictional P-42 lot L-7 graph."
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Smart buildings and field service — trace air-handler service paths",
+  "data": "data.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": false,
+  "queries": [
+    {
+      "file": "question.rq",
+      "expected": [
+        {
+          "room": "http://example.com#Room1",
+          "vav": "http://example.com#RVAV1",
+          "zone": "http://example.com#Floor1Zone1",
+          "temperaturePoint": "http://example.com#AirTempSensor_RVAV1"
+        },
+        {
+          "room": "http://example.com#Room2",
+          "vav": "http://example.com#RVAV1",
+          "zone": "http://example.com#Floor1Zone1",
+          "temperaturePoint": "http://example.com#AirTempSensor_RVAV1"
+        },
+        {
+          "room": "http://example.com#Room3",
+          "vav": "http://example.com#RVAV2",
+          "zone": "http://example.com#Floor1Zone2"
+        },
+        {
+          "room": "http://example.com#Room4",
+          "vav": "http://example.com#RVAV2",
+          "zone": "http://example.com#Floor1Zone2"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "room": "http://example.com#Room3",
+          "vav": "http://example.com#RVAV2",
+          "zone": "http://example.com#Floor1Zone2"
+        },
+        {
+          "room": "http://example.com#Room4",
+          "vav": "http://example.com#RVAV2",
+          "zone": "http://example.com#Floor1Zone2"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "http://example.com#MainAHU",
+      "p": "https://example.org/t2k/story/building/servesZoneViaTerminal",
+      "o": "http://example.com#Floor1Zone1"
+    },
+    "remove": {
+      "s": "http://example.com#MainAHU",
+      "p": "https://brickschema.org/schema/Brick#feeds",
+      "o": "http://example.com#RVAV1"
+    }
+  },
+  "expectedViolationCount": 1,
+  "expectedAfterViolationCount": 1,
+  "expectedAfterConforms": false
+}

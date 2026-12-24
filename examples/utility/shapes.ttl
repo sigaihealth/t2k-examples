@@ -1,0 +1,26 @@
+# Original metadata teaching shapes, not an official CGMES schema validator.
+@prefix story: <https://example.org/t2k/energy-story/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+story:CapacityObservationShape a sh:NodeShape ;
+ sh:targetClass story:PublishedCapacityObservation ;
+ sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path story:sourceRow ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path story:sourceRelease ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+ sh:property [ sh:path story:referenceYear ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+ sh:property [ sh:path story:facilityScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("Utility Scale" "Small Scale" "Utility and Small Scale") ] ;
+ sh:property [ sh:path story:capacityUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "MW" ] ;
+ sh:property [ sh:path story:estimateStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("reported" "estimated") ] ;
+ sh:property [ sh:path story:netSummerMw ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path story:nameplateMw ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path story:netWinterMw ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path story:generatorCount ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+story:AssetMetadataShape a sh:NodeShape ;
+ sh:targetClass story:AssetMetadataRecord ;
+ sh:property [ sh:path story:sourceAuthority ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path story:sourceObjectId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path story:displayName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path story:exampleOnly ; sh:minCount 1 ; sh:hasValue true ] .

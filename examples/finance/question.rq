@@ -1,0 +1,11 @@
+PREFIX ex: <https://example.org/t2k/finance-story/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT (COUNT(DISTINCT ?position) AS ?distinctPositions) (SUM(?amount) AS ?grossUSD)
+WHERE {
+  # Position nodes are normalized by exact ID. Do not join the repeated observation here.
+  ?position a ex:FictionalPosition ;
+    ex:assumedCounterpartyCik "0000320193" ;
+    ex:asOf "2026-12-23"^^xsd:date ;
+    ex:currency "USD" ;
+    ex:amount ?amount .
+}

@@ -1,0 +1,32 @@
+{
+  "archiveSha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e",
+  "doi": "10.24432/C54305",
+  "failLabels": 104,
+  "license": "CC BY 4.0",
+  "missingCells": 41951,
+  "passLabels": 1463,
+  "rawSignalColumns": 590,
+  "rows": 1567,
+  "rowsWithMissing": 1567,
+  "sampleRows": [
+    {
+      "classLabel": -1,
+      "missingSignals": 44,
+      "sourceRow": 1,
+      "timestampLexeme": "\"19/07/2008 11:55:00\""
+    },
+    {
+      "classLabel": -1,
+      "missingSignals": 36,
+      "sourceRow": 2,
+      "timestampLexeme": "\"19/07/2008 12:32:00\""
+    },
+    {
+      "classLabel": 1,
+      "missingSignals": 20,
+      "sourceRow": 3,
+      "timestampLexeme": "\"19/07/2008 13:17:00\""
+    }
+  ],
+  "source": "UCI SECOM (2008), not Bosch data"
+}

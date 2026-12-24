@@ -1,0 +1,57 @@
+@prefix ex: <https://example.org/t2k/pharma-story/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/t2k/pharma-story/listing/50580-458_49576408-6940-93c6-e063-6394a90a6fa8> a ex:PublicListing ;
+    ex:brand "TYLENOL Regular Strength" ;
+    ex:checked "2026-12-24"^^xsd:date ;
+    ex:dosageForm "TABLET, FILM COATED" ;
+    ex:ingredient <https://example.org/t2k/pharma-story/ingredient/362O9ITL9D> ;
+    ex:labeler "Kenvue Brands LLC" ;
+    ex:package <https://example.org/t2k/pharma-story/package/50580-458-11>,
+        <https://example.org/t2k/pharma-story/package/50580-458-50> ;
+    ex:productNdc "50580-458" ;
+    ex:responseSha256 "8599358f8925a5dc3f57467f1ebaf70148d53a55c3d815c8b7188943145021a8" ;
+    ex:route "ORAL" ;
+    ex:rxcui "209387",
+        "313782" ;
+    ex:source <https://api.fda.gov/drug/ndc.json?search=product_ndc:%2250580-458%22&limit=1> ;
+    ex:sourceLastUpdated "2026-12-23" ;
+    ex:splId "49576408-6940-93c6-e063-6394a90a6fa8" ;
+    ex:splSetId "01f41fae-4abb-4b96-ab09-a7d3dfc286cd" ;
+    ex:strength "325 mg/1" .
+
+<https://example.org/t2k/pharma-story/listing/50580-496_52cd19e4-a4b4-ecee-e063-6394a90ac33b> a ex:PublicListing ;
+    ex:brand "TYLENOL Regular Strength" ;
+    ex:checked "2026-12-24"^^xsd:date ;
+    ex:dosageForm "TABLET" ;
+    ex:ingredient <https://example.org/t2k/pharma-story/ingredient/362O9ITL9D> ;
+    ex:labeler "Kenvue Brands LLC" ;
+    ex:package <https://example.org/t2k/pharma-story/package/50580-496-60>,
+        <https://example.org/t2k/pharma-story/package/50580-496-98> ;
+    ex:productNdc "50580-496" ;
+    ex:responseSha256 "c042fba00c3a456c7f49cca4207bab7e0cbbb0ebdf17cc78de59c72b586c1a6d" ;
+    ex:route "ORAL" ;
+    ex:rxcui "209387",
+        "313782" ;
+    ex:source <https://api.fda.gov/drug/ndc.json?search=product_ndc:%2250580-496%22&limit=1> ;
+    ex:sourceLastUpdated "2026-12-23" ;
+    ex:splId "52cd19e4-a4b4-ecee-e063-6394a90ac33b" ;
+    ex:splSetId "1622f694-4d63-4c56-8737-fae31f0ecfb7" ;
+    ex:strength "325 mg/1" .
+
+<https://example.org/t2k/pharma-story/package/50580-458-11> a ex:Package ;
+    ex:packageNdc "50580-458-11" .
+
+<https://example.org/t2k/pharma-story/package/50580-458-50> a ex:Package ;
+    ex:packageNdc "50580-458-50" .
+
+<https://example.org/t2k/pharma-story/package/50580-496-60> a ex:Package ;
+    ex:packageNdc "50580-496-60" .
+
+<https://example.org/t2k/pharma-story/package/50580-496-98> a ex:Package ;
+    ex:packageNdc "50580-496-98" .
+
+<https://example.org/t2k/pharma-story/ingredient/362O9ITL9D> a ex:Ingredient ;
+    ex:name "ACETAMINOPHEN" ;
+    ex:unii "362O9ITL9D" .
+

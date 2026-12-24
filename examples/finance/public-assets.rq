@@ -1,0 +1,10 @@
+PREFIX ex: <https://example.org/t2k/finance-story/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT (?new - ?old AS ?assetsChangeUSDmillions)
+WHERE {
+  ?filer a ex:PublicFiler ; ex:cik "0000320193" ; ex:reportedFact ?a, ?b .
+  ?a a ex:PublicReportedFact ; ex:concept "Total assets" ; ex:unit "USD millions" ;
+    ex:asOf "2026-09-26"^^xsd:date ; ex:value ?new .
+  ?b a ex:PublicReportedFact ; ex:concept "Total assets" ; ex:unit "USD millions" ;
+    ex:asOf "2025-09-27"^^xsd:date ; ex:value ?old .
+}

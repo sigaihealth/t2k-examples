@@ -1,0 +1,45 @@
+{
+  "buildings": 1636,
+  "license": "CC BY 4.0",
+  "missingCounts": {
+    "building_id": 0,
+    "numberoffloors": 1195,
+    "primaryspaceusage": 21,
+    "site_id": 0,
+    "sqm": 0,
+    "timezone": 0,
+    "yearbuilt": 819
+  },
+  "sampleRows": [
+    {
+      "building_id": "Panther_lodging_Dean",
+      "numberoffloors": null,
+      "primaryspaceusage": "Lodging/residential",
+      "site_id": "Panther",
+      "sqm": "508.8",
+      "timezone": "US/Eastern",
+      "yearbuilt": "1989.0"
+    },
+    {
+      "building_id": "Panther_lodging_Shelia",
+      "numberoffloors": null,
+      "primaryspaceusage": "Lodging/residential",
+      "site_id": "Panther",
+      "sqm": "929.0",
+      "timezone": "US/Eastern",
+      "yearbuilt": "1992.0"
+    },
+    {
+      "building_id": "Panther_lodging_Ricky",
+      "numberoffloors": null,
+      "primaryspaceusage": "Lodging/residential",
+      "site_id": "Panther",
+      "sqm": "483.1",
+      "timezone": "US/Eastern",
+      "yearbuilt": "2016.0"
+    }
+  ],
+  "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02",
+  "sites": 19,
+  "source": "Building Data Genome Project 2 v1.0 (public pseudonymized metadata)"
+}

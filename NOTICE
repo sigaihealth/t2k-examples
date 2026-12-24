@@ -1,0 +1,12 @@
+T2K Industry Examples
+Copyright 2026 T2K contributors
+
+The original example code, teaching ontologies, shapes and runner are licensed
+under Apache License 2.0. Selected public factual input data and upstream
+materials have their own reuse conditions. See DATA-SOURCES.md and the
+individual example READMEs/source manifests. Inclusion or citation does not
+imply endorsement by any organization named in an example.
+
+The smart-buildings-field-service/data.ttl file is an unmodified Brick v1.5.0
+reference example, with upstream BSD-3-Clause copyright and conditions
+preserved in examples/smart-buildings-field-service/BRICK-LICENSE.txt.

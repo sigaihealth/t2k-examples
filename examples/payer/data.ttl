@@ -1,0 +1,36 @@
+# Original teaching mapping of selected public informative-example facts;
+# not a HL7 FHIR conformance profile, patient graph or adjudication.
+@prefix story: <https://example.org/t2k/healthcare-story/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+story:ReportedBenefitAllowance a owl:Class ; rdfs:seeAlso fhir:CoverageEligibilityResponse .
+story:ReportedClaimOutcome a owl:Class ; rdfs:seeAlso fhir:ClaimResponse .
+story:allowedAmount a owl:DatatypeProperty ; rdfs:seeAlso fhir:allowed .
+story:usedAmount a owl:DatatypeProperty ; rdfs:seeAlso fhir:used .
+
+story:E2501-F3 a story:ReportedBenefitAllowance ;
+  prov:wasDerivedFrom <https://hl7.org/fhir/R5/coverageeligibilityresponse-example-benefits.json.html> ;
+  story:sourcePath "/insurance/0/item/2/benefit/0/allowedMoney" ;
+  story:sourceDate "2014-08-16"^^xsd:date ;
+  story:categorySystem <http://terminology.hl7.org/CodeSystem/ex-benefitcategory> ;
+  story:categoryCode "F3" ;
+  story:network "in" ; story:unit "individual" ; story:term "annual" ;
+  story:allowedAmount 2000.0 ; story:currency "SAR" ;
+  story:usageStatus "not reported" ;
+  story:evidenceStatus "public informative standard example" .
+
+# A second independent example, deliberately NOT linked to E2501.
+story:R3500 a story:ReportedClaimOutcome ;
+  prov:wasDerivedFrom <https://hl7.org/fhir/R5/claimresponse-example.json.html> ;
+  story:sourcePath "/total/1/amount and /payment/amount" ;
+  story:sourceDate "2014-08-16"^^xsd:date ;
+  story:paymentDate "2014-08-31"^^xsd:date ;
+  story:totalBenefitAmount 90.47 ; story:paymentAmount 100.47 ;
+  story:currency "USD" ;
+  story:lineReasonCode "ar002" ;
+  story:evidenceStatus "public informative standard example" .

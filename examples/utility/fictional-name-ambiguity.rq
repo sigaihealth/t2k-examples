@@ -1,0 +1,1 @@
+PREFIX s: <https://example.org/t2k/energy-story/> SELECT ?name (COUNT(DISTINCT ?id) AS ?ids) WHERE { ?record a s:AssetMetadataRecord ; s:sourceAuthority "example-register" ; s:displayName ?name ; s:sourceObjectId ?id . } GROUP BY ?name HAVING (COUNT(DISTINCT ?id) > 1)

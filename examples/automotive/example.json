@@ -1,0 +1,60 @@
+{
+  "title": "Automotive: trace assemblies to a suspect part lot",
+  "data": "fixture.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": false,
+  "expectedAfterConforms": false,
+  "expectedViolationCount": 1,
+  "expectedAfterViolationCount": 2,
+  "queries": [
+    {
+      "file": "question.rq",
+      "expected": [
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-100",
+          "lot": "https://t2k.ai/examples/automotive/LOT-A"
+        },
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-200",
+          "lot": "https://t2k.ai/examples/automotive/LOT-A"
+        },
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-300"
+        },
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-400",
+          "lot": "https://t2k.ai/examples/automotive/LOT-B"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-100",
+          "lot": "https://t2k.ai/examples/automotive/LOT-A"
+        },
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-200"
+        },
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-300"
+        },
+        {
+          "assembly": "https://t2k.ai/examples/automotive/ASSEMBLY-400",
+          "lot": "https://t2k.ai/examples/automotive/LOT-B"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "https://t2k.ai/examples/automotive/ASSEMBLY-200",
+      "p": "https://t2k.ai/examples/automotive/containsPartFromLot",
+      "o": "https://t2k.ai/examples/automotive/LOT-A"
+    },
+    "remove": {
+      "s": "https://t2k.ai/examples/automotive/ASSEMBLY-200",
+      "p": "https://t2k.ai/examples/automotive/hasPart",
+      "o": "https://t2k.ai/examples/automotive/PART-02"
+    }
+  }
+}

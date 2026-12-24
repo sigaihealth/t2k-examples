@@ -1,0 +1,38 @@
+{
+  "title": "Finance: fictional position reconciliation with SEC public context",
+  "data": "fixture.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": true,
+  "queries": [
+    {
+      "file": "question.rq",
+      "expected": [
+        {
+          "distinctPositions": "2",
+          "grossUSD": "2000000"
+        }
+      ]
+    },
+    {
+      "file": "public-assets.rq",
+      "expected": [
+        {
+          "assetsChangeUSDmillions": "45307"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "https://example.org/t2k/finance-story/fictional/observation/fictional-risk-feed/2",
+      "p": "https://example.org/t2k/finance-story/describesFictionalPosition",
+      "o": "https://example.org/t2k/finance-story/fictional/position/POS-1"
+    },
+    "remove": {
+      "s": "https://example.org/t2k/finance-story/fictional/position/POS-1",
+      "p": "https://example.org/t2k/finance-story/observation",
+      "o": "https://example.org/t2k/finance-story/fictional/observation/fictional-risk-feed/2"
+    }
+  }
+}

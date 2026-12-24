@@ -1,0 +1,9 @@
+PREFIX ex: <https://example.org/t2k/pharma-story/>
+SELECT (COUNT(DISTINCT ?listing) AS ?listingCount) (COUNT(DISTINCT ?packageNdc) AS ?packageCount)
+WHERE {
+  ?listing a ex:PublicListing ;
+      ex:brand "TYLENOL Regular Strength" ;
+      ex:ingredient/ex:unii "362O9ITL9D" ;
+      ex:strength "325 mg/1" ;
+      ex:package/ex:packageNdc ?packageNdc .
+}

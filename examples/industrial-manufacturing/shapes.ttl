@@ -1,0 +1,13 @@
+@prefix t: <https://example.org/t2k/story/manufacturing/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+t:OperationShape a sh:NodeShape ; sh:targetClass t:WeldOperation ;
+ sh:property [sh:path t:onMachine; sh:minCount 1; sh:maxCount 1; sh:class t:Machine] ;
+ sh:property [sh:path t:inspection; sh:minCount 1; sh:maxCount 1; sh:class t:InspectionEvidence] .
+t:EvidenceShape a sh:NodeShape ; sh:targetClass t:InspectionEvidence ;
+ sh:property [sh:path t:forOperation; sh:minCount 1; sh:maxCount 1; sh:class t:WeldOperation] ;
+ sh:property [sh:path t:recordId; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string; sh:minLength 1] ;
+ sh:property [sh:path t:disposition; sh:minCount 1; sh:maxCount 1; sh:in ("pass" "fail")] ;
+ sh:property [sh:path t:sourceOwner; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string; sh:minLength 1] ;
+ sh:property [sh:path t:sourceAnchor; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string; sh:minLength 1] ;
+ sh:property [sh:path t:observedAt; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:dateTime] .

@@ -1,0 +1,57 @@
+{
+  "kind": "upstream-reference-example-not-authorized",
+  "rooms": {
+    "Room1": {
+      "paths": [
+        [
+          "RVAV1",
+          "Floor1Zone1"
+        ]
+      ],
+      "points": [
+        "AirTempSensor_RVAV1"
+      ],
+      "state": "point-link-present"
+    },
+    "Room2": {
+      "paths": [
+        [
+          "RVAV1",
+          "Floor1Zone1"
+        ]
+      ],
+      "points": [
+        "AirTempSensor_RVAV1"
+      ],
+      "state": "point-link-present"
+    },
+    "Room3": {
+      "paths": [
+        [
+          "RVAV2",
+          "Floor1Zone2"
+        ]
+      ],
+      "points": [],
+      "state": "unknown"
+    },
+    "Room4": {
+      "paths": [
+        [
+          "RVAV2",
+          "Floor1Zone2"
+        ]
+      ],
+      "points": [],
+      "state": "unknown"
+    }
+  },
+  "sha256": {
+    "BRICK-LICENSE.txt": "a55776f263351a791950cd3a38d559f5bb01ada18534908af7d27feed14cf5d1",
+    "data.ttl": "5cb46ad196a2d6736ac6575f9be8216056bb19d561d7dc743b862b5df2fbc2dc",
+    "question.rq": "aa1759a40020d0682236de7eb3a911a8664ece4ebe239437c7cf0d6a99edff2a",
+    "shapes.ttl": "6b137c57826e371e752189378a95c7ad6a46186fbf126146cfeb93b0f5264031"
+  },
+  "shaclConforms": false,
+  "triples": 60
+}

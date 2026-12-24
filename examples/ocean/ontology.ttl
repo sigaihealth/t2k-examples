@@ -1,0 +1,8 @@
+# Original local teaching axiom. No import or alteration of NOAA, SOSA,
+# BODC, or QUDT ontologies. A reported value can carry a reported unit.
+@prefix ex: <https://t2k.ai/examples/ndbc/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+ex:reportedTemperatureUnit a owl:ObjectProperty ;
+  owl:propertyChainAxiom (sosa:hasResult qudt:unit) .

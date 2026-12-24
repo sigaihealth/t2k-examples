@@ -1,0 +1,9 @@
+PREFIX ex: <http://example.com#>
+PREFIX rec: <https://w3id.org/rec#>
+PREFIX brick: <https://brickschema.org/schema/Brick#>
+SELECT ?room ?vav ?zone ?temperaturePoint WHERE {
+ ex:MainAHU brick:feeds ?vav .
+ ?vav brick:feeds ?zone .
+ ?room a rec:Room ; rec:isPartOf ?zone .
+ OPTIONAL { ?temperaturePoint a brick:Air_Temperature_Sensor ; brick:isPointOf ?vav . }
+} ORDER BY ?room ?vav ?temperaturePoint

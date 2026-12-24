@@ -1,0 +1,8 @@
+@prefix t: <https://example.org/t2k/story/building/> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+# Original local overlay over explicit Brick reference-example edges. This
+# new derived predicate represents exactly two feed edges, not transitive
+# Brick conformance, actual airflow, room temperature or dispatch approval.
+t:servesZoneViaTerminal a owl:ObjectProperty ;
+  owl:propertyChainAxiom ( brick:feeds brick:feeds ) .

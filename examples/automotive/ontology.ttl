@@ -1,0 +1,9 @@
+@prefix ex: <https://t2k.ai/examples/automotive/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Local teaching ontology: not Catena-X or SAMM. The derived predicate is
+# intentionally absent from the asserted fixture.
+ex:hasPart a owl:ObjectProperty .
+ex:fromLot a owl:ObjectProperty .
+ex:containsPartFromLot a owl:ObjectProperty ;
+  owl:propertyChainAxiom (ex:hasPart ex:fromLot) .

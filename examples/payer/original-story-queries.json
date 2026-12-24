@@ -1,0 +1,5 @@
+{
+  "allowance": "PREFIX s: <https://example.org/t2k/healthcare-story/> SELECT ?allowed ?currency WHERE { s:E2501-F3 s:categoryCode \"F3\" ; s:network \"in\" ; s:unit \"individual\" ; s:term \"annual\" ; s:allowedAmount ?allowed ; s:currency ?currency . }",
+  "remaining": "PREFIX s: <https://example.org/t2k/healthcare-story/> SELECT ?remaining ?currency WHERE { s:E2501-F3 s:allowedAmount ?allowed ; s:currency ?currency ; s:usedAmount ?used ; s:usedCurrency ?currency ; s:historyComplete true ; s:benefitPeriodVerified true . FILTER (?used <= ?allowed) BIND(?allowed - ?used AS ?remaining) }",
+  "observedGap": "PREFIX s: <https://example.org/t2k/healthcare-story/> SELECT ?gap ?currency WHERE { s:R3500 s:totalBenefitAmount ?benefit ; s:paymentAmount ?payment ; s:currency ?currency . BIND(?payment - ?benefit AS ?gap) }"
+}

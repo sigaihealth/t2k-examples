@@ -1,0 +1,6 @@
+PREFIX ex: <https://t2k.ai/examples/retail/>
+SELECT DISTINCT ?store ?event ?lot WHERE {
+ ?store a ex:Store ; ex:acceptedReceipt ?event .
+ ?event ex:product ex:P-42 .
+ OPTIONAL { ?event ex:lot ?lot . }
+} ORDER BY ?store

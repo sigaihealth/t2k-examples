@@ -1,0 +1,27 @@
+@prefix ex: <https://t2k.ai/examples/ndbc/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix p01: <http://vocab.nerc.ac.uk/collection/P01/current/> .
+
+# Local candidate model, not NOAA-published RDF; source observations only.
+ex:report46041 a ex:TemperatureReport, sosa:Observation ;
+  sosa:observedProperty <http://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/> ;
+  sosa:hasFeatureOfInterest ex:waterNear46041 ;
+  sosa:resultTime "2026-12-24T04:30:00Z"^^xsd:dateTime ;
+  sosa:hasResult ex:result46041 ;
+  ex:stationId "46041" ;
+  ex:rawWTMP "11.8" ;
+  prov:wasDerivedFrom <https://www.ndbc.noaa.gov/data/realtime2/46041.txt> .
+ex:result46041 a qudt:QuantityValue ;
+  qudt:numericValue "11.8"^^xsd:decimal ;
+  qudt:unit unit:DEG_C .
+
+# No Observation or quantity asserted for a missing temperature.
+ex:report46027 a ex:TemperatureReport ;
+  sosa:resultTime "2026-12-24T04:30:00Z"^^xsd:dateTime ;
+  ex:stationId "46027" ;
+  ex:rawWTMP "MM" ;
+  prov:wasDerivedFrom <https://www.ndbc.noaa.gov/data/realtime2/46027.txt> .

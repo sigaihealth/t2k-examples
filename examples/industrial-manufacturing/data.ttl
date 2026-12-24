@@ -1,0 +1,23 @@
+@prefix t: <https://example.org/t2k/story/manufacturing/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Original T2K synthetic mock, not a Bosch ontology or Bosch data.
+t:WeldOperation a owl:Class . t:Machine a owl:Class . t:InspectionEvidence a owl:Class .
+t:onMachine a owl:ObjectProperty ; rdfs:domain t:WeldOperation ; rdfs:range t:Machine .
+t:inspection a owl:ObjectProperty ; rdfs:domain t:WeldOperation ; rdfs:range t:InspectionEvidence .
+t:forOperation a owl:ObjectProperty ; rdfs:domain t:InspectionEvidence ; rdfs:range t:WeldOperation .
+t:recordId a owl:DatatypeProperty ; rdfs:range xsd:string .
+t:disposition a owl:DatatypeProperty ; rdfs:range xsd:string .
+t:sourceOwner a owl:DatatypeProperty ; rdfs:range xsd:string .
+t:sourceAnchor a owl:DatatypeProperty ; rdfs:range xsd:string .
+t:observedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+t:machineA a t:Machine .
+t:w1 a t:WeldOperation ; t:onMachine t:machineA ; t:inspection t:e1 .
+t:w2 a t:WeldOperation ; t:onMachine t:machineA ; t:inspection t:e2 .
+t:w3 a t:WeldOperation ; t:onMachine t:machineA .
+t:w4 a t:WeldOperation ; t:onMachine t:machineA ; t:inspection t:e4 .
+t:e1 a t:InspectionEvidence ; t:forOperation t:w1 ; t:recordId "I-001" ; t:disposition "pass" ; t:sourceOwner "Synthetic quality steward" ; t:sourceAnchor "inspection-v1#row-1" ; t:observedAt "2026-12-01T10:00:00Z"^^xsd:dateTime .
+t:e2 a t:InspectionEvidence ; t:forOperation t:w2 ; t:recordId "I-002" ; t:disposition "fail" ; t:sourceOwner "Synthetic quality steward" ; t:sourceAnchor "inspection-v1#row-2" ; t:observedAt "2026-12-01T10:05:00Z"^^xsd:dateTime .
+t:e4 a t:InspectionEvidence ; t:forOperation t:w4 ; t:recordId "I-004" ; t:disposition "pass" ; t:sourceOwner "Synthetic quality steward" ; t:sourceAnchor "inspection-v1#row-4" ; t:observedAt "2026-12-01T10:15:00Z"^^xsd:dateTime .
+t:e4copy a t:InspectionEvidence ; t:forOperation t:w4 ; t:recordId "I-004" ; t:disposition "pass" ; t:sourceOwner "Synthetic quality steward" ; t:sourceAnchor "inspection-v1#row-4-copy" ; t:observedAt "2026-12-01T10:15:00Z"^^xsd:dateTime .

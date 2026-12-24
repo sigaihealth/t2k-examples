@@ -1,0 +1,10 @@
+@prefix ex: <https://example.org/t2k/pharma-story/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Original local axioms: package -> listing -> listed ingredient.
+# This means a listed relationship only, not clinical equivalence or ingredient authenticity.
+ex:package a owl:ObjectProperty .
+ex:ingredient a owl:ObjectProperty .
+ex:listedIngredientOfPackage a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( [ owl:inverseOf ex:package ] ex:ingredient ) .

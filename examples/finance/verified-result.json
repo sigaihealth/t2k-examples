@@ -1,0 +1,26 @@
+{
+  "classification": "Actual SEC reported historical facts; all positions fictional; no FIBO conformance or financial decision.",
+  "sourceSha256": "2b5acb4c59a15d96de2e37b6cfeaf2e5cd165ebb19de3778e0f1d9e39483df91",
+  "assertedTriples": 75,
+  "publicAssetsChangeUSDmillions": 45307,
+  "shaclAndSparql": {
+    "status": "complete",
+    "value": {
+      "distinctPositions": 2,
+      "grossUSD": 2000000
+    }
+  },
+  "fictionalConflict": {
+    "status": "needs_review",
+    "value": null
+  },
+  "missingAmount": {
+    "status": "needs_review",
+    "value": null
+  },
+  "wrongCurrency": {
+    "status": "needs_review",
+    "value": null
+  },
+  "editedProjectionRejected": true
+}

@@ -1,0 +1,24 @@
+{
+  "title":"Ocean observations: a missing reading is not zero",
+  "data":"observations.ttl",
+  "ontology":"ontology.ttl",
+  "shapes":"shapes.ttl",
+  "expectedConforms":false,
+  "expectedViolationCount":1,
+  "expectedAfterConforms":false,
+  "expectedAfterViolationCount":2,
+  "queries":[{"file":"presence.rq",
+    "expected":[
+      {"station":"46027","time":"2026-12-24T04:30:00Z","source":"https://www.ndbc.noaa.gov/data/realtime2/46027.txt"},
+      {"station":"46041","time":"2026-12-24T04:30:00Z","temperature":"11.8","source":"https://www.ndbc.noaa.gov/data/realtime2/46041.txt"}
+    ],
+    "expectedAfter":[
+      {"station":"46027","time":"2026-12-24T04:30:00Z","source":"https://www.ndbc.noaa.gov/data/realtime2/46027.txt"},
+      {"station":"46041","time":"2026-12-24T04:30:00Z","source":"https://www.ndbc.noaa.gov/data/realtime2/46041.txt"}
+    ]
+  }],
+  "proof":{
+    "target":{"s":"https://t2k.ai/examples/ndbc/report46041","p":"https://t2k.ai/examples/ndbc/reportedTemperatureUnit","o":"http://qudt.org/vocab/unit/DEG_C"},
+    "remove":{"s":"https://t2k.ai/examples/ndbc/report46041","p":"http://www.w3.org/ns/sosa/hasResult","o":"https://t2k.ai/examples/ndbc/result46041"}
+  }
+}

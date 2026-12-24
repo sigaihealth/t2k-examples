@@ -1,0 +1,20 @@
+{
+  "name": "t2k-industry-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence-grounded knowledge graph examples using published T2K Core",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {"node": ">=20.10.0"},
+  "scripts": {
+    "example": "node scripts/run.mjs",
+    "test": "node --test scripts/examples.test.mjs",
+    "check": "npm test"
+  },
+  "dependencies": {
+    "@t2kai/core": "0.10.0",
+    "n3": "2.13.12",
+    "oxigraph": "0.5.14",
+    "rdf-validate-shacl": "0.7.0"
+  }
+}

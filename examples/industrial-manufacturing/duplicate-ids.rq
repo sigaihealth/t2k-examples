@@ -1,0 +1,4 @@
+PREFIX t: <https://example.org/t2k/story/manufacturing/>
+SELECT ?id (COUNT(DISTINCT ?evidence) AS ?recordCount) WHERE {
+ ?evidence a t:InspectionEvidence ; t:recordId ?id .
+} GROUP BY ?id HAVING (COUNT(DISTINCT ?evidence) > 1) ORDER BY ?id

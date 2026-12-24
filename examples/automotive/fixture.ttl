@@ -1,0 +1,15 @@
+@prefix ex: <https://t2k.ai/examples/automotive/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+# Fictional, local schema. No actual supplier records or SAMM import.
+ex:ASSEMBLY-100 a ex:Assembly ; ex:hasPart ex:PART-01 .
+ex:ASSEMBLY-200 a ex:Assembly ; ex:hasPart ex:PART-02 .
+ex:ASSEMBLY-300 a ex:Assembly ; ex:hasPart ex:PART-03 .
+ex:ASSEMBLY-400 a ex:Assembly ; ex:hasPart ex:PART-04 .
+ex:PART-01 ex:fromLot ex:LOT-A ; prov:wasDerivedFrom ex:acceptedEvent1 .
+ex:PART-02 ex:fromLot ex:LOT-A ; prov:wasDerivedFrom ex:acceptedEvent2 .
+ex:PART-04 ex:fromLot ex:LOT-B ; prov:wasDerivedFrom ex:acceptedEvent4 .
+ex:acceptedEvent1 a ex:AcceptedEvent ; ex:sourceEventId "A1" .
+ex:acceptedEvent2 a ex:AcceptedEvent ; ex:sourceEventId "A2" .
+ex:acceptedEvent4 a ex:AcceptedEvent ; ex:sourceEventId "A4" .
+ex:delivery1 ex:referencesEvent ex:acceptedEvent1 .
+ex:retry1 ex:referencesEvent ex:acceptedEvent1 .

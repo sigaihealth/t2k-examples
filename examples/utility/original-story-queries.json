@@ -1,0 +1,7 @@
+{
+  "combinedPvSummer": "PREFIX s: <https://example.org/t2k/energy-story/> SELECT ?mw ?estimate WHERE { s:pv-all s:referenceYear 2025 ; s:facilityScope \"Utility and Small Scale\" ; s:capacityUnit \"MW\" ; s:netSummerMw ?mw ; s:estimateStatus ?estimate . }",
+  "combinedPvCount": "PREFIX s: <https://example.org/t2k/energy-story/> SELECT ?count WHERE { s:pv-all s:referenceYear 2025 ; s:facilityScope \"Utility and Small Scale\" ; s:generatorCount ?count . }",
+  "metricDifference": "PREFIX s: <https://example.org/t2k/energy-story/> SELECT ?delta WHERE { s:pv-utility s:referenceYear 2025 ; s:capacityUnit \"MW\" ; s:nameplateMw ?a ; s:netSummerMw ?b . BIND(?a - ?b AS ?delta) }",
+  "publishedResidual": "PREFIX s: <https://example.org/t2k/energy-story/> SELECT ?delta WHERE { s:pv-all s:netSummerMw ?total . s:pv-small s:netSummerMw ?small . s:pv-utility s:netSummerMw ?utility . BIND(?total - ?small - ?utility AS ?delta) }",
+  "identityAmbiguity": "PREFIX s: <https://example.org/t2k/energy-story/> SELECT ?name (COUNT(DISTINCT ?id) AS ?ids) WHERE { ?record a s:AssetMetadataRecord ; s:sourceAuthority \"example-register\" ; s:displayName ?name ; s:sourceObjectId ?id . } GROUP BY ?name HAVING (COUNT(DISTINCT ?id) > 1)"
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Energy utilities: Reconcile quantity, scope and reporting evidence",
+  "data": "data.ttl",
+  "ontology": "ontology.ttl",
+  "shapes": "shapes.ttl",
+  "expectedConforms": true,
+  "expectedAfterConforms": false,
+  "queries": [
+    {
+      "file": "combined-pv-summer.rq",
+      "expected": [
+        {
+          "mw": "211045.5",
+          "estimate": "estimated"
+        }
+      ],
+      "expectedAfter": []
+    },
+    {
+      "file": "combined-pv-count-unknown.rq",
+      "expected": [],
+      "expectedAfter": []
+    },
+    {
+      "file": "utility-metric-difference.rq",
+      "expected": [
+        {
+          "delta": "937.8"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "delta": "937.8"
+        }
+      ]
+    },
+    {
+      "file": "published-rounding-residual.rq",
+      "expected": [
+        {
+          "delta": "0.1"
+        }
+      ],
+      "expectedAfter": []
+    },
+    {
+      "file": "fictional-name-ambiguity.rq",
+      "expected": [
+        {
+          "name": "Solar North",
+          "ids": "2"
+        }
+      ],
+      "expectedAfter": [
+        {
+          "name": "Solar North",
+          "ids": "2"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "target": {
+      "s": "https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html",
+      "p": "https://example.org/t2k/energy-story/isSourceOfMappedObservation",
+      "o": "https://example.org/t2k/energy-story/pv-all"
+    },
+    "remove": {
+      "s": "https://example.org/t2k/energy-story/pv-all",
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://www.eia.gov/electricity/Annual/table.php?t=epa_04_03.html"
+    }
+  },
+  "expectedViolationCount": 0,
+  "expectedAfterViolationCount": 1
+}

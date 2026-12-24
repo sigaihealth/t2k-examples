@@ -1,0 +1,1 @@
+PREFIX s: <https://example.org/t2k/healthcare-story/> PREFIX prov: <http://www.w3.org/ns/prov#> SELECT ?gap ?currency WHERE { s:R3500 prov:wasDerivedFrom <https://hl7.org/fhir/R5/claimresponse-example.json.html> ; s:totalBenefitAmount ?benefit ; s:paymentAmount ?payment ; s:currency ?currency . BIND(?payment - ?benefit AS ?gap) }

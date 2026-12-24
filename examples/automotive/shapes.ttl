@@ -1,0 +1,4 @@
+@prefix ex: <https://t2k.ai/examples/automotive/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:AssemblyLineage a sh:NodeShape ; sh:targetClass ex:Assembly ;
+ sh:property [ sh:path (ex:hasPart ex:fromLot) ; sh:minCount 1 ; sh:maxCount 1 ] .

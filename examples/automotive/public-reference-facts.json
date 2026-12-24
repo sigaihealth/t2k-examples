@@ -1,0 +1,12 @@
+{
+  "source": "BMW Group public announcement, 2024-04-24",
+  "sourceUrl": "https://newsroom.bmwgroup.com/global/bmw-group-enters-next-phase-with-catena-x-carbon-measurements-from-raw-material-through-to-end-product-modelled-in-a-data-chain-for-the-first-time",
+  "reportedPilot": {
+    "component": "BMW iX kidney grille",
+    "purpose": "Product carbon footprint using manufacturing and supply-chain data",
+    "location": "Plant Landshut"
+  },
+  "relatedReportedQualityDataExchange": "Bosch particle sensor and steering gear",
+  "rawProductionDataAvailableInThisBundle": false,
+  "boundary": "Factual summary, not supplier lot data or T2K customer. Separate from fictional RDF case."
+}

@@ -1,0 +1,10 @@
+PREFIX t: <https://example.org/t2k/story/manufacturing/>
+SELECT ?weld ?evidence ?id ?disposition ?anchor ?observed WHERE {
+ ?weld a t:WeldOperation .
+ OPTIONAL { ?weld t:inspection ?evidence .
+   OPTIONAL { ?evidence t:recordId ?id }
+   OPTIONAL { ?evidence t:disposition ?disposition }
+   OPTIONAL { ?evidence t:sourceAnchor ?anchor }
+   OPTIONAL { ?evidence t:observedAt ?observed }
+ }
+} ORDER BY ?weld ?evidence
