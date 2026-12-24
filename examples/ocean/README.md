@@ -10,10 +10,20 @@ From the repository root (Node >=20.10):
 
 ```sh
 npm ci
-npm run example -- ocean
+npm run example -- ocean --summary
 ```
 
 The JSON output includes the source SHA-256, source-scoped SPARQL rows, SHACL report, Core's inferred conclusion with asserted premises, replay verification, and the effect of removing one assertion. Expected: 2 station rows, one temperature bound; one SHACL gap. Actual T2K Core 0.10.0 infers the local `reportedTemperatureUnit` relation via `sosa:hasResult / qudt:unit`. The exact original replay passes, modified proof fails, and removing the result link makes the selected conclusion unsupported. Both temperature fields become unbound; two validation gaps appear. The original raw records and graph remain unchanged.
+
+### Core-backed reported-value gate
+
+In addition to diagnostic SPARQL, the runner checks one exact frozen station/time record: the attributed source row, raw temperature token, observation property, unique linked quantity and typed decimal/unit must match. Core must infer the reported Celsius unit through the **same result node**, with replayed two-premise property-chain lineage and a separately verified direct proof. A global local-SHACL failure at a different report does not invalidate a separately supported report.
+
+- **Station 46041**: historical reported 11.8 °C with that exact recorded quantity and unit link. The detailed JSON includes the frozen source-row hash and proof premises.
+- **Station 46027**: unknown; the source reports MM, not zero and not a sensor failure diagnosis.
+- **Evidence-removal challenge**: remove the 46041 result link; both answers are unknown, and no number is returned for the unsupported historical reading. The original source and asserted graph are unchanged.
+
+This gates the recorded value, not independent measurement accuracy, complete source coverage, calibration, any current conditions or operational decisions. The local graph projection is not NOAA-published RDF. Use `--json` for the exact receipts, `--summary` for the concise view.
 
 | File | Meaning |
 |---|---|

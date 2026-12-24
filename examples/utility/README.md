@@ -92,3 +92,33 @@ The original standalone story queries are preserved in
 `original-story-queries.json`. The executable `.rq` queries additionally pin
 assumed source provenance where they make a supported result; this ensures
 missing required provenance cannot produce a stale numerical answer.
+
+## Core-backed reporting review gate
+
+The JSON runner includes `domainProofGate.baseline` and
+`afterRemovingEvidence`: a separate bounded decision over the reviewed
+local reporting rows, not just diagnostic SELECT output. Each positive
+local value requires exactly one non-asserted Core inverse provenance
+conclusion, replayed on the exact graph and independently witnessed by the
+bounded Core direct proof query; scoped SHACL and exact typed row, year,
+source release, estimate flag and MW quantity checks are separate. The
+rounding residual additionally requires utility-scale and small-scale
+source proofs, then exact decimal subtraction, not floating-point
+arithmetic. The proof establishes a local source relationship, not EIA's
+external truth or completeness.
+
+| Reviewed question | Baseline | After removing the combined PV source link |
+| --- | --- | --- |
+| Published combined PV net summer estimate | 211045.5 MW with source proof | Unknown |
+| Combined generator count | Unknown (not reported) | Unknown |
+| Utility PV nameplate minus net summer | 937.8 MW, distinct quantity definitions | 937.8 MW, unrelated proof retained |
+| Combined estimate minus displayed component rows | 0.1 MW, three source proofs, compatible with rounding | Unknown |
+| Fictional same-name identity | Unknown; display name is not identity evidence | Unknown |
+
+The gate abstains for conflicting or changed scoped fields, incorrect RDF
+datatype, unit, year, source date, missing required proof, or fabricated
+asserted inverse edge; replay against an altered report is rejected. The
+unreported combined generator count remains unknown even when an extra
+count is supplied; utility-scale count is not substituted. No inference
+of actual asset identity, grid conditions, equipment, reliability, safety,
+control, dispatch, or operating authorization is made.

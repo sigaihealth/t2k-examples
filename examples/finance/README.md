@@ -22,7 +22,7 @@ From the repository root:
 
 ```sh
 npm ci
-npm run example -- finance
+npm run example -- finance --summary
 ```
 
 The shared runner validates local shapes and executes the declared SPARQL queries. The stable published Core
@@ -55,8 +55,15 @@ fictional/position/POS-1` from the asserted source link. Both observations
 retain their links to the same exact reviewed fictional position. Remove the
 risk-feed observation link from a test graph and that exact inferred relation
 disappears; replay against the altered graph fails. The other desk observation
-still refers to POS-1. The inverse checks one provenance relation; it is not
-proof of identity resolution, the numerical aggregate, or real exposure.
+still refers to POS-1. An inverse alone checks one provenance relation; it is not proof of real-world identity or financial exposure.
+
+## Proof-gated fictional reconciliation
+
+The separate `domainProofGate` returns **reviewed_fixture_total: USD 2,000,000 across two fictional positions and three supplied observations**. It verifies the exact reviewed local `case-data.json` row inventory with explicit source/row locators, exact position IRIs/IDs, CIK, date, currency and XSD integer amount. Every observation must have one asserted link to its normalized position and one nonasserted inverse conclusion in replayed Core lineage, independently witnessed by the bounded Core direct-proof query. The duplicate POS-1 observations agree; the calculation uses exact integer arithmetic and counts one amount per proved position, not one amount per observation. The response contains all three source locators and proof derivations, with `authorization: not_authorized`.
+
+The original diagnostic SPARQL total remains USD 2,000,000 and local SHACL still conforms after removal of the risk-feed premise. Yet the separate gate withholds the entire scoped total (**unknown**, no amount or proof list), because one of the three reviewed local provenance links was lost. Missing or extra scoped rows, wrong types, conflicting fields, duplicate/ambiguous links, directly asserted inverse conclusions, and stale or forged proof reports fail closed. This fixed inventory is a local teaching fixture, not a claim that any external records, bank books or exposures are complete. The issuer filing asset difference stays a separate diagnostic reported fact; it is never substituted into fictional exposure.
+
+Run `node --test scripts/finance-proof-gate.test.mjs` from the repository root for the adversarial finance gate tests. These do not change the released input pins or the existing 14-outcome two-domain `benchmark:evidence` contract.
 
 The SHACL/SPARQL questions operate separately on the independent asserted
 projection. The public SEC filer and report facts remain separate from the

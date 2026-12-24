@@ -13,7 +13,39 @@ The original illustrative evidence has four fictional stores, accepted receipts 
 
 Remove only `R2 lot L-7` in an isolated in-memory challenge. The conclusion `storeB hasAcceptedReceiptLot L-7` is lost and storeB becomes unknown; storeA remains supported and storeD retains its recorded other lot. No receipt, inventory, store, notification or other operational record is changed. The original SPARQL query explicitly filters product P-42, while the generic OWL relation establishes accepted-receipt lot lineage; for multi-product graphs, retain and validate the product filter through the associated receipt rather than inferring it from the derived store–lot edge alone. The provided SHACL shape checks required product, lot and event identifier on each receipt.
 
-See the repository's root run instructions for executing the actual Core proof/impact runner.
+Run from the repository root after the locked installation:
+
+```sh
+npm ci
+npm run example -- retail-cpg --summary
+npm run example -- retail-cpg --json
+node --test scripts/retail-proof-gate.test.mjs
+```
+
+The separate **Core-backed P-42 accepted-receipt review** is a deterministic
+gate, not the diagnostic SELECT. It verifies the exact Core lineage against
+the current local graph, independently checks direct proof rows, and requires
+the selected chain's two exact asserted premises: the store's accepted-receipt
+link and that receipt's lot. The same uniquely identified, typed receipt must
+supply the exact named product P-42, a single nonempty event ID and a single
+named lot; related local shape gaps, conflicting or missing fields, ambiguous
+store ownership, or an event ID reused on another subject withhold the outcome.
+A generic inferred store–lot edge for another product cannot support this gate.
+
+The JSON reports the fixed four store subjects, `review_candidate`,
+`scoped_recorded_nonmatch`, or `unknown`. Its supported rows include the
+selected receipt, event ID, lot, distinct delivery-reference IDs, and replayed
+premises. Store A's delivery and retry refer to **one** accepted receipt R1,
+not two accepted receipts; repeated identical RDF statements do not inflate
+the selected receipt count. Multiple accepted receipts or conflicting delivery
+references are deliberately unresolved in this single-receipt teaching gate,
+rather than generalized into a store inventory calculation. Missing data
+produces a reason and no lot or proof. Removing R2's lot changes only store B's
+outcome to unknown; the old proof and tampered proof are rejected.
+
+The gate does not verify stock on hand, event-history completeness, actual
+product identity, source truth, or any action authorization. It is separate
+from the existing two-domain 14-case `benchmark:evidence` regression.
 
 ## Public evidence and rights
 

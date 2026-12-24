@@ -16,7 +16,23 @@ Two public US drug listing records, checked **2026-12-24 UTC** from the openFDA 
 Both list labeler Kenvue Brands LLC, route ORAL, common UNII 362O9ITL9D and common RxCUIs 209387 and 313782, but different SPL set/version identifiers and product NDCs. No manufacturing site is provided; do not infer one. Listings are not FDA verification, approval, equivalence, interchangeability or guidance for care.
 
 **Question:** "Should these catalog rows be merged into one product identity?"  
-**Checked offline result:** two distinct listing identities; four package NDCs. Preserve the product distinction even though brand, active ingredient, strength and ingredient/concept identifiers overlap. A new entirely fictional catalog test row claiming NDC 50580-496 with the same SPL version but *500 mg/1, film coated* triggers needs_review rather than a merge. That row is invented, not a problem reported by Kenvue or FDA. Missing strength also withholds a count.
+**Checked offline result:** two distinct listing identities; four package NDCs. Preserve the product distinction even though brand, active ingredient, strength and ingredient/concept identifiers overlap. A new entirely fictional catalog test row claiming NDC 50580-496 with the same SPL version but *500 mg/1, film coated* triggers needs_review rather than a merge. That row is invented, not a problem reported by Kenvue or FDA. Missing strength invalidates the relevant source projection; a diagnostic count of remaining supplied rows must not be confused with completeness.
+
+## Runnable Core proof gate
+
+For the exact four source-selected package identifiers, the current offline
+example reports each recorded package-to-listing and listed-ingredient
+association only after verifying the two exact source assertions and Core
+property-chain derivation, an independent direct proof witness, unique typed
+identity, source provenance fields and local SHACL. The baseline reports
+four associations across the two distinct listings. A hypothetical removal
+of the 50580-496-60 listing link makes that association explicitly unknown
+even though local SHACL still passes and the diagnostic SELECT returns three
+supplied links. It does not prove there are only three packages. This review
+classification does not make a merge, clinical or regulatory decision.
+
+Run `npm run example -- pharma --summary` from the public examples repository;
+see [README](README.md) for the full JSON and adversarial regression command.
 
 ## Why an ontology
 
@@ -46,7 +62,7 @@ Pistoia Alliance's public **IDMP-O 1.5.0** is verified at its actual source repo
 
 Only identifiers linked; no ontology axioms copied or imported; not a complete or certified IDMP mapping. Pistoia Alliance states pharmaceutical companies deploy IDMP-O for product master data, regulatory workflows and data quality. This is evidence of industry adoption of the **ontology**, not adoption of T2K or involvement of any company named in the data. Public source and attribution: [Pistoia Alliance project](https://pistoiaalliance.org/project/idmp-o/).
 
-**Visible status:** Real public listing fields + independently checked narrow reconciliation and fictional adversarial example. T2K architecture proposed; separate fictional pharma Core starter prototype exists locally, not this exact real-data integration. No claim of live connector, SHACL execution, clinical decision, published package, or compliance certification.
+**Visible status:** Selected historical public listing fields, reproducible local SHACL/SPARQL and published Core 0.10.0 proof-gated associations over the local projection, with a fictional counterfactual evidence-gap test. The wider ERP/RIM architecture remains proposed; no live connector, source authenticity, clinical decision, production writeback or compliance certification claim.
 
 **CTA:** Bring a product-master export and a regulatory identifier crosswalk to a sandbox reconciliation workshop.
 
@@ -56,4 +72,4 @@ Only identifiers linked; no ontology axioms copied or imported; not a complete o
 - Corroborating public label metadata: [DailyMed 50580-496](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1622f694-4d63-4c56-8737-fae31f0ecfb7), [50580-458](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01f41fae-4abb-4b96-ab09-a7d3dfc286cd). Citation only, no copied label text.
 - [openFDA terms](https://open.fda.gov/terms/), [data licensing](https://open.fda.gov/license/), [NDC disclaimer](https://open.fda.gov/apis/drug/ndc/). FDA states CC0 generally unless exceptions; only factual fields reproduced. Trademark rights remain; don't imply affiliation. Attribution: Data provided by U.S. Food and Drug Administration (open.fda.gov).
 - IDMP-O 1.5.0 [pinned source](https://github.com/Pistoia-Alliance-Inc/Pistoia-Alliance-Ontologies/blob/d867ac225db42a3c89116c19dfe9f4a3a261d447/IDMP-O/1.5.0/IdentificationOfMedicinalProductsOntology.rdf), SHA256 02a8d5ac8e99f1284014d453519b7ae419d4433ca45f6cc75028a89cbfa534e6. Embedded MIT notice © 2022–2026 EDM Association dba EDM Council, Inc. and Pistoia Alliance, Inc. VersionIRI https://spec.pistoiaalliance.org/idmp/ontology/20260401/IdentificationOfMedicinalProductsOntology/ . Checked 2026-12-24 UTC. If copying substantial ontology material later carry all license and attribution notices.
-- Reproduction: `node pharma/check.mjs` from industry-story-inputs. No database, model, regulator integration or production write. Data fixture is a selected snapshot, not a complete NDC extract.
+- Reproduction: `npm run example -- pharma --summary` from the public examples repository. No database, model, regulator integration or production write. Data fixture is a selected snapshot, not a complete NDC extract.

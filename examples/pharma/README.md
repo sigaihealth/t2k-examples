@@ -16,7 +16,7 @@ From the repository root:
 
 ```sh
 npm ci
-npm run example -- pharma
+npm run example -- pharma --summary
 ```
 
 The shared runner validates local shapes and executes the declared SPARQL queries. The stable published Core
@@ -51,9 +51,60 @@ this conclusion; replay using the altered graph fails. The counterfactual query 
 of a listed relationship, not ingredient authenticity, clinical equivalence,
 complete FDA data or verification of regulatory approval.
 
-The SHACL/SPARQL questions use the asserted source projection independently;
-the Core proof attaches a meaningful relation but does not itself perform
-the whole reconciliation, establish coverage or execute SHACL.
+## Core-backed catalog review gate
+
+A product-master steward can ask **which selected package NDC has a
+source-supported assignment to which distinct listing and listed ingredient?**
+This is a narrow, review-only mapping candidate, not a product merge or
+certification. The shared runner exposes a separate `domainProofGate` for
+both snapshots. The gate uses the actual Core 0.10.0 lineage and independently
+verified direct proof query, not the diagnostic SPARQL count.
+
+| Selected package NDC | Recorded product NDC (baseline) | After deliberately removing one source premise |
+|---|---|---|
+| 50580-458-11 | 50580-458 | reported_listing_association |
+| 50580-458-50 | 50580-458 | reported_listing_association |
+| 50580-496-60 | 50580-496 | **unknown** |
+| 50580-496-98 | 50580-496 | reported_listing_association |
+
+Each positive row requires the exact expected typed package and unique
+product NDC/SPL listing identities, dosage form, strength, source URL,
+checked/update dates and recorded response hash from the reviewed selected
+local projection; one attributed listing and ingredient path; applicable local
+SHACL checks; a unique **inferred**, depth-one Core property-chain conclusion
+whose two premises are precisely the asserted listing→package and
+listing→ingredient edges; and a separately verified direct Core proof witness.
+Only then does it report the recorded listing, its listed ingredient, source
+anchor and replayed premises. The shared name/ingredient/strength does not
+collapse the two listing identities. The reviewed source inventory, rather
+than only surviving RDF rows, determines the four package questions.
+
+After the hypothetical loss of the listing→package link for 50580-496-60,
+the independent asserted-view count falls from 4 to 3 and the minimum-one
+package SHACL shape still conforms. The Core-backed gate explicitly withholds
+the affected association; it does **not** interpret the remaining 3 links as
+a complete package inventory. The unchanged three proofs remain reportable.
+A missing ingredient or provenance field, conflicting identity/duplicate link,
+changed typed source value, merely asserted conclusion, or absent proof
+withholds the affected answer. A stale/tampered lineage report is rejected.
+An unknown row contains only its requested package identifier and reason,
+not a selected listing, ingredient, source citation or proof.
+
+Use `npm run example -- pharma --json` for the full typed diagnostic bindings
+and scope-bound Core proof report; use
+`node --test scripts/pharma-proof-gate.test.mjs` from the repository root for
+the additional positive, missing, conflicting and tamper regressions. The
+existing two-domain, 14-outcome `npm run benchmark:evidence` contract is
+unchanged; these pharma tests are separate.
+
+The gate is intentionally limited to four selected historical package
+identities. Source hashes are reported stored observations, not authentication
+of original response bytes or a source completeness guarantee. The locally
+reviewed snapshot lock and exact source projection checks remain unchanged.
+No current listing status, regulatory approval, clinical interchangeability,
+ingredient composition/authenticity, product equivalence, general identity
+merge or production action is inferred. SHACL and diagnostic SPARQL execute
+separately from bounded Core reasoning; all outputs remain `not_authorized`.
 
 ## Source rights and limits
 

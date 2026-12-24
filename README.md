@@ -6,6 +6,31 @@
 
 Each example uses the published **`@t2kai/core@0.10.0`** package, not a mocked implementation or an unreleased branch. Inspect the attributed public evidence, original domain RDF projection, OWL teaching axiom, SHACL shapes, SPARQL query, expected answers, and Core's actual evidence lineage. Some source facts are observed public records or published standards examples; some operational fixtures are deliberately fictional. The distinction is part of the example, not an inferred deployment or customer claim.
 
+## Core-backed review outcomes across nine industries
+
+Run the offline regression from a locked installation:
+
+```sh
+npm ci
+npm run benchmark:industry
+```
+
+It checks **62 deliberately selected outcomes across nine examples**, including **31 explicit unknowns**, against reviewed fixture labels (baseline and evidence-removal challenge). Every example withholds at least one previously supported output after its required evidence is removed. The original narrower `npm run benchmark:evidence` remains a 14-outcome, two-domain regression for backward-compatible use. These are deterministic fixture checks, not accuracy on representative data, model benchmarks or performance claims.
+
+| Example | Core gates the reported outcome, not just a diagnostic query |
+|---|---|
+| Automotive | Lot review candidate or scoped non-match; evidence loss makes one assembly unknown |
+| Retail/CPG | Exact product-specific receipt and lot with retry deduplication; not inventory or recall clearance |
+| Industrial manufacturing | Unique supported inspection record and machine link; duplicates or absent evidence abstain |
+| Smart buildings | Exact AHU–VAV path and declared shared temperature point; no room measurement/dispatch |
+| Pharma | Four source-scoped historical package/listing associations; no catalog merge or medical decision |
+| Finance | Fictional USD 2m gross reconciliation with all reviewed source links, otherwise unknown |
+| Payer | Historical FHIR reported 2000 SAR allowance, separately 10 USD difference; no remaining-balance/coverage claim |
+| Utility | Exact published reporting quantities/provenance and arithmetic; unreported count stays unknown |
+| Ocean | Frozen NOAA station/time/value and replayed unit evidence; MM/evidence removal stays unknown |
+
+All return review-only results with `authorization: "not_authorized"`. Local RDF, deterministic Core proofs and independent direct witnesses are not external source authentication or completeness guarantees. Public source snapshots and teaching data remain independently identified.
+
 ## Start here: your first Core 0.10.0 answer
 
 Use **Node 22 or 24 LTS** and npm. The industry and architecture examples use the published Core 0.10.0. Node 20 remains a historical compatibility test lane only; its [official support ended April 30, 2026](https://github.com/nodejs/Release/blob/main/schedule.json). No database server, AI API key, cloud account, or production connector.
@@ -56,11 +81,11 @@ For the five record-derived examples (pharma, finance, payer, utility and ocean)
 | Example | Source context | What the scoped demo checks |
 |---|---|---|
 | [Automotive](examples/automotive/) | BMW / Catena-X public project; synthetic supplier graph | Two assembly review candidates; missing lineage unresolved |
-| [Retail & CPG](examples/retail-cpg/) | Historical FDA notice; separate fictional receipt graph | Two locations match a fictional lot; unknown lot remains unknown |
+| [Retail & CPG](examples/retail-cpg/) | Historical FDA notice; separate fictional receipt graph | Two product-specific accepted-receipt review candidates; retries deduplicated, missing lot unknown |
 | [Industrial manufacturing](examples/industrial-manufacturing/) | Bosch research and public SECOM aggregate; synthetic weld inspection | Unique inspection evidence with duplicated/missing records withheld |
 | [Smart buildings](examples/smart-buildings-field-service/) | Published Brick reference model and separate BDG2 aggregate | Four rooms, two without attributed sensor links |
 | [Pharma](examples/pharma/) | Two actual openFDA product listings | Two listing identities, four package NDCs; no unsafe merge |
-| [Finance](examples/finance/) | Actual SEC reported facts; separate fictional positions | USD 2m deduplicated example exposure; not an actual position |
+| [Finance](examples/finance/) | Actual SEC reported facts; separate fictional positions | USD 2m proof-gated fictional batch; removing one reviewed provenance link withholds the total; not an actual position |
 | [Healthcare payer](examples/payer/) | Published HL7 FHIR illustrative records | 2,000 SAR allowance reported; remaining balance unknown |
 | [Energy utilities](examples/utility/) | Actual EIA national aggregates; separate fictional asset IDs | 211,045.5 MW reported combined PV estimate; count unknown |
 | [Ocean](examples/ocean/) | Two actual NOAA buoy reports | One reported temperature; one missing, not zero |
@@ -193,8 +218,22 @@ allowance while the separately sourced USD difference remains unchanged.
 Local SHACL/conformance and provenance do not authenticate a source or determine
 eligibility, clinical care, payment, or authorization.
 
+A separate smart-building review with the pinned fictional Brick reference is available using `npm run example -- smart-buildings-field-service --summary`. It gates the declared VAV temperature-point association for four named rooms on verified two-feed lineage, reviewed exact identity and the local shape. Two rooms share one linked point; two are unknown. Remove the recorded AHU-to-VAV link and all four point outcomes are unknown, while the other VAV path remains supported. This is neither a room measurement nor authorization to dispatch or control equipment. This example is outside the two-domain regression count.
+
 The deterministic regression checks 14 manually labeled outcomes (automotive
 assembly review and payer provenance, before and after a missing-evidence
 challenge), including explicit abstentions, and reruns the exact pinned
 snapshots. This is not a statistical evaluation of unseen questions or a
 comparison against a natural-language RAG model.
+
+
+### Retail accepted-receipt review
+
+`npm run example -- retail-cpg --summary` exposes a separate Core-backed
+review gate for the fictional product P-42. The verified generic lot chain
+is joined to its exact accepted receipt, product and unique event ID. Store
+A's two references are one selected receipt; B's proof removal makes it
+unknown, C is already unknown, and D's different recorded lot is not
+store-wide clearance. No stock on hand or completeness is established.
+This gate has its own adversarial tests and does not change the two-domain
+14-case benchmark above.

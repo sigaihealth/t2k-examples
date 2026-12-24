@@ -14,6 +14,21 @@ Shared runner uses the published `@t2kai/core@0.10.0` lineage API, local RDF par
 - `question.rq`: four room rows. Room1/Room2 share RVAV1's linked sensor, not two independent room measurements. Room3/Room4 have an unbound temperature point, not a negative assertion.
 - Inferred `MainAHU t:servesZoneViaTerminal Floor1Zone1` with actual Core `propertyChain` premises `MainAHU brick:feeds RVAV1` and `RVAV1 brick:feeds Floor1Zone1`. Replay exact graph and reject tampered proof. Remove first asserted premise in a separate graph copy: inferred zone1 fact is lost; the zone2 path remains. The old report cannot be replayed against the edited graph. Neither conclusion is a real-time airflow or operational safety determination.
 
+## Core-backed room and point review
+
+Run `npm run example -- smart-buildings-field-service --summary` to read a separate, scoped business review rather than treating diagnostic SELECT rows as decisions. The original pinned data, local ontology and shape files remain unchanged.
+
+| Scoped room | Baseline review | Remove MainAHU → RVAV1 feed edge |
+| --- | --- | --- |
+| Room1 | Linked declared temperature point at RVAV1 | Unknown: recorded service path lost |
+| Room2 | Linked **same** declared temperature point at RVAV1 | Unknown: recorded service path lost |
+| Room3 | Unknown: RVAV2 temperature point not supplied; recorded path supported | Unknown point; recorded RVAV2 path still supported |
+| Room4 | Unknown: RVAV2 temperature point not supplied; recorded path supported | Unknown point; recorded RVAV2 path still supported |
+
+The review requires fixed exact room/zone/terminal identity, unique asserted containment and feed links, a Core property-chain conclusion with the exact two feed premises, successful whole-graph replay, and an independently verified direct proof witness. It then checks a unique typed, reviewed VAV temperature-point identity and explicit point-to-device link plus the narrow local SHACL shape. The two room results share **one** VAV sensor link; neither is an independent room temperature measurement. The gate reports all four named rooms even when a diagnostic SPARQL path disappears. Conflicting paths/points, missing identifiers or links, unreviewed replacements, locally asserted conclusions and alias substitutions are withheld, not treated as unaffected rooms. A new, locally asserted sensor at RVAV2 is not independently reviewed source evidence.
+
+The bounded lineage applies to an upstream fictional reference file, not live equipment. No telemetry, verified physical airflow, temperature reading, maintenance action, work assignment, safety decision, dispatch, control or authorization follows from these results.
+
 Additional independent point-coverage check (not a Core proof): optional `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt`, `.venv/bin/python verify.py`. Expect `verified-result.json`, with two linked and two unknown point statuses. Adding a second competing sensor or removing the only explicit link results in unknown. Removing the feed path cannot declare its downstream rooms unaffected. The original upstream file is not mutated.
 
 ## Data and rights
