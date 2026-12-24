@@ -13,6 +13,7 @@ import {
 } from "@t2kai/core/owl-lineage";
 import { compileOwlProofs, verifyOwlProofs } from "@t2kai/core/owl-proofs";
 import {checkSourceProjection} from "./source-projection.mjs";
+import {exactNumeric} from "./exact-numeric.mjs";
 import {parseFlags,summarizeIndustry,formatCliError} from "./cli.mjs";
 import {parseScoped,sortRows,compareStrings,canonicalBindings,lexicalBindings,typedQueryRows} from "./query-bindings.mjs";
 
@@ -159,6 +160,64 @@ export async function manufacturingProofGate(data,ontology,shapes,report) {
     exactReplayVerified:true,directProofRowsVerified:true,localShapeConforms:conformance.conforms,rows};
 }
 
+// A monetary allowance is not a balance. Use the replayed inverse
+// provenance fact, independently witnessed by Core's bounded proof query,
+// before reporting a value from either explicitly separate FHIR example.
+// Local conformance/provenance is not source authentication or coverage advice.
+export async function payerProofGate(data,ontology,shapes,report) {
+  const ns="https://example.org/t2k/healthcare-story/";
+  const xsd="http://www.w3.org/2001/XMLSchema#";
+  const prov="http://www.w3.org/ns/prov#wasDerivedFrom";
+  const allowance=ns+"E2501-F3", claim=ns+"R3500";
+  const allowanceSource="https://hl7.org/fhir/R5/coverageeligibilityresponse-example-benefits.json.html";
+  const claimSource="https://hl7.org/fhir/R5/claimresponse-example.json.html";
+  const all=[...data,...ontology];
+  assert(verifyOwlLineage(all,report),"Payer Core proof gate rejected altered report");
+  const direct=queryRows(storeFor(all),compileOwlProofs(all).query);
+  assert(direct.length>0&&direct.length<=2000&&verifyOwlProofs(all,direct),"Payer direct proof checks failed");
+  const conformance=await checkShapes(data,shapes);
+  const values=(subject,predicate)=>data.filter(q=>q.subject.value===subject&&q.predicate.value===predicate).map(q=>q.object);
+  const one=(s,p)=>{const v=values(s,p);return v.length===1?v[0]:undefined;};
+  const literal=(s,p,datatype)=>{const t=one(s,ns+p);return t?.termType==="Literal"&&t.datatype.value===xsd+datatype?t.value:undefined;};
+  const money=(s,p)=>{const x=literal(s,p,"decimal");if(x===undefined)return;try{const normalized=exactNumeric(x,xsd+"decimal");if(!normalized.startsWith("-")&&normalized.length<=24)return normalized;}catch{}};
+  const currency=s=>{const c=literal(s,"currency","string");return /^[A-Z]{3}$/.test(c??"")?c:undefined;};
+  function provenance(subject,source){
+    const edge=one(subject,prov);
+    if(edge?.termType!=="NamedNode"||edge.value!==source||conformance.violations.some(v=>v.focus===subject))return;
+    const match=report.facts.find(f=>f.s===source&&f.p===ns+"isSourceOfMappedObservation"&&f.o===subject&&!f.asserted&&f.derivations.some(d=>d.rule==="inverse"));
+    if(!match||!direct.some(row=>equal(row,match)))return;
+    return {conclusion:{s:match.s,p:match.p,o:match.o},derivations:match.derivations};
+  }
+  // Exact decimal subtraction without converting amounts to IEEE754.
+  function subtract(a,b){
+    const [aw,af=""]=a.split("."),[bw,bf=""]=b.split(".");
+    const scale=Math.max(af.length,bf.length);
+    const av=BigInt(aw+af.padEnd(scale,"0")),bv=BigInt(bw+bf.padEnd(scale,"0"));
+    const difference=av-bv,sign=difference<0n?"-":"",digits=(difference<0n?-difference:difference).toString().padStart(scale+1,"0");
+    return exactNumeric(sign+(scale?digits.slice(0,-scale)+"."+digits.slice(-scale):digits),xsd+"decimal");
+  }
+  const unknown=(question,reason)=>({question,status:"unknown",reason});
+  const ap=provenance(allowance,allowanceSource),cp=provenance(claim,claimSource);
+  const amount=money(allowance,"allowedAmount"),ac=currency(allowance);
+  const allowanceScope=literal(allowance,"categoryCode","string")==="F3"&&literal(allowance,"network","string")==="in"&&literal(allowance,"unit","string")==="individual"&&literal(allowance,"term","string")==="annual";
+  const anchor=literal(allowance,"sourcePath","string");
+  const hasUsage=values(allowance,ns+"usedAmount").length!==0||values(allowance,ns+"historyComplete").length!==0||values(allowance,ns+"benefitPeriodVerified").length!==0;
+  const reported=ap&&amount!==undefined&&ac&&allowanceScope&&anchor
+    ?{question:"reported-allowance",status:"reported_example_value",amount,currency:ac,source:allowanceSource,sourcePath:anchor,proof:ap}
+    :unknown("reported-allowance","missing_or_unverified_provenance_or_fields");
+  // The reviewed public example does NOT contain usedMoney or benefit period.
+  // A local assertion is not independent usage evidence. No remaining monetary
+  // amount is calculated or borrowed from the unrelated claim example.
+  const remaining=unknown("remaining-balance",hasUsage?"additional_local_usage_not_independently_sourced":"usage_and_verified_benefit_period_not_supplied");
+  const paid=money(claim,"paymentAmount"),benefit=money(claim,"totalBenefitAmount"),cc=currency(claim);
+  const claimAnchor=literal(claim,"sourcePath","string");
+  const gap=cp&&paid!==undefined&&benefit!==undefined&&cc&&claimAnchor
+    ?{question:"separate-claim-gap",status:"reported_example_difference",amount:subtract(paid,benefit),currency:cc,source:claimSource,sourcePath:claimAnchor,proof:cp,calculation:{payment:paid,reportedBenefit:benefit,operation:"payment minus reported benefit"}}
+    :unknown("separate-claim-gap","missing_or_unverified_provenance_or_fields");
+  return {status:"review_only",authorization:"not_authorized",scope:"Separate historical FHIR informative examples, not member coverage, eligibility, clinical guidance, claim adjudication or source completeness.",
+    exactReplayVerified:true,directProofRowsVerified:true,localShapeConforms:conformance.conforms,rows:[reported,remaining,gap]};
+}
+
 export async function runExample(slug) {
   assert(EXAMPLES.includes(slug),"Unknown example; choose "+EXAMPLES.join(", "));
   const dir=path.join(root,"examples",slug);
@@ -254,6 +313,9 @@ export async function runExample(slug) {
   }:slug==="industrial-manufacturing"?{
     baseline:await manufacturingProofGate(data,ontology,shapes,before),
     afterRemovingEvidence:await manufacturingProofGate(editedData,ontology,shapes,after)
+  }:slug==="payer"?{
+    baseline:await payerProofGate(data,ontology,shapes,before),
+    afterRemovingEvidence:await payerProofGate(editedData,ontology,shapes,after)
   }:undefined;
   await verifySnapshotInputs(pins,readBytes);
   return {

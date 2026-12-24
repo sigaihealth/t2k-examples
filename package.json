@@ -15,7 +15,8 @@
     "pin:snapshots": "node scripts/pin-snapshots.mjs",
     "pattern:relational": "node scripts/pattern-cli.mjs relational",
     "pattern:agent": "node scripts/pattern-cli.mjs agent",
-    "pattern:relational:pin": "node patterns/relational-first/pin-fixture.mjs"
+    "pattern:relational:pin": "node patterns/relational-first/pin-fixture.mjs",
+    "benchmark:evidence": "node scripts/evidence-gate-benchmark.mjs"
   },
   "dependencies": {
     "@t2kai/core": "0.10.0",

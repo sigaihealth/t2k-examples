@@ -64,10 +64,10 @@ export function summarizeIndustry(r){
   }
   if(r.domainProofGate){
     for(const [label,gate] of [["baseline",r.domainProofGate.baseline],["after removal",r.domainProofGate.afterRemovingEvidence]]){
-      lines.push("Core-backed "+(r.example==="automotive"?"assembly":"inspection")+" review — "+label+" (no authorization):");
-      for(const row of gate.rows) lines.push("  "+safe((row.assembly??row.weld).split("/").at(-1))+" | "+safe(row.status)+" | "+safe(row.lot??row.recordId??row.reason));
+      lines.push("Core-backed "+(r.example==="automotive"?"assembly":r.example==="payer"?"payer provenance":"inspection")+" review — "+label+" (no authorization):");
+      for(const row of gate.rows) lines.push("  "+safe((row.assembly??row.weld??row.question).split("/").at(-1))+" | "+safe(row.status)+" | "+safe(row.lot??row.recordId??(row.amount!==undefined?row.amount+" "+row.currency:row.reason)));
     }
-    lines.push(r.example==="automotive"?"Review candidates require one replayed Core property-chain conclusion, an independent direct proof witness and no local shape gap on that assembly. Nonmatch is scope-limited, never clearance.":"Raw labels are diagnostic. Unique identity, matching operation, attributed timely record, local shape and verified Core machine proof gate the supplied label; no quality release.");
+    lines.push(r.example==="automotive"?"Review candidates require one replayed Core property-chain conclusion, an independent direct proof witness and no local shape gap on that assembly. Nonmatch is scope-limited, never clearance.":r.example==="payer"?"Verified inverse provenance gates example values; missing usage and benefit period prevent any remaining-balance answer. The separate claim gap is not a benefit balance.":"Raw labels are diagnostic. Unique identity, matching operation, attributed timely record, local shape and verified Core machine proof gate the supplied label; no quality release.");
   }
   lines.push(...shapeLines("SHACL counterexample",r.shapesAfter),
     "Core inferred (not asserted): "+proof(r.lineage.inferredConclusion),

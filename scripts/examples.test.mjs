@@ -166,3 +166,40 @@ test("industrial gate rejects altered proof and withholds missing provenance, fu
     assert.equal(g.rows.find(row=>row.weld===ns+"w1").status,"unknown");
   }
 });
+
+test("payer proof gates reported allowance and separate claim gap, never invents a balance",async()=>{
+  const r=await runExample("payer"),{baseline,afterRemovingEvidence:after}=r.domainProofGate;
+  const row=(g,q)=>g.rows.find(x=>x.question===q);
+  assert.deepEqual([row(baseline,"reported-allowance").amount,row(baseline,"reported-allowance").currency],["2000","SAR"]);
+  assert.equal(row(baseline,"reported-allowance").proof.derivations[0].rule,"inverse");
+  assert.deepEqual([row(baseline,"separate-claim-gap").amount,row(baseline,"separate-claim-gap").currency],["10","USD"]);
+  assert.equal(row(baseline,"remaining-balance").status,"unknown");
+  assert.equal(row(after,"reported-allowance").status,"unknown");
+  assert.equal(row(after,"separate-claim-gap").amount,"10");
+  for(const g of [baseline,after]){
+    assert.equal(g.authorization,"not_authorized");
+    assert.equal(g.exactReplayVerified,true);
+    for(const r of g.rows.filter(r=>r.status==="unknown"))assert(!("amount" in r)&&!("proof" in r));
+  }
+});
+test("payer gate rejects forged/stale evidence and refuses unsupported locally asserted usage",async()=>{
+  const {payerProofGate}=await import("./run.mjs");
+  const {deriveOwlLineage}=await import("@t2kai/core/owl-lineage");
+  const {DataFactory:f}=await import("n3");
+  const ns="https://example.org/t2k/healthcare-story/",xsd="http://www.w3.org/2001/XMLSchema#";
+  const dir=new URL("../examples/payer/",import.meta.url);
+  const [data,ontology,shapes]=await Promise.all(["data.ttl","ontology.ttl","shapes.ttl"].map(async n=>new Parser().parse(await fs.readFile(new URL(n,dir),"utf8"))));
+  const report=deriveOwlLineage([...data,...ontology]);
+  const claim=f.namedNode(ns+"E2501-F3");
+  const added=[...data,
+    f.quad(claim,f.namedNode(ns+"usedAmount"),f.literal("50",f.namedNode(xsd+"decimal"))),
+    f.quad(claim,f.namedNode(ns+"usedCurrency"),f.literal("SAR")),
+    f.quad(claim,f.namedNode(ns+"historyComplete"),f.literal("true",f.namedNode(xsd+"boolean"))),
+    f.quad(claim,f.namedNode(ns+"benefitPeriodVerified"),f.literal("true",f.namedNode(xsd+"boolean")))];
+  await assert.rejects(payerProofGate(added,ontology,shapes,report),/rejected altered report/);
+  const local=await payerProofGate(added,ontology,shapes,deriveOwlLineage([...added,...ontology]));
+  assert.equal(local.rows.find(x=>x.question==="remaining-balance").status,"unknown");
+  const forged=structuredClone(report),fact=forged.facts.find(x=>x.o===claim.value&&x.p===ns+"isSourceOfMappedObservation");
+  fact.derivations[0].depth+=1;
+  await assert.rejects(payerProofGate(data,ontology,shapes,forged),/rejected altered report/);
+});

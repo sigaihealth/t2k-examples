@@ -174,3 +174,27 @@ for the bounded profile and limitations.
 Original code/model files are Apache-2.0; third-party source data and reference artifacts retain their own terms. See [LICENSE](LICENSE), [NOTICE](NOTICE), [DATA-SOURCES.md](DATA-SOURCES.md), and individual READMEs. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Contributions should preserve source attribution and actual-vs-fictional labels with runnable tests; never submit credentials, private customer records, patient records, or operational grid/safety data.
 
 No example is medical, financial, recall, plant release, navigation, or operational safety advice. Named sources are not represented as T2K clients.
+
+### Two-domain evidence-gate regression
+
+```sh
+npm run example -- payer --summary
+npm run benchmark:evidence
+```
+
+The healthcare payer example uses two **separate historic public HL7 FHIR
+informative examples**, not real member data. It reports a 2,000 SAR allowance
+and the separate 10 USD difference between a reported claim's payment and
+benefit, only when exact local evidence, typed fields, a replayed Core inverse
+provenance inference and an independent direct proof witness agree. The
+remaining balance is **unknown**: usage history and a verified benefit period
+are not supplied. Removing the allowance provenance edge withholds the
+allowance while the separately sourced USD difference remains unchanged.
+Local SHACL/conformance and provenance do not authenticate a source or determine
+eligibility, clinical care, payment, or authorization.
+
+The deterministic regression checks 14 manually labeled outcomes (automotive
+assembly review and payer provenance, before and after a missing-evidence
+challenge), including explicit abstentions, and reruns the exact pinned
+snapshots. This is not a statistical evaluation of unseen questions or a
+comparison against a natural-language RAG model.
