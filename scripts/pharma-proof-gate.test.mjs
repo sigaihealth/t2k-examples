@@ -31,7 +31,7 @@ function abstained(gate,p,reason){
 }
 test("four exact selected package reports require actual Core direct property-chain proof; removing one link is unknown", async()=>{
   const report=await runExample("pharma");
-  assert.equal(report.engine,"@t2kai/core@0.10.0");
+  assert.equal(report.engine,"@t2kai/core@0.11.0");
   const {baseline,afterRemovingEvidence:after}=report.domainProofGate;
   assert.equal(baseline.rows.length,4);assert.equal(after.rows.length,4);
   assert.deepEqual(baseline.rows.map(r=>[r.packageNdc,r.listing.productNdc,r.status]),[

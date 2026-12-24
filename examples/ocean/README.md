@@ -13,7 +13,7 @@ npm ci
 npm run example -- ocean --summary
 ```
 
-The JSON output includes the source SHA-256, source-scoped SPARQL rows, SHACL report, Core's inferred conclusion with asserted premises, replay verification, and the effect of removing one assertion. Expected: 2 station rows, one temperature bound; one SHACL gap. Actual T2K Core 0.10.0 infers the local `reportedTemperatureUnit` relation via `sosa:hasResult / qudt:unit`. The exact original replay passes, modified proof fails, and removing the result link makes the selected conclusion unsupported. Both temperature fields become unbound; two validation gaps appear. The original raw records and graph remain unchanged.
+The JSON output includes the source SHA-256, source-scoped SPARQL rows, SHACL report, Core's inferred conclusion with asserted premises, replay verification, and the effect of removing one assertion. Expected: 2 station rows, one temperature bound; one SHACL gap. Actual T2K Core 0.11.0 infers the local `reportedTemperatureUnit` relation via `sosa:hasResult / qudt:unit`. The exact original replay passes, modified proof fails, and removing the result link makes the selected conclusion unsupported. Both temperature fields become unbound; two validation gaps appear. The original raw records and graph remain unchanged.
 
 ### Core-backed reported-value gate
 

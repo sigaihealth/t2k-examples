@@ -8,7 +8,7 @@ From the repository root, after `npm ci`:
 npm run example -- industrial-manufacturing
 ```
 
-The shared runner uses the published `@t2kai/core@0.10.0` bounded OWL lineage API, a local RDF parser, SHACL and SPARQL. It must report:
+The shared runner uses the published `@t2kai/core@0.11.0` bounded OWL lineage API, a local RDF parser, SHACL and SPARQL. It must report:
 
 - SHACL **not conformant**, because w3 has no inspection evidence. Do not treat conformance as global quality assurance.
 - `question.rq`: 4 rows. The `w3` evidence is unbound. `duplicate-ids.rq`: I-004 occurs on **2 distinct evidence nodes**. A raw passing label in `w4` is not sufficient to clear the duplicate evidence.

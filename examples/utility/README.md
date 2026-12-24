@@ -1,6 +1,6 @@
 # Energy utilities: reconcile reporting quantities and evidence
 
-This read-only example uses the **published `@t2kai/core@0.10.0` package**
+This read-only example uses the **published `@t2kai/core@0.11.0` package**
 for semantic lineage and impact; N3 parses original local Turtle,
 rdf-validate-shacl validates original teaching shapes, and Oxigraph executes
 fixed SPARQL. The factual input is a public national EIA statistic table,

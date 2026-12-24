@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 22 or 24 LTS and `npm ci --ignore-scripts`. Run `npm test` and the changed example's `--summary` and raw JSON output locally. The repo illustrates bounded, deterministic Core 0.10.0 evidence workflows, not a production action service.
+Use Node.js 22 or 24 LTS and `npm ci --ignore-scripts`. Run `npm test` and the changed example's `--summary` and raw JSON output locally. The repo illustrates bounded, deterministic Core 0.11.0 evidence workflows, not a production action service.
 
 For a new or changed example, follow the [template exercise](README.md#adapt-a-template-safely-15-minute-exercise) and review:
 
