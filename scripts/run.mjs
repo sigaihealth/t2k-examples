@@ -13,6 +13,7 @@ import {
 } from "@t2kai/core/owl-lineage";
 import { compileOwlProofs, verifyOwlProofs } from "@t2kai/core/owl-proofs";
 import {checkSourceProjection} from "./source-projection.mjs";
+import {parseFlags,summarizeIndustry,formatCliError} from "./cli.mjs";
 import {parseScoped,sortRows,compareStrings,canonicalBindings,lexicalBindings,typedQueryRows} from "./query-bindings.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
@@ -194,11 +195,17 @@ export async function runExample(slug) {
   };
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const slug=process.argv[2];
-  if(!slug || process.argv.length!==3) {
-    console.error("Usage: npm run example -- <"+EXAMPLES.join("|")+">");process.exitCode=2;
-  } else {
-    try { console.log(JSON.stringify(await runExample(slug),null,2)); }
-    catch(err){console.error(err);process.exitCode=1;}
+  let options;
+  try{
+    options=parseFlags(process.argv.slice(2),{allowPositionals:1});
+    if(!EXAMPLES.includes(options.positional[0]))throw Error("Unknown or missing example; choose "+EXAMPLES.join(", "));
+  }catch(err){
+    console.error(err.message+"\nUsage: npm run example -- <slug> [--summary|--json]");process.exitCode=2;
+  }
+  if(options&&process.exitCode!==2) {
+    try {
+      const report=await runExample(options.positional[0]);
+      console.log(options.mode==="summary"?summarizeIndustry(report):JSON.stringify(report,null,2));
+    } catch(err){console.error(formatCliError("Example "+options.positional[0],err));process.exitCode=1;}
   }
 }

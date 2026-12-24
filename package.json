@@ -13,8 +13,9 @@
     "test": "node --test scripts/*.test.mjs patterns/*/*.test.mjs",
     "check": "npm test",
     "pin:snapshots": "node scripts/pin-snapshots.mjs",
-    "pattern:relational": "node patterns/relational-first/run.mjs",
-    "pattern:agent": "node patterns/governed-ai-agent/run.mjs"
+    "pattern:relational": "node scripts/pattern-cli.mjs relational",
+    "pattern:agent": "node scripts/pattern-cli.mjs agent",
+    "pattern:relational:pin": "node patterns/relational-first/pin-fixture.mjs"
   },
   "dependencies": {
     "@t2kai/core": "0.10.0",

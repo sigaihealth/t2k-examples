@@ -6,17 +6,46 @@
 
 Each example uses the published **`@t2kai/core@0.10.0`** package, not a mocked implementation or an unreleased branch. Inspect the attributed public evidence, original domain RDF projection, OWL teaching axiom, SHACL shapes, SPARQL query, expected answers, and Core's actual evidence lineage. Some source facts are observed public records or published standards examples; some operational fixtures are deliberately fictional. The distinction is part of the example, not an inferred deployment or customer claim.
 
-## Quick start
+## Start here: your first Core 0.10.0 answer
 
-Requires Node.js 20.10 or later and npm. Use a supported Node 22 or 24 LTS release. Node 20 remains a historical compatibility test lane only; its [official support ended April 30, 2026](https://github.com/nodejs/Release/blob/main/schedule.json). No database server, AI API key, cloud account, or production connector.
+Use **Node 22 or 24 LTS** and npm. The industry and architecture examples use the published Core 0.10.0. Node 20 remains a historical compatibility test lane only; its [official support ended April 30, 2026](https://github.com/nodejs/Release/blob/main/schedule.json). No database server, AI API key, cloud account, or production connector.
 
 ```bash
 git clone https://github.com/sigaihealth/t2k-examples.git
 cd t2k-examples
 npm ci --ignore-scripts
 npm test
-npm run example -- ocean
+npm run example -- automotive --summary
 ```
+
+The first run should include these lines (excerpt from the actual local output):
+
+```text
+Run status: PASSED reviewed fixture assertions, not a business decision.
+Engine: @t2kai/core@0.10.0 | authorization: not_authorized
+SHACL baseline: NONCONFORMANT (review gaps); 1 violation(s)
+  assembly=https://t2k.ai/examples/automotive/ASSEMBLY-300 | lot=UNKNOWN (unbound)
+SHACL counterexample: NONCONFORMANT (review gaps); 2 violation(s)
+Replay: exact=true; altered report rejected=true; changed graph rejected=true; direct target witnessed=true
+```
+
+**This is a successful test of a missing-data case**, not a validated automotive decision. The query reports the observed LOT-A links of assemblies 100 and 200, the unresolved assembly 300 and the explicit LOT-B link of assembly 400. Removing one asserted part link makes assembly 200 unresolved and destroys the selected Core proof. Never interpret missing links as safety clearance. Run `npm run example -- automotive --json` (or omit `--summary`) for the existing full JSON contract: typed bindings, exact query/source hashes, proof details and SHACL findings. Errors still exit nonzero, with the failed artifact/expectation and review guidance.
+
+**Next, choose your entry point:**
+
+- Already have SQL? `npm run pattern:relational -- --summary`
+- Building an agent? `npm run pattern:agent -- --summary`
+- Explore other industries? Replace `automotive` with a slug in the table below.
+
+Try a controlled missing approval without editing any files:
+
+```bash
+npm run pattern:agent -- --summary --challenge missing
+```
+
+Expected: `Status: abstain`, `Core status: needs_review`, zero writes, no answer/citation/proof disclosed, and the original receipt against the altered fixture is rejected. In an application, obtain the authorized missing approval record from its source or return the case for human review; do not guess it or weaken the policy. This is a generic public denial/abstention, not a private diagnostics endpoint.
+
+### What the runner checks
 
 The runner checks the installed Core package version and its executable/contract inventory against the pinned 0.10.0 release build, then compares the shipped local source, fixture, ontology, shapes, manifest and query bytes against `snapshot-lock.json`. It emits a JSON result with those local source-integrity checks, SPARQL rows, SHACL validation findings, the inferred conclusion and its premises/schema, and what changes when one asserted statement is removed. The test command runs all nine. After dependency installation, all examples run locally without network requests. Shape nonconformance is expected in several fixtures: an intentional evidence gap is not a test failure when it matches the declared expectation. Graph-local blank-node labels are normalized by occurrence for the exact artifact bytes to keep repeat runs deterministic; this is not canonicalization of arbitrary isomorphic RDF graphs. The read-only verification workflow pins action commits, disables persisted checkout credentials, uses a locked install without package scripts and records actual Node/npm versions. It runs an npm advisory audit on the supported Node 24 lane. The SELECT rows are diagnostic observations over the asserted graph, not a conformance certificate or an authorized business answer. A result can remain visible alongside a local shape failure, but do not interpret unsupported, unbound or missing paths as negative facts. The report separately identifies the actual Core-derived conclusion and its removed premise.
 
@@ -42,11 +71,11 @@ For the five record-derived examples (pharma, finance, payer, utility and ocean)
 - [Governed AI agent](patterns/governed-ai-agent/): a deterministic mock planner behind a host-enforced allowlist and evidence gate. Execute actual Core typed graph functions and OWL lineage on a synthetic work-order graph; cite the accepted records, abstain when they are incomplete, deny unauthorized tools and keep write proposals for human review. No production LLM/MCP server or writeback is enabled.
 
 ```bash
-npm run pattern:relational
-npm run pattern:agent
+npm run pattern:relational -- --summary
+npm run pattern:agent -- --summary
 ```
 
-Both commands run locally with no production credentials. The default test suite also executes both patterns. For the optional SQL PostgreSQL test, see the relational-first README's scratch-database requirement.
+Both commands run locally with no production credentials. Omit `--summary` (or pass `--json`) for the original raw JSON outputs. The default test suite also executes both patterns. For the optional SQL PostgreSQL test, see the relational-first README's scratch-database requirement.
 
 ## Architecture
 
@@ -92,14 +121,56 @@ console.log(compareOwlLineage(report, after).lost);
 
 See [scripts/run.mjs](scripts/run.mjs) for the actual implementation, output and assertions. For a new application, see [T2K Core packages and tools](https://github.com/sigaihealth/t2k-core) including `@t2kai/mcp` and `create-t2k`; the industry examples themselves do not need an MCP server or scaffold.
 
-## Create your own template
+## Adapt a template safely (15-minute exercise)
 
-Copy one example folder into a working directory of your own. Keep each source snapshot, local model, shapes, query and expected answers versioned. Define one **non-asserted** inference target and a real supporting assertion removal in `example.json`. Update the runner's explicit example list when adding a new template so all tests execute it. Intentionally edit your own local source snapshot, RDF mapping, shapes, queries, expected rows, and exact proof/removed premise together. Review differences and keep actual-versus-fictional labels; then explicitly regenerate the local fixture pins with `npm run pin:snapshots -- --reviewed` and rerun `npm test`. This deliberately re-pins your reviewed inputs; it is never run automatically and does not authenticate the edits. The five selected field-projection checks remain separately enforced, so changing only the JSON or only its mapped RDF still fails. The existing cases provide examples of named classes, inverse properties and property chains. The full runner never fetches ontology imports or source data.
+Start on your own local branch/fork, without real records. In this exercise only
+rename one **fictional** assembly that is not the inferred proof target. No value,
+identity join or safety decision is guessed.
 
-Read [DATA-SOURCES.md](DATA-SOURCES.md) before copying fixtures. See the Core [release documentation](https://github.com/sigaihealth/t2k-core/blob/core-v0.10.0/docs/releases/0.10.0.md) for the bounded profile and limitations.
+1. `git switch -c my-first-template` and copy `examples/automotive` to `examples/my-lot`. Keep its public contextual references distinct from the synthetic fixture. Add `"my-lot"` to the explicit `EXAMPLES` list in `scripts/run.mjs` so the runner/test suite recognizes it.
+2. In the **copy only**, review `fixture.ttl` and change the exact fictional ID `ASSEMBLY-400` to `ASSEMBLY-401`. Change that same ID in both before/after expectations in `example.json`, and in both exact RDF term bindings in **`query-bindings.json`**. Update the copied README's label. Leave the other data, shape, query, inferred target and removed premise unchanged. LOT-B remains a known alternate within the supplied fiction; no assertion about actual safety.
+3. For URI bindings the typed expected value is `{"type":"uri","value":"https://t2k.ai/examples/automotive/ASSEMBLY-401"}`; it is **not** the same as a string literal. For a numeric result include its actual RDF datatype (e.g. `{"type":"literal","value":"2","datatype":"http://www.w3.org/2001/XMLSchema#integer"}`). An unbound variable is omitted, not `""`, zero, or a null literal. Both typed and display expectations must cover baseline and counterexample.
+4. Read `ontology.ttl` (local OWL model), `shapes.ttl` (local explicit-data checks) and `question.rq` (parameter/scoping logic). Compute independently what the edited fixture should return. Ensure the inference target in `example.json` is still non-asserted and its exact asserted removal genuinely loses it. Review `git diff` and source licence/actual-vs-fictional labels before accepting new fixture pins. Never generate expected rows from the same execution under test and call that evaluation.
+5. Run:
+
+```bash
+npm run pin:snapshots -- --reviewed
+npm run example -- my-lot --summary
+npm test
+```
+
+The copied example should show 401 (not 400), the same two LOT-A review candidates, the same unknown 300 and lost conclusion after removing the selected premise. The explicit pin command only records reviewed local bytes; it is never invoked on a failed test, never establishes source authenticity and does not repair mismatched RDF or expectations. If a file changed accidentally, restore the original reviewed bytes instead.
+
+For a genuinely new domain, replace the toy IDs/projection with authorized, versioned
+sources and explicit identity/relationship mapping. Set scoped required/missing
+evidence rules, properties and expected output; independently test duplicate,
+ambiguous, stale, absent and wrong-scope evidence. If copying one of the five
+actual-record-derived fixtures, its selected-field checks in
+`scripts/source-projection.mjs` are domain-specific: add an explicit independent
+source-to-RDF validation for your new slug, do not assume the original checker
+automatically applies. Keep facts and interpretation separate. A local graph
+could be backed by SQL or a graph store; no database/connector migration is
+implied by this example.
+
+For SQL-first adaptation, see [the relational checklist](patterns/relational-first/README.md#adapt-the-sql-first-pattern) and the separate reviewed `fixture-lock.json` procedure. For agents, start with [the finite tool contract](patterns/governed-ai-agent/) and preserve the host-owned scope/identity/policy gate. No generic automatic ontology ingestion or production authorization is promised.
+
+## Package and tutorial versions
+
+| Choose this | Tested release and boundary |
+|---|---|
+| This repository, local OWL proof and typed graph functions | Published `@t2kai/core@0.10.0`; bounded/experimental graph and inference surfaces. |
+| Separate local MCP adapter | Published [`@t2kai/mcp@0.5.0`](https://www.npmjs.com/package/@t2kai/mcp/v/0.5.0), pins Core **0.8.0**. Default tools read/propose; not a transport for the 0.10.0 proof example without independently tested adaptation. |
+| Separate decision lifecycle scaffold | Published [`create-t2k@0.6.0`](https://www.npmjs.com/package/create-t2k/v/0.6.0), generated project pins Core **0.8.0**. `npx create-t2k@0.6.0 my-loop`, then `cd my-loop && npm start`. Optional persisted lifecycle needs Docker/local scratch DB. |
+| Historical tutorials | Crew browser demo Core 0.7.0; older decision-loop tutorial scaffold 0.5.0 and MCP 0.4.0/Core 0.5.0. Follow their tested pins, not a mixed upgrade. |
+
+No separate MCP or scaffold package is required to run these examples. Do not
+upgrade a pinned runtime without revalidating its executable inventory, proofs and
+receipts. Read [DATA-SOURCES.md](DATA-SOURCES.md) before copying fixtures and the
+Core [release documentation](https://github.com/sigaihealth/t2k-core/blob/core-v0.10.0/docs/releases/0.10.0.md)
+for the bounded profile and limitations.
 
 ## Licensing and contributions
 
-Original code/model files are Apache-2.0; third-party source data and reference artifacts retain their own terms. See [LICENSE](LICENSE), [NOTICE](NOTICE), [DATA-SOURCES.md](DATA-SOURCES.md), and individual READMEs. Contributions should preserve source attribution and actual-vs-fictional labels with runnable tests; never submit credentials, private customer records, patient records, or operational grid/safety data.
+Original code/model files are Apache-2.0; third-party source data and reference artifacts retain their own terms. See [LICENSE](LICENSE), [NOTICE](NOTICE), [DATA-SOURCES.md](DATA-SOURCES.md), and individual READMEs. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Contributions should preserve source attribution and actual-vs-fictional labels with runnable tests; never submit credentials, private customer records, patient records, or operational grid/safety data.
 
 No example is medical, financial, recall, plant release, navigation, or operational safety advice. Named sources are not represented as T2K clients.

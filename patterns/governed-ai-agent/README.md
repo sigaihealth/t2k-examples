@@ -29,16 +29,32 @@ The local tool interface is an ordinary JavaScript adapter, not a live MCP serve
 From the enclosing public examples repository root:
 
 ```sh
-npm ci
-node patterns/governed-ai-agent/run.mjs
+npm ci --ignore-scripts
+npm run pattern:agent -- --summary
 node --test patterns/governed-ai-agent/agent.test.mjs
 ```
 
 Or pass the finite proposal question:
 
 ```sh
-node patterns/governed-ai-agent/run.mjs 'Propose a note for work order WO-17.'
+npm run pattern:agent -- --summary 'Propose a note for work order WO-17.'
 ```
+
+Omit `--summary` (or use `--json`) for the unchanged public receipt JSON.
+
+Run the explicit missing-approval challenge:
+
+```sh
+npm run pattern:agent -- --summary --challenge missing
+```
+
+It prepares a separate host fixture with the `manual.approved` claim absent.
+Actual Core returns `needs_review`; the host returns `abstain`, no answer or
+selected citations/proof, zero writes and `not_authorized`. Replaying the original
+receipt against the changed fixture is rejected. Request missing approved
+evidence from its authorized source, or review; do not bypass the host policy.
+The demo is fixed to its documented work-order question; arbitrary prompts
+do not become new query programs.
 
 Expected answer: work order **WO-17 → A-17 → M-17, revision v3**, supported by four specific source claims. The actual Core compiler validates an authored ontology pack and typed operator program. The runtime joins accepted, scoped claims, checks evidence and freshness (one hour in the fixed fictional time slice), filters on approval status, and projects the selected identity and revision. Only when the query produces one unique completed row does the application derive a second **association** proof (order refers-to asset, asset documented-by manual). This proof does not independently prove approval or authorization: the approval and revision are separate cited claims. The public receipt includes the actual Core result status, binding and opaque result hash, **only selected row supporting citations**, proof schema/premises and replay checks. The full Core result may contain considered/excluded claims, traces and alternate rows; those stay within trusted execution and are not returned. The receipt replays by recomputing the full result with the independently supplied trusted host context. The opaque hash is not a signature or a substitute for authorization. A missing proof premise removes the association. Replaying with changed graph or tampered receipt fails.
 
