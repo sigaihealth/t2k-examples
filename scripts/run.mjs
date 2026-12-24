@@ -4,26 +4,68 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { Parser, Store as N3Store, Writer } from "n3";
+import { createRequire } from "node:module";
+import { Store as N3Store, Writer } from "n3";
 import SHACLValidator from "rdf-validate-shacl";
 import oxigraph from "oxigraph";
 import {
   deriveOwlLineage, verifyOwlLineage, compareOwlLineage, owlTriple
 } from "@t2kai/core/owl-lineage";
 import { compileOwlProofs, verifyOwlProofs } from "@t2kai/core/owl-proofs";
+import {checkSourceProjection} from "./source-projection.mjs";
+import {parseScoped,sortRows,compareStrings,canonicalBindings,lexicalBindings,typedQueryRows} from "./query-bindings.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 export const EXAMPLES=Object.freeze(["automotive","retail-cpg","industrial-manufacturing",
   "smart-buildings-field-service","pharma","finance","payer","utility","ocean"]);
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const equal=(a,b)=>a.s===b.s&&a.p===b.p&&a.o===b.o;
-const sortRows=rows=>rows.map(row=>Object.fromEntries(Object.entries(row).sort(([a],[b])=>a.localeCompare(b))))
-  .sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
-const parse=(text,scope)=>new Parser({format:"text/turtle",blankNodePrefix:scope+"_"}).parse(text);
+const parse=parseScoped;
 
 function validateFile(file) {
   assert(typeof file==="string" && /^[a-zA-Z0-9_.-]+$/.test(file) && file!=="."&&file!=="..","Expected a local named artifact");
   return file;
+}
+// The lock is a release fixture pin, not a signature or external source authenticity check.
+export async function verifySnapshotInputs(pins,read) {
+  assert(pins&&typeof pins==="object"&&!Array.isArray(pins),"Missing released snapshot input pins");
+  const names=Object.keys(pins);
+  assert(names.length>0&&names.includes("example.json"),"Snapshot pin must include manifest");
+  const contents=new Map();
+  for (const name of names) {
+    validateFile(name);
+    assert(/^[a-f0-9]{64}$/.test(pins[name]),"Invalid snapshot hash");
+    const bytes=await read(name);
+    assert.equal(digest(bytes),pins[name],"Released snapshot input changed: "+name);
+    contents.set(name,bytes.toString("utf8"));
+  }
+  return contents;
+}
+async function coreIdentity() {
+  const require=createRequire(import.meta.url);
+  const pkgPath=require.resolve("@t2kai/core/package.json");
+  const meta=JSON.parse(await fs.readFile(pkgPath,"utf8"));
+  assert.equal(meta.version,"0.10.0","Unexpected installed Core version");
+  const build=meta.t2kReasoningBuild;
+  assert.equal(build?.buildHash,"47d57331001f0bd8419f0d4da5b162513f7faf2bf46d3c5880db9d20385f403a","Unexpected installed Core build");
+  assert.equal(build.format,"t2k.reasoning-build.v1");
+  const canonical=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==="object"&&!Array.isArray(item)
+    ?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item);
+  const packageRoot=path.dirname(pkgPath),actual={};
+  async function visit(directory) {
+    assert(!(await fs.lstat(directory)).isSymbolicLink(),"Core executable symlink unsupported");
+    for(const entry of await fs.readdir(directory,{withFileTypes:true})) {
+      const full=path.join(directory,entry.name);
+      assert(!entry.isSymbolicLink(),"Core executable symlink unsupported");
+      if(entry.isDirectory()) await visit(full);
+      else if(/\.(js|json)$/.test(entry.name)) actual[path.relative(packageRoot,full).split(path.sep).join("/")]=digest(await fs.readFile(full));
+    }
+  }
+  await visit(path.join(packageRoot,"dist"));
+  assert.equal(Object.keys(actual).length,25,"Unexpected Core build inventory");
+  assert.equal(canonical(actual),canonical(build.files),"Installed Core executable bytes differ from inventory");
+  assert.equal(digest(canonical({files:actual,exports:meta.exports,dependencies:meta.dependencies??{}})),build.buildHash,"Installed Core build manifest mismatch");
+  return {engine:"@t2kai/core@"+meta.version,buildHash:build.buildHash};
 }
 function storeFor(quads) {
   const nq=new Writer({format:"N-Quads"}).quadsToString(quads);
@@ -34,25 +76,43 @@ function queryRows(store,text) {
   assert(Array.isArray(result.results?.bindings),"Expected an explicit SELECT query");
   return sortRows(result.results.bindings.map(row=>Object.fromEntries(Object.entries(row).map(([key,v])=>[key,v.value]))));
 }
-async function checkShapes(quads,shapeQuads) {
+export async function checkShapes(quads,shapeQuads) {
   const validator=new SHACLValidator(new N3Store(shapeQuads));
   const report=await validator.validate(validator.factory.dataset(quads.map(q=>validator.factory.fromQuad(q))));
-  return {conforms:report.conforms, violations:report.results.map(r=>({
+  return {conforms:report.conforms, violations:sortRows(report.results.map(r=>({
     focus:r.focusNode?.value, path:r.path?.value, component:r.sourceConstraintComponent?.value,
-    messages:(r.message||[]).map?.(m=>m.value)||[]
-  }))};
+    messages:(r.message||[]).map(m=>m.value).sort(compareStrings)
+  })))};
 }
 export async function runExample(slug) {
   assert(EXAMPLES.includes(slug),"Unknown example; choose "+EXAMPLES.join(", "));
   const dir=path.join(root,"examples",slug);
-  const read=name=>fs.readFile(path.join(dir,validateFile(name)), "utf8");
+  const readBytes=name=>fs.readFile(path.join(dir,validateFile(name)));
+  const core=await coreIdentity();
+  const lock=JSON.parse(await fs.readFile(path.join(root,"snapshot-lock.json"),"utf8"));
+  assert.equal(lock.format,"t2k.example-snapshot.v1");
+  const pins=lock.examples[slug];
+  assert(pins&&typeof pins==="object","Missing reviewed example snapshot");
+  const diskInputs=(await fs.readdir(dir,{withFileTypes:true})).filter(e=>/\.(json|ttl|rq)$/.test(e.name));
+  assert(diskInputs.every(e=>e.isFile()&&!e.isSymbolicLink()),"Snapshot inputs must be ordinary files");
+  assert.deepEqual(diskInputs.map(e=>e.name).sort(),Object.keys(pins).sort(),"Snapshot pin inventory differs from example input files");
+  const verified=await verifySnapshotInputs(pins,readBytes);
+  const read=async name=>{
+    validateFile(name);
+    assert(verified.has(name),"Artifact missing released snapshot pin: "+name);
+    return verified.get(name);
+  };
   const manifestText=await read("example.json");
   const m=JSON.parse(manifestText);
+  const expectedBindings=JSON.parse(await read("query-bindings.json"));
+  assert(expectedBindings&&typeof expectedBindings==="object"&&!Array.isArray(expectedBindings),"Expected reviewed RDF binding labels");
   assert(typeof m.title==="string" && Array.isArray(m.queries) && m.queries.length>0);
   assert(typeof m.expectedConforms==="boolean");
+  assert.deepEqual(Object.keys(expectedBindings).sort(compareStrings),m.queries.map(q=>q.file).sort(compareStrings),"Typed binding inventory must exactly match query files");
   const texts=await Promise.all([read(m.data),read(m.ontology),read(m.shapes)]);
   const [data,ontology,shapes]=texts.map((s,i)=>parse(s,["data","ontology","shape"][i]));
   const evidence=[...data,...ontology];
+  const sourceProjection=checkSourceProjection(slug,data,verified);
   // Validate asserted domain data, not the additional OWL closure.
   const shapesBefore=await checkShapes(data,shapes);
   assert.equal(shapesBefore.conforms,m.expectedConforms,"Unexpected shape status; missingness must be explicit");
@@ -62,9 +122,16 @@ export async function runExample(slug) {
   for(const q of m.queries){
     assert(Array.isArray(q.expected), "Query requires an explicit expected row set");
     const query=await read(q.file);
-    const rows=queryRows(baselineStore,query);
+    const typed=expectedBindings[q.file];
+    assert(typed&&typeof typed==="object"&&!Array.isArray(typed),"Typed labels required for "+q.file);
+    assert.deepEqual(Object.keys(typed).sort(compareStrings),["expected","expectedAfter"],"Typed labels must cover both snapshots");
+    const wanted=canonicalBindings(typed.expected),wantedAfter=canonicalBindings(typed.expectedAfter);
+    assert.deepEqual(lexicalBindings(wanted),sortRows(q.expected),q.file+" typed baseline labels mismatch display labels");
+    assert.deepEqual(lexicalBindings(wantedAfter),sortRows(q.expectedAfter),q.file+" typed edit labels mismatch display labels");
+    const {rows,bindings}=typedQueryRows(baselineStore,query);
     assert.deepEqual(rows,sortRows(q.expected),q.file+" changed from its expected baseline");
-    inputs.push({q,query,rows});
+    assert.deepEqual(bindings,wanted,q.file+" RDF binding type/datatype/language changed");
+    inputs.push({q,query,rows,bindings,wantedAfter});
   }
   // The proof must not be an asserted statement, nor a disconnected demo graph.
   const target=m.proof?.target, remove=m.proof?.remove;
@@ -83,7 +150,8 @@ export async function runExample(slug) {
   // bounded proof rows demonstrate soundness only, not complete OWL reasoning.
   const compiled=compileOwlProofs(evidence);
   const direct=queryRows(storeFor(evidence),compiled.query);
-  assert(direct.length<=2000,"Core bounded proof query truncated");
+  assert(direct.length>0 && direct.length<=2000,"Core bounded proof query empty or truncated");
+  assert(direct.some(row=>equal(row,target)),"Core direct proof query did not independently witness selected target");
   assert(verifyOwlProofs(evidence,direct),"Core rejected SPARQL proof rows");
   // Hypothetical removal in a fresh local array. The original graph is immutable.
   const editedData=data.filter(q=>!equal(owlTriple(q),remove));
@@ -98,16 +166,21 @@ export async function runExample(slug) {
   if(m.expectedAfterConforms!==undefined) assert.equal(shapesAfter.conforms,m.expectedAfterConforms);
   if(m.expectedAfterViolationCount!==undefined) assert.equal(shapesAfter.violations.length,m.expectedAfterViolationCount);
   const editedStore=storeFor(editedData);
-  const queries=inputs.map(({q,query,rows})=>{
-    const afterRows=queryRows(editedStore,query);
-    if(q.expectedAfter!==undefined) assert.deepEqual(afterRows,sortRows(q.expectedAfter),q.file+" counterexample changed");
-    return {file:q.file,baseline:rows,afterRemovingEvidence:afterRows};
+  const queries=inputs.map(({q,query,rows,bindings,wantedAfter})=>{
+    const {rows:afterRows,bindings:afterBindings}=typedQueryRows(editedStore,query);
+    assert.deepEqual(afterRows,sortRows(q.expectedAfter),q.file+" counterexample changed");
+    assert.deepEqual(afterBindings,wantedAfter,q.file+" counterexample RDF binding type/datatype/language changed");
+    return {file:q.file,querySha256:pins[q.file],baseline:rows,baselineBindings:bindings,
+      afterRemovingEvidence:afterRows,afterRemovingEvidenceBindings:afterBindings};
   });
-  assert.deepEqual(await Promise.all([read(m.data),read(m.ontology),read(m.shapes)]),texts,"Source files unexpectedly changed");
+  await verifySnapshotInputs(pins,readBytes);
   return {
-    example:slug,title:m.title,engine:"@t2kai/core@0.10.0",
+    example:slug,title:m.title,engine:core.engine,coreBuildHash:core.buildHash,
     authorization:"not_authorized",scope:"offline example only; no consequential action",
-    sourceSha256:{data:digest(texts[0]),ontology:digest(texts[1]),shapes:digest(texts[2]),manifest:digest(manifestText)},
+    sourceIntegrity:{status:"matches_reviewed_local_snapshot",projection:sourceProjection,notSignature:true,externalAuthenticityVerified:false,sourceProjectionCompletenessVerified:false},
+    queryInterpretation:"Diagnostic SPARQL rows over asserted data, with exact URI/literal datatype/language bindings (unbound fields omitted) and query byte hashes, distinct from Core inferred facts and SHACL conformance; no validated or authorized business answer is asserted.",
+    sourceSha256:{data:digest(texts[0]),ontology:digest(texts[1]),shapes:digest(texts[2]),manifest:digest(manifestText),queryBindings:pins["query-bindings.json"]},
+    reviewedSnapshotHashes:pins,
     assertedDataTriples:data.length,localOntologyTriples:ontology.length,
     shapesBefore,shapesAfter,queries,
     lineage:{inferredConclusion:conclusion,assertedBefore:before.facts.filter(f=>f.asserted).length,
@@ -115,7 +188,7 @@ export async function runExample(slug) {
       removedEvidence:remove,lostConclusion:impact.lost.find(f=>equal(f,target)),
       lostCount:impact.lost.length,gainedCount:impact.gained.length,
       exactReplayVerified:true,tamperedReplayRejected:true,changedGraphReplayRejected:true,
-      boundedDirectProofCount:direct.length,directProofsVerified:true}
+      boundedDirectProofCount:direct.length,directProofsVerified:true,directTargetWitnessed:true}
   };
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

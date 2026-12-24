@@ -1,0 +1,53 @@
+{
+  "reported-allowance.rq": {
+    "expected": [
+      {
+        "allowed": {
+          "type": "literal",
+          "value": "2000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "currency": {
+          "type": "literal",
+          "value": "SAR",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      }
+    ],
+    "expectedAfter": []
+  },
+  "remaining-unknown.rq": {
+    "expected": [],
+    "expectedAfter": []
+  },
+  "separate-claim-gap.rq": {
+    "expected": [
+      {
+        "currency": {
+          "type": "literal",
+          "value": "USD",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "gap": {
+          "type": "literal",
+          "value": "10",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "currency": {
+          "type": "literal",
+          "value": "USD",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "gap": {
+          "type": "literal",
+          "value": "10",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      }
+    ]
+  }
+}

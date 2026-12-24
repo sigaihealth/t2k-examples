@@ -29,3 +29,13 @@ ex:ObservationShape
   sh:property [ sh:path ex:amount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
   sh:property [ sh:path ex:currency ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "USD" ] ;
   sh:property [ sh:path ex:asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "2026-12-23"^^xsd:date ] .
+
+# Compare every linked observation with its normalized position. Equality of
+# path value sets fails on disagreement in either direction; never silently
+# count only the normalized amount when evidence reports a conflicting value.
+ex:PositionShape
+  sh:property [ sh:path ( ex:observation ex:positionId ) ; sh:equals ex:positionId ] ;
+  sh:property [ sh:path ( ex:observation ex:assumedCounterpartyCik ) ; sh:equals ex:assumedCounterpartyCik ] ;
+  sh:property [ sh:path ( ex:observation ex:amount ) ; sh:equals ex:amount ] ;
+  sh:property [ sh:path ( ex:observation ex:currency ) ; sh:equals ex:currency ] ;
+  sh:property [ sh:path ( ex:observation ex:asOf ) ; sh:equals ex:asOf ] .

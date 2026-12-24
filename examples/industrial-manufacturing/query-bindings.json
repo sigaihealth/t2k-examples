@@ -1,0 +1,230 @@
+{
+  "question.rq": {
+    "expected": [
+      {
+        "anchor": {
+          "type": "literal",
+          "value": "inspection-v1#row-1",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "disposition": {
+          "type": "literal",
+          "value": "pass",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "evidence": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/e1"
+        },
+        "id": {
+          "type": "literal",
+          "value": "I-001",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "observed": {
+          "type": "literal",
+          "value": "2026-12-01T10:00:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w1"
+        }
+      },
+      {
+        "anchor": {
+          "type": "literal",
+          "value": "inspection-v1#row-2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "disposition": {
+          "type": "literal",
+          "value": "fail",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "evidence": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/e2"
+        },
+        "id": {
+          "type": "literal",
+          "value": "I-002",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "observed": {
+          "type": "literal",
+          "value": "2026-12-01T10:05:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w2"
+        }
+      },
+      {
+        "anchor": {
+          "type": "literal",
+          "value": "inspection-v1#row-4",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "disposition": {
+          "type": "literal",
+          "value": "pass",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "evidence": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/e4"
+        },
+        "id": {
+          "type": "literal",
+          "value": "I-004",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "observed": {
+          "type": "literal",
+          "value": "2026-12-01T10:15:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w4"
+        }
+      },
+      {
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w3"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "anchor": {
+          "type": "literal",
+          "value": "inspection-v1#row-1",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "disposition": {
+          "type": "literal",
+          "value": "pass",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "evidence": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/e1"
+        },
+        "id": {
+          "type": "literal",
+          "value": "I-001",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "observed": {
+          "type": "literal",
+          "value": "2026-12-01T10:00:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w1"
+        }
+      },
+      {
+        "anchor": {
+          "type": "literal",
+          "value": "inspection-v1#row-2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "disposition": {
+          "type": "literal",
+          "value": "fail",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "evidence": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/e2"
+        },
+        "id": {
+          "type": "literal",
+          "value": "I-002",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "observed": {
+          "type": "literal",
+          "value": "2026-12-01T10:05:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w2"
+        }
+      },
+      {
+        "anchor": {
+          "type": "literal",
+          "value": "inspection-v1#row-4",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "disposition": {
+          "type": "literal",
+          "value": "pass",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "evidence": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/e4"
+        },
+        "id": {
+          "type": "literal",
+          "value": "I-004",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "observed": {
+          "type": "literal",
+          "value": "2026-12-01T10:15:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        },
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w4"
+        }
+      },
+      {
+        "weld": {
+          "type": "uri",
+          "value": "https://example.org/t2k/story/manufacturing/w3"
+        }
+      }
+    ]
+  },
+  "duplicate-ids.rq": {
+    "expected": [
+      {
+        "id": {
+          "type": "literal",
+          "value": "I-004",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "recordCount": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "id": {
+          "type": "literal",
+          "value": "I-004",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "recordCount": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  }
+}

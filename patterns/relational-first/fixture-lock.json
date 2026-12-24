@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "meaning": "reviewed local teaching snapshot, not a signature",
+  "mappingHash": "812bac01883cfc47b4b4d788cd3a240b06fbe1a8bf0e8c8743021cd10591e82a",
+  "sha256": {
+    "case-data.json": "8784478efa61d054d2010b78577e3ce89d07802a419982d074530d9538631038",
+    "schema.sql": "92914555dca52d9567b234912abd89226e3b465ae660987bcb08c016a7969297",
+    "question.sql": "61c291c6ee65fb50684eea8f2eb83502603e9415872ad4a695ead89421e782da",
+    "ontology-pack.json": "778f290db312699d925e474af3a49fa3580f891e0aea6c3b492762c86c99ae1a",
+    "ontology.ttl": "654338d0eefe1f087b7ce4de1ffebbdd7ebcbd213f93fc8329a934e27b7976c3",
+    "shapes.ttl": "d45d0f2e9a5a2761f6cdc4b1d3d50838866dba5cd0afe0d18b4f1943c8e66a76",
+    "presence.rq": "45893a4f515a5a7739e3b3bbc02e2cbcb2efe049108a0f7beeeea8e40c7a3ba5"
+  }
+}

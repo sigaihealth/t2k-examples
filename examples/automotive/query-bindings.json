@@ -1,0 +1,76 @@
+{
+  "question.rq": {
+    "expected": [
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-100"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/LOT-A"
+        }
+      },
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-200"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/LOT-A"
+        }
+      },
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-300"
+        }
+      },
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-400"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/LOT-B"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-100"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/LOT-A"
+        }
+      },
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-200"
+        }
+      },
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-300"
+        }
+      },
+      {
+        "assembly": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/ASSEMBLY-400"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/automotive/LOT-B"
+        }
+      }
+    ]
+  }
+}

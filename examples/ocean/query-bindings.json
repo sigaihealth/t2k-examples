@@ -1,0 +1,77 @@
+{
+  "presence.rq": {
+    "expected": [
+      {
+        "source": {
+          "type": "uri",
+          "value": "https://www.ndbc.noaa.gov/data/realtime2/46027.txt"
+        },
+        "station": {
+          "type": "literal",
+          "value": "46027",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "time": {
+          "type": "literal",
+          "value": "2026-12-24T04:30:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      },
+      {
+        "source": {
+          "type": "uri",
+          "value": "https://www.ndbc.noaa.gov/data/realtime2/46041.txt"
+        },
+        "station": {
+          "type": "literal",
+          "value": "46041",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "temperature": {
+          "type": "literal",
+          "value": "11.8",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "time": {
+          "type": "literal",
+          "value": "2026-12-24T04:30:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "source": {
+          "type": "uri",
+          "value": "https://www.ndbc.noaa.gov/data/realtime2/46027.txt"
+        },
+        "station": {
+          "type": "literal",
+          "value": "46027",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "time": {
+          "type": "literal",
+          "value": "2026-12-24T04:30:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      },
+      {
+        "source": {
+          "type": "uri",
+          "value": "https://www.ndbc.noaa.gov/data/realtime2/46041.txt"
+        },
+        "station": {
+          "type": "literal",
+          "value": "46041",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "time": {
+          "type": "literal",
+          "value": "2026-12-24T04:30:00Z",
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Ocean observation completeness at two NOAA NDBC stations",
+  "retrievedUTC": "2026-12-24T04:51:00Z",
+  "scope": "Frozen factual data excerpts from changing NOAA NDBC public feeds. Not a live advisory, forecast, full scientific QC or operational decision.",
+  "rights": "NOAA NDBC-owned stations; selected federal factual observations, attributed; see NOAA copyright guidance. No NOAA logo or endorsement.",
+  "docs": "https://www.ndbc.noaa.gov/faq/measdes.shtml",
+  "rightsSource": "https://library.noaa.gov/blogs/news-research-highlights/question-of-the-quarter-noaacopyright",
+  "rows": [
+    {
+      "station": "46041",
+      "stationLabel": "Cape Elizabeth, WA",
+      "lat": 47.351,
+      "lon": -124.741,
+      "nominalSensorDepthM": 2,
+      "utc": "2026-12-24T04:30:00Z",
+      "rawWTMP": "11.8",
+      "unit": "degC",
+      "wtsp": "17.0",
+      "windUnit": "m/s",
+      "source": "https://www.ndbc.noaa.gov/data/realtime2/46041.txt",
+      "stationPage": "https://www.ndbc.noaa.gov/station_page.php?station=46041",
+      "header": "#YY  MM DD hh mm WDIR WSPD GST  WVHT   DPD   APD MWD   PRES  ATMP  WTMP  DEWP  VIS PTDY  TIDE",
+      "unitHeader": "#yr  mo dy hr mn degT m/s  m/s     m   sec   sec degT   hPa  degC  degC  degC  nmi  hPa    ft",
+      "rawLine": "2026 12 24 04 30 170 17.0 22.0    MM    MM    MM  MM 1007.1  11.4  11.8  11.3   MM   MM    MM"
+    },
+    {
+      "station": "46027",
+      "stationLabel": "St Georges, CA",
+      "lat": 41.84,
+      "lon": -124.382,
+      "nominalSensorDepthM": 2,
+      "utc": "2026-12-24T04:30:00Z",
+      "rawWTMP": "MM",
+      "unit": "degC",
+      "wtsp": "12.0",
+      "windUnit": "m/s",
+      "source": "https://www.ndbc.noaa.gov/data/realtime2/46027.txt",
+      "stationPage": "https://www.ndbc.noaa.gov/station_page.php?station=46027",
+      "header": "#YY  MM DD hh mm WDIR WSPD GST  WVHT   DPD   APD MWD   PRES  ATMP  WTMP  DEWP  VIS PTDY  TIDE",
+      "unitHeader": "#yr  mo dy hr mn degT m/s  m/s     m   sec   sec degT   hPa  degC  degC  degC  nmi  hPa    ft",
+      "rawLine": "2026 12 24 04 30  MM 12.0 14.0    MM    MM    MM  MM 1020.6    MM    MM    MM   MM   MM    MM"
+    }
+  ],
+  "expected": {
+    "complete": 1,
+    "unknown": 1,
+    "temperatureC": 11.8
+  }
+}

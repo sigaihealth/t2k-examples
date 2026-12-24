@@ -12,11 +12,22 @@
           "distinctPositions": "2",
           "grossUSD": "2000000"
         }
+      ],
+      "expectedAfter": [
+        {
+          "distinctPositions": "2",
+          "grossUSD": "2000000"
+        }
       ]
     },
     {
       "file": "public-assets.rq",
       "expected": [
+        {
+          "assetsChangeUSDmillions": "45307"
+        }
+      ],
+      "expectedAfter": [
         {
           "assetsChangeUSDmillions": "45307"
         }
@@ -34,5 +45,8 @@
       "p": "https://example.org/t2k/finance-story/observation",
       "o": "https://example.org/t2k/finance-story/fictional/observation/fictional-risk-feed/2"
     }
-  }
+  },
+  "expectedViolationCount": 0,
+  "expectedAfterConforms": true,
+  "expectedAfterViolationCount": 0
 }

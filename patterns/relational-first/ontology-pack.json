@@ -1,0 +1,234 @@
+{
+  "$schema": "https://t2k.ai/schemas/t2k-ontology-pack.v1.schema.json",
+  "manifestType": "t2k.ontology-pack",
+  "manifestVersion": "1.0",
+  "ontologyVersion": "1.0.0",
+  "ontologyId": "demo.relational-ocean",
+  "label": "Relational environmental reporting",
+  "description": "Local source-bound teaching mapping for public NDBC observations; not full scientific QC.",
+  "packKind": "project",
+  "status": "accepted",
+  "scope": {
+    "domain": "environmental reporting",
+    "description": "Public frozen example only.",
+    "jurisdictions": [],
+    "industries": [
+      "environmental monitoring"
+    ],
+    "businessStages": [],
+    "organizationSizes": [],
+    "exclusions": [
+      "production writeback",
+      "forecasting",
+      "navigation"
+    ]
+  },
+  "objectTypes": [
+    {
+      "id": "temperature_report",
+      "label": "Temperature report",
+      "family": "Observation",
+      "nodeKind": "artifact",
+      "identity": [
+        "report_key"
+      ],
+      "purpose": "Scoped report with source provenance, not a validated measurement.",
+      "properties": [
+        {
+          "id": "report_key",
+          "valueType": "string",
+          "required": true,
+          "description": "report key",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        },
+        {
+          "id": "station_id",
+          "valueType": "string",
+          "required": true,
+          "description": "station id",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        },
+        {
+          "id": "reported_at",
+          "valueType": "string",
+          "required": true,
+          "description": "reported at",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        },
+        {
+          "id": "raw_wtmp",
+          "valueType": "string",
+          "required": true,
+          "description": "raw wtmp",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        },
+        {
+          "id": "temperature_c",
+          "valueType": "number",
+          "required": false,
+          "description": "temperature c",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        },
+        {
+          "id": "source_url",
+          "valueType": "string",
+          "required": true,
+          "description": "source url",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        },
+        {
+          "id": "raw_row_sha256",
+          "valueType": "string",
+          "required": true,
+          "description": "raw row sha256",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        },
+        {
+          "id": "unit",
+          "valueType": "string",
+          "required": false,
+          "description": "unit",
+          "authorityDomain": "public_observation",
+          "temporal": false
+        }
+      ]
+    }
+  ],
+  "sourceMappings": [
+    {
+      "id": "sql_observation_v1",
+      "mappingVersion": "1.0.0",
+      "sourceType": "sql_snapshot",
+      "sourceLocator": "local://ndbc-snapshot/reports",
+      "sourceSystem": "local.ndbc-snapshot",
+      "sourceLocatorMatch": "prefix",
+      "acceptedAuthorityRefs": [
+        "authority:public-demo-steward"
+      ],
+      "sourceSchemaVersion": "ndbc-sql-v1",
+      "object": "temperature_report",
+      "fieldMappings": [
+        {
+          "sourcePath": "$.report_key",
+          "targetProperty": "report_key",
+          "required": true,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        },
+        {
+          "sourcePath": "$.station_id",
+          "targetProperty": "station_id",
+          "required": true,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        },
+        {
+          "sourcePath": "$.reported_at",
+          "targetProperty": "reported_at",
+          "required": true,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        },
+        {
+          "sourcePath": "$.raw_wtmp",
+          "targetProperty": "raw_wtmp",
+          "required": true,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        },
+        {
+          "sourcePath": "$.temperature_c",
+          "targetProperty": "temperature_c",
+          "required": false,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        },
+        {
+          "sourcePath": "$.source_url",
+          "targetProperty": "source_url",
+          "required": true,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        },
+        {
+          "sourcePath": "$.raw_row_sha256",
+          "targetProperty": "raw_row_sha256",
+          "required": true,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        },
+        {
+          "sourcePath": "$.unit",
+          "targetProperty": "unit",
+          "required": false,
+          "normalizations": [],
+          "valueMap": {},
+          "authorityDomain": "public_observation",
+          "conflictPolicy": "require_review"
+        }
+      ],
+      "targetIdentity": [
+        "report_key"
+      ],
+      "idempotencyPath": "$.report_key",
+      "eventTimePath": "$.reported_at",
+      "observedTimePath": "$.observed_at",
+      "authority": "public_observation",
+      "riskTier": "low",
+      "reviewStatus": "accepted",
+      "driftPolicy": "quarantine",
+      "lateArrivalPolicy": "quarantine",
+      "humanCheckpoint": "on_issue",
+      "replayable": true
+    }
+  ],
+  "authorityModel": [
+    {
+      "domain": "public_observation",
+      "authority": "public-demo-steward",
+      "status": "accepted",
+      "scope": "Local reviewed mapping of frozen public source records; no authority to act."
+    }
+  ],
+  "eventTypes": [
+    {
+      "id": "observation_reported",
+      "source": "sql_snapshot",
+      "createsOrUpdates": "temperature_report",
+      "humanCheckpoint": "required"
+    }
+  ],
+  "reasoningFunctions": [
+    {
+      "id": "report_presence",
+      "input": "source-bound reported observation",
+      "output": "presence and unit evidence, unknown when absent",
+      "humanCheckpoint": "required"
+    }
+  ],
+  "extensions": {
+    "demoOnly": true,
+    "writebackAllowed": false
+  }
+}

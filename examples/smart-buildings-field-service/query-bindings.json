@@ -1,0 +1,100 @@
+{
+  "question.rq": {
+    "expected": [
+      {
+        "room": {
+          "type": "uri",
+          "value": "http://example.com#Room1"
+        },
+        "temperaturePoint": {
+          "type": "uri",
+          "value": "http://example.com#AirTempSensor_RVAV1"
+        },
+        "vav": {
+          "type": "uri",
+          "value": "http://example.com#RVAV1"
+        },
+        "zone": {
+          "type": "uri",
+          "value": "http://example.com#Floor1Zone1"
+        }
+      },
+      {
+        "room": {
+          "type": "uri",
+          "value": "http://example.com#Room2"
+        },
+        "temperaturePoint": {
+          "type": "uri",
+          "value": "http://example.com#AirTempSensor_RVAV1"
+        },
+        "vav": {
+          "type": "uri",
+          "value": "http://example.com#RVAV1"
+        },
+        "zone": {
+          "type": "uri",
+          "value": "http://example.com#Floor1Zone1"
+        }
+      },
+      {
+        "room": {
+          "type": "uri",
+          "value": "http://example.com#Room3"
+        },
+        "vav": {
+          "type": "uri",
+          "value": "http://example.com#RVAV2"
+        },
+        "zone": {
+          "type": "uri",
+          "value": "http://example.com#Floor1Zone2"
+        }
+      },
+      {
+        "room": {
+          "type": "uri",
+          "value": "http://example.com#Room4"
+        },
+        "vav": {
+          "type": "uri",
+          "value": "http://example.com#RVAV2"
+        },
+        "zone": {
+          "type": "uri",
+          "value": "http://example.com#Floor1Zone2"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "room": {
+          "type": "uri",
+          "value": "http://example.com#Room3"
+        },
+        "vav": {
+          "type": "uri",
+          "value": "http://example.com#RVAV2"
+        },
+        "zone": {
+          "type": "uri",
+          "value": "http://example.com#Floor1Zone2"
+        }
+      },
+      {
+        "room": {
+          "type": "uri",
+          "value": "http://example.com#Room4"
+        },
+        "vav": {
+          "type": "uri",
+          "value": "http://example.com#RVAV2"
+        },
+        "zone": {
+          "type": "uri",
+          "value": "http://example.com#Floor1Zone2"
+        }
+      }
+    ]
+  }
+}

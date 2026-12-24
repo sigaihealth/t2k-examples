@@ -1,0 +1,9 @@
+@prefix ex: <https://t2k.ai/examples/ndbc/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+# Named list nodes make this exact original teaching schema replayable.
+ex:reportedTemperatureUnit a owl:ObjectProperty ; owl:propertyChainAxiom ex:list1 .
+ex:list1 rdf:first sosa:hasResult ; rdf:rest ex:list2 .
+ex:list2 rdf:first qudt:unit ; rdf:rest rdf:nil .

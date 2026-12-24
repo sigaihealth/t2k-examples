@@ -45,7 +45,7 @@ normalized fictional positions and gross USD 2,000,000 instead of naive
 USD 3,200,000. A separate public-assets.rq verifies actual reported asset
 difference USD 45,307 million, not exposure. Source SHA and reconstructed
 projection must match the checked snapshot; conflicting fictional amount,
-missing amount or wrong currency fail SHACL before evaluation.
+missing amount or wrong currency fail SHACL before evaluation. Linked observation amount, ID, CIK, currency and date must match the normalized position even when the normalized amount itself is unchanged. Removing one of POS-1's two source links loses that particular inferred inverse but the remaining recorded link still supports the same diagnostic sum; this is not proof that all external observations have been collected.
 
 ## T2K Core inference
 

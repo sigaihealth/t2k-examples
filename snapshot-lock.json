@@ -1,0 +1,102 @@
+{
+  "format": "t2k.example-snapshot.v1",
+  "examples": {
+    "automotive": {
+      "example.json": "190e507dc6da1bad84fe9e01d4a0f0e684e901f88dd3fa18d61090b0e3a11f91",
+      "fixture.ttl": "af9ca7bf1f9f56a0df972b3b125eceff2ab16e5f9f38c2500ef5169344a36a95",
+      "ontology.ttl": "2b149403130d7a1a4853cefa3d501eaa94ee4df39e23fc2af0bfeb3ac4524a43",
+      "public-reference-facts.json": "f94971c4ca8618b865e156bfc15629e7bd5e7450867e743d8870ffa985d74474",
+      "query-bindings.json": "baa097b5d4baee552e8d703d78f07bcd36fa5c737180b4070e0140cc8d4b2228",
+      "question.rq": "8dca7ca849d6183512ba19aecc76383ea99ee9f1b455bdbae7c2ce4e0a8cb95c",
+      "shapes.ttl": "15378c628d6f2173ab163b3f6906ad20b40a9077af95891bef1d8bb7a4787358"
+    },
+    "finance": {
+      "case-data.json": "2b5acb4c59a15d96de2e37b6cfeaf2e5cd165ebb19de3778e0f1d9e39483df91",
+      "example.json": "62fb0eeb8c272ef51ddf5f277df70fde69fec1764b297d8a47c2bdc5d6cccd1c",
+      "fixture.ttl": "efea41399d5d46eb50f6b14d97d233754ef54933b0d8398bf8174808d6201611",
+      "ontology.ttl": "24d21f681e003a8887e53a4ed6121ef30f2162360bf0048c070ef0f204adab22",
+      "public-assets.rq": "68d3385bdb25746ad5980d90abd0c4bb2ba26b159c391340712c441931e16127",
+      "query-bindings.json": "dcc2261bf39842cf4022faa79ae806150f9e655fd373e941aac78e0f100aa212",
+      "question.rq": "a872c3f9943b4830b4ce66f8fdefe7691a890b833ab7e1e4a20b1d9aa124c0c5",
+      "shapes.ttl": "52a445b981e7b8da06da362767340f450f9ad20c5761ad430231ccedecf3bb4f",
+      "verified-result.json": "dba93a5ec4f4ddcc2c8bd31c680c917c04171a67185be56620fb05bb565a4c3e"
+    },
+    "industrial-manufacturing": {
+      "data.ttl": "5d2595184320ea51b9217ab6c266e06603efca5fcf473cfaed6e72b7432e4ae1",
+      "duplicate-ids.rq": "a3fea79b28e779fa8c45b96afe9a02a2bd8e76b63a50710b4337742cdcb5ad5e",
+      "example.json": "d712c3fd8677828e598a9dcd2ee05e6186e3fba96ad47934c39fba670b8fd9b5",
+      "ontology.ttl": "03bc30490550dab54bccc303c46f816f07701ac742c9be03ec35be28ba3d2205",
+      "query-bindings.json": "0e686d967b3ad4f9899a32b8564e073f3da7b0765baf8c84dae6f4735ccf97a7",
+      "question.rq": "2a611a238c7b8c5da9079f07d0dcae317748f4b301def4c518eacde3ae7a808e",
+      "secom-summary.json": "014b16a5998d788dbb04643b7f9c7fdb03b19ff83382279da3f0a28c5e98407f",
+      "shapes.ttl": "0b00a1aacf922ba298534576df7422b4c170f74467cb1ebda0e2b043e7ccab57",
+      "sources.json": "a8b88f6e89d21c2279786e9fa34fd2933b7f8d34384d0f6e5d70b9408c3517eb",
+      "verified-result.json": "aadb15b49c0bde867614d7347933b573f457dec0d6c0e207135d98f4a0e921be"
+    },
+    "ocean": {
+      "case-data.json": "8784478efa61d054d2010b78577e3ce89d07802a419982d074530d9538631038",
+      "example.json": "bd363f15b97fa83f7e95e2879a46137cdc8f991ce5c8b8dc617aecfc53e9e125",
+      "observations.ttl": "3a71ff7aa801e93328a493c53603845ab5ab21dc024d67f96fbcadcc78da0929",
+      "ontology.ttl": "ec6d61cb3fe62eaa3488920e8a4abec54ecb58c2925cbf2028c30b2c2b1edeaf",
+      "presence.rq": "45893a4f515a5a7739e3b3bbc02e2cbcb2efe049108a0f7beeeea8e40c7a3ba5",
+      "query-bindings.json": "7b61b28d40c69d552f279ec7e7da31afbafa0166ee2e7b11b1cf1a570bfcf724",
+      "shapes.ttl": "d45d0f2e9a5a2761f6cdc4b1d3d50838866dba5cd0afe0d18b4f1943c8e66a76"
+    },
+    "payer": {
+      "data.ttl": "da95a980a2d3d79981118f635d4881db21b03f2e63ef8f6fbc599ab90bf8550c",
+      "example.json": "fea22e672d2ee433dae06ecc1679f1cec52d54179d29f960541b80214ab73d59",
+      "ontology.ttl": "9c6e68c32738ed4cad4fb2a9b3370fe33a3edfc97d9a6f98b37b05eb912ffa27",
+      "original-story-queries.json": "15e02a8a7e5bd6e3645f16067365a175065d416ebdc2550d1a07a864bacb7bdc",
+      "query-bindings.json": "bdede6613276660760ead72b111f978035bcc205bc8740696e909feea124e433",
+      "remaining-unknown.rq": "9f9f97d7f6e8ef61e35f6f1d991b4a34b5db586d97998a87303e433963ab75e1",
+      "reported-allowance.rq": "c3aa673e7b2e5daa44d3a108778c9f947140bb013221f4728334dc34a9147694",
+      "separate-claim-gap.rq": "d96907e9f571126ea0918d603e4b3e6b1afad815b6a7db8153f48f593e4dc730",
+      "shapes.ttl": "c163c99bc1dfb6313c29c91196b2b05e2110eb37881f358ded4244bd67379625",
+      "source-facts.json": "f8da9415af073b7bf069162733f1e870c364011392be35b53a6b9368c079baae"
+    },
+    "pharma": {
+      "case-data.json": "ef278010d84724f6086461d9e55cdb75abf2552ccaf57e9e6aa97e3d577bfc3a",
+      "example.json": "c3fda613bd328035f6335a92df33e43c853d681cc990784916f09d01bdaeb0ad",
+      "fixture.ttl": "d059174e9c0f2f9af3a741da45073c64990c3e5d9f8fde7c119e58bd15637f95",
+      "ontology.ttl": "f0d8801cfcaa298b4506f93186eadc5928a6384fc6d88fb8067fd39faf155ec1",
+      "query-bindings.json": "1b05fb51d5942dc216350e3410f78d039371f6289d250d925bac8564fbf674fe",
+      "question.rq": "90c3085d7ee548d04b283998e34573e76769625e121fb6f48cfe8c82bf4853cf",
+      "shapes.ttl": "2d61ae253ade7125ea542957494a85a12b8dab012367f268b8e548425885213b",
+      "verified-result.json": "b4635731b1be3c7fc7590554375da0d384598deb3261b86571156c0446013a54"
+    },
+    "retail-cpg": {
+      "example.json": "f871f32aa61ba64ff77af3770bc281cf2983a91cc0c347c70209b7a94536388a",
+      "fixture.ttl": "a527ba03ed7494fd1df8ef7fdc15a820a2e8a7f42709dc25d4939061cce9133e",
+      "ontology.ttl": "f7265ae44e1b7e6bd848be09c0558dc6b556a318418931709a461851c7868cca",
+      "public-reference-facts.json": "d5eedb26ae33e1a6db5125de5925da388f3acac69dc1d45767fae7f8b5e89af9",
+      "query-bindings.json": "1175931914a17bedc9604f408542862b32790655e96a9690412ca36d5c8df3f0",
+      "question.rq": "946e2b6a53c29e0ac4920ad3ee4cb38268c45f146ae0300e56b8d5e1081d4f0c",
+      "shapes.ttl": "ade6438dcaf8760143058c2979b17b2c0d737c6716c9f69504d73d96c46d2938"
+    },
+    "smart-buildings-field-service": {
+      "bdg2-summary.json": "bd0b3530cfe53e9eeae969d3217ab461b32c9fbff7b9be4b8d538f331a2feebb",
+      "data.ttl": "5cb46ad196a2d6736ac6575f9be8216056bb19d561d7dc743b862b5df2fbc2dc",
+      "example.json": "15704754c140a09eb2aac79b250af1e0bff521cb1e5b0ad3a91a4ee323149ee2",
+      "ontology.ttl": "e2c5a16ccc9c93cab9264cab27934a03a03f7558796d4fad6fb47f66ea12c396",
+      "query-bindings.json": "2f7d8aae36317d263538b5d0d4775d7d6a52ea1f17545c6d0cce2d419886e266",
+      "question.rq": "aa1759a40020d0682236de7eb3a911a8664ece4ebe239437c7cf0d6a99edff2a",
+      "shapes.ttl": "6b137c57826e371e752189378a95c7ad6a46186fbf126146cfeb93b0f5264031",
+      "sources.json": "d097d2be20e52a699fef6fbf564b1f1804f24f829442ccd8112ced4130d2d01f",
+      "verified-result.json": "0638e4b5ac0c3039559832d0bf7ef16ccd0b0ce1d670539453e3c8c78db45bcd"
+    },
+    "utility": {
+      "combined-pv-count-unknown.rq": "de29b6246c22a104f5264d122e164b3b930b7987638cace96b0d890603fccb23",
+      "combined-pv-summer.rq": "48d6f2b0a9f496de71ad87e50bd964142ffa37c1d64b622246e447ef2ab5fecc",
+      "data.ttl": "01d9177148812b690f8f1b4ce85185704ee51b5b10f32a2a0fbbc3ced7267a83",
+      "example.json": "3bc331830505ea09acedb8774d5804a1aac6390c5c7e3e4e0ea0e0d867047f24",
+      "fictional-name-ambiguity.rq": "c9f13ee6a8c8ad740bc6e5e592a458515f68527c3a4d23f31f4ad05ee41114f8",
+      "ontology.ttl": "9673d4a19baf3df615d959cc0e451722c067c3968b765e81e689db38bf2092aa",
+      "original-story-queries.json": "fbc3484cd4a69ae57ad3afd6d9f82c836226211d75d6f9eb5a1fce6b96ea9712",
+      "published-rounding-residual.rq": "8fa4dfd449f62ddd653a3c033717c7fcba08967fc9fda43b9625ffd9dcf7d094",
+      "query-bindings.json": "36ffeded9447b82a540d31f81e1e1d79e4aefed6cd693ef64dc8ea83215629bd",
+      "shapes.ttl": "5e30e42cc5568c00691a454e28b688181b03c1f800c424146154b431e5892f12",
+      "source-facts.json": "9b6c6b5085bd46b1bc909440395e27daa3e493c85d832284c0007a7544467ded",
+      "utility-metric-difference.rq": "95421811c8158de76e71801cc0f1badebd912d887e248b86b24775b0501d78d9"
+    }
+  }
+}

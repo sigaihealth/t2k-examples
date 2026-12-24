@@ -66,3 +66,5 @@ The original standalone story queries are preserved in
 `original-story-queries.json`. The executable `.rq` queries additionally pin
 assumed source provenance where they make a supported result; this ensures
 missing required provenance cannot produce a stale numerical answer.
+
+HL7, FHIR and the FHIR [FLAME DESIGN] are the registered trademarks of Health Level Seven International and their use does not constitute endorsement by HL7. See the [HL7® FHIR® standard license](https://hl7.org/fhir/R5/license.html).

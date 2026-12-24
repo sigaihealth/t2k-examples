@@ -15,3 +15,7 @@ Original code, local teaching OWL models and SHACL/SPARQL examples are under Apa
 | ocean | Two actual NOAA NDBC factual reports and locally authored projection | NDBC-owned stations, US federal observations attributed; vocabulary concept links (SOSA, BODC, QUDT, PROV-O), not copied vocabulary files |
 
 All original code fixtures that use fictional records are scoped to the supplied graph. Scope gaps intentionally cause unknown answers or shape violations. Reuse of other data sources, current data, new entity matches, or real business decisions requires appropriate permissions and independent review.
+
+## Architecture patterns
+
+Relational-first reuses the two original frozen NOAA rows with the same attribution and rights; SQL DDL, mapping pack and local proof are original teaching artifacts. Governed AI agent uses an entirely fictional work-order, asset, manual and claim graph authored for the example; no customer data or LLM output. Both original patterns are Apache-2.0 and not production deployments or authority grants.

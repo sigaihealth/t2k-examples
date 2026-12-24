@@ -1,0 +1,9 @@
+@prefix ex: <https://example.org/t2k/agent-maintenance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+# Local teaching axiom; proves association, not approved status or authorization.
+# Explicit stable list-node IRIs keep exact proof replay stable across parses.
+ex:associatedManual a owl:ObjectProperty ;
+  owl:propertyChainAxiom ex:associationList1 .
+ex:associationList1 rdf:first ex:refersTo ; rdf:rest ex:associationList2 .
+ex:associationList2 rdf:first ex:documentedBy ; rdf:rest rdf:nil .

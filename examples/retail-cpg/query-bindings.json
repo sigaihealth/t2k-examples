@@ -1,0 +1,108 @@
+{
+  "question.rq": {
+    "expected": [
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R1"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/L-7"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeA"
+        }
+      },
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R2"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/L-7"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeB"
+        }
+      },
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R3"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeC"
+        }
+      },
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R4"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/L-8"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeD"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R1"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/L-7"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeA"
+        }
+      },
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R2"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeB"
+        }
+      },
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R3"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeC"
+        }
+      },
+      {
+        "event": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/R4"
+        },
+        "lot": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/L-8"
+        },
+        "store": {
+          "type": "uri",
+          "value": "https://t2k.ai/examples/retail/storeD"
+        }
+      }
+    ]
+  }
+}

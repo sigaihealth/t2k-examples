@@ -12,6 +12,12 @@
           "listingCount": "2",
           "packageCount": "4"
         }
+      ],
+      "expectedAfter": [
+        {
+          "listingCount": "2",
+          "packageCount": "3"
+        }
       ]
     }
   ],
@@ -26,5 +32,8 @@
       "p": "https://example.org/t2k/pharma-story/package",
       "o": "https://example.org/t2k/pharma-story/package/50580-496-60"
     }
-  }
+  },
+  "expectedViolationCount": 0,
+  "expectedAfterConforms": true,
+  "expectedAfterViolationCount": 0
 }

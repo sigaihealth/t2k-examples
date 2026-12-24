@@ -1,0 +1,85 @@
+{
+  "combined-pv-summer.rq": {
+    "expected": [
+      {
+        "estimate": {
+          "type": "literal",
+          "value": "estimated",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "mw": {
+          "type": "literal",
+          "value": "211045.5",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      }
+    ],
+    "expectedAfter": []
+  },
+  "combined-pv-count-unknown.rq": {
+    "expected": [],
+    "expectedAfter": []
+  },
+  "utility-metric-difference.rq": {
+    "expected": [
+      {
+        "delta": {
+          "type": "literal",
+          "value": "937.8",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "delta": {
+          "type": "literal",
+          "value": "937.8",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      }
+    ]
+  },
+  "published-rounding-residual.rq": {
+    "expected": [
+      {
+        "delta": {
+          "type": "literal",
+          "value": "0.1",
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        }
+      }
+    ],
+    "expectedAfter": []
+  },
+  "fictional-name-ambiguity.rq": {
+    "expected": [
+      {
+        "ids": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "name": {
+          "type": "literal",
+          "value": "Solar North",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "ids": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "name": {
+          "type": "literal",
+          "value": "Solar North",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      }
+    ]
+  }
+}

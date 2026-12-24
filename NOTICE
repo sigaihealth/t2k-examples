@@ -10,3 +10,8 @@ imply endorsement by any organization named in an example.
 The smart-buildings-field-service/data.ttl file is an unmodified Brick v1.5.0
 reference example, with upstream BSD-3-Clause copyright and conditions
 preserved in examples/smart-buildings-field-service/BRICK-LICENSE.txt.
+
+HL7, FHIR and the FHIR [FLAME DESIGN] are the registered trademarks of
+Health Level Seven International and their use does not constitute
+endorsement by HL7. HL7® FHIR® standard example references:
+https://hl7.org/fhir/R5/license.html.

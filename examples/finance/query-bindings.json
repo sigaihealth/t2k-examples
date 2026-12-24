@@ -1,0 +1,52 @@
+{
+  "question.rq": {
+    "expected": [
+      {
+        "distinctPositions": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "grossUSD": {
+          "type": "literal",
+          "value": "2000000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "distinctPositions": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "grossUSD": {
+          "type": "literal",
+          "value": "2000000",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  },
+  "public-assets.rq": {
+    "expected": [
+      {
+        "assetsChangeUSDmillions": {
+          "type": "literal",
+          "value": "45307",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ],
+    "expectedAfter": [
+      {
+        "assetsChangeUSDmillions": {
+          "type": "literal",
+          "value": "45307",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  }
+}

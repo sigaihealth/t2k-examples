@@ -1,0 +1,18 @@
+{
+  "manifestType":"t2k.ontology-pack","manifestVersion":"1.0",
+  "ontologyId":"example.agent.maintenance","ontologyVersion":"1.0.0",
+  "label":"Synthetic maintenance document lookup",
+  "description":"Read-only teaching ontology, not a live industrial control ontology.",
+  "packKind":"workflow","status":"accepted",
+  "scope":{"domain":"synthetic_maintenance","description":"Evidence-scoped document lookup only."},
+  "objectTypes":[
+    {"id":"order","label":"Work order","family":"Work","nodeKind":"case","purpose":"A synthetic maintenance request","identity":["order_id"],"properties":[{"id":"note","valueType":"string","required":false,"description":"Untrusted request text","authorityDomain":"maintenance","temporal":true}]},
+    {"id":"asset","label":"Asset","family":"Assets","nodeKind":"operating-entity","purpose":"A synthetic asset identifier","identity":["asset_id"],"properties":[]},
+    {"id":"manual","label":"Manual","family":"Knowledge","nodeKind":"artifact","purpose":"A synthetic document reference","identity":["manual_id"],"properties":[{"id":"approved","valueType":"boolean","required":true,"description":"Review status of this version, not safety approval","authorityDomain":"maintenance","temporal":true},{"id":"revision","valueType":"string","required":true,"description":"Approved document revision","authorityDomain":"maintenance","temporal":true}]}
+  ],
+  "structuralRelationships":[
+    {"from":"order","property":"refers_to","to":"asset","cardinality":"many_to_many"},
+    {"from":"asset","property":"documented_by","to":"manual","cardinality":"many_to_many"}
+  ],
+  "reasoningFunctions":[{"id":"find_reviewed_manual","input":"Work order identity in the authorized synthetic snapshot","output":"Associated approved manual version and evidence","humanCheckpoint":"No automatic operational action. Review any proposed write separately."}]
+}

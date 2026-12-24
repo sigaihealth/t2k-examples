@@ -47,7 +47,7 @@ listing→ingredient. The published Core derives
 `package/50580-496-60 listedIngredientOfPackage ingredient/362O9ITL9D`
 from the actual two listing assertions (neither derived relation is
 asserted). Removing the listing→package statement from a test copy removes
-this conclusion; replay using the altered graph fails. This is evidence
+this conclusion; replay using the altered graph fails. The counterfactual query sees three rather than four package links, while the minimum-one-package shape still conforms. This is a diagnostic count of supplied links, not a claim of a complete package register; the original pinned JSON still reports four. This is evidence
 of a listed relationship, not ingredient authenticity, clinical equivalence,
 complete FDA data or verification of regulatory approval.
 
