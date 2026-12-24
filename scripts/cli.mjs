@@ -62,6 +62,13 @@ export function summarizeIndustry(r){
     lines.push(...queryLines("SPARQL "+safe(q.file)+" baseline",q.baseline,keys));
     lines.push(...queryLines("SPARQL "+safe(q.file)+" after removing premise",q.afterRemovingEvidence,keys));
   }
+  if(r.domainProofGate){
+    for(const [label,gate] of [["baseline",r.domainProofGate.baseline],["after removal",r.domainProofGate.afterRemovingEvidence]]){
+      lines.push("Core-backed assembly review — "+label+" (no authorization):");
+      for(const row of gate.rows) lines.push("  "+safe(row.assembly.split("/").at(-1))+" | "+safe(row.status)+" | "+safe(row.lot??row.reason));
+    }
+    lines.push("Review candidates require one replayed Core property-chain conclusion, an independent direct proof witness and no local shape gap on that assembly. Nonmatch is scope-limited, never clearance.");
+  }
   lines.push(...shapeLines("SHACL counterexample",r.shapesAfter),
     "Core inferred (not asserted): "+proof(r.lineage.inferredConclusion),
     "Rule: "+safe(r.lineage.inferredConclusion.derivations[0].rule),

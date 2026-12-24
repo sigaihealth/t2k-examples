@@ -87,6 +87,33 @@ export async function checkShapes(quads,shapeQuads) {
     messages:(r.message||[]).map(m=>m.value).sort(compareStrings)
   })))};
 }
+// The automotive question has a concrete, bounded proof-backed review
+// classification. Unlike diagnostic SELECT rows, the gate consumes Core's
+// verified, inferred property-chain conclusions. No conclusion means unknown.
+export async function automotiveProofGate(data,ontology,shapes,report) {
+  const ns="https://t2k.ai/examples/automotive/";
+  const type="http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+  const all=[...data,...ontology];
+  assert(verifyOwlLineage(all,report),"Automotive Core proof gate rejected altered report");
+  const direct=queryRows(storeFor(all),compileOwlProofs(all).query);
+  assert(direct.length>0&&direct.length<=2000&&verifyOwlProofs(all,direct),"Automotive direct proof checks failed");
+  const conformance=await checkShapes(data,shapes);
+  const assemblies=[...new Set(data.filter(q=>q.predicate.value===type&&q.object.value===ns+"Assembly").map(q=>q.subject.value))].sort(compareStrings);
+  assert(assemblies.length>0,"No scoped assemblies to review");
+  const rows=assemblies.map(assembly=>{
+    const matches=report.facts.filter(f=>f.s===assembly&&f.p===ns+"containsPartFromLot"&&!f.asserted&&f.derivations.some(d=>d.rule==="propertyChain"));
+    const gap=conformance.violations.some(v=>v.focus===assembly);
+    if(gap||matches.length!==1) return {assembly,status:"unknown",reason:gap?"local_shape_gap":"no_unique_inferred_lot"};
+    const match=matches[0];
+    assert(direct.some(row=>equal(row,match)),"Automotive candidate missing independently checked direct proof");
+    return {assembly,status:match.o===ns+"LOT-A"?"review_candidate":"scoped_recorded_nonmatch",lot:match.o,
+      proof:{conclusion:{s:match.s,p:match.p,o:match.o},derivations:match.derivations}};
+  });
+  return {status:"review_only",flaggedLot:ns+"LOT-A",authorization:"not_authorized",
+    scope:"Synthetic single-path assembly fixture only; no safety or recall clearance, source completeness, or production action.",
+    exactReplayVerified:true,directProofRowsVerified:true,localShapeConforms:conformance.conforms,rows};
+}
+
 export async function runExample(slug) {
   assert(EXAMPLES.includes(slug),"Unknown example; choose "+EXAMPLES.join(", "));
   const dir=path.join(root,"examples",slug);
@@ -176,6 +203,10 @@ export async function runExample(slug) {
     return {file:q.file,querySha256:pins[q.file],baseline:rows,baselineBindings:bindings,
       afterRemovingEvidence:afterRows,afterRemovingEvidenceBindings:afterBindings};
   });
+  const domainProofGate=slug==="automotive"?{
+    baseline:await automotiveProofGate(data,ontology,shapes,before),
+    afterRemovingEvidence:await automotiveProofGate(editedData,ontology,shapes,after)
+  }:undefined;
   await verifySnapshotInputs(pins,readBytes);
   return {
     example:slug,title:m.title,engine:core.engine,coreBuildHash:core.buildHash,
@@ -186,6 +217,7 @@ export async function runExample(slug) {
     reviewedSnapshotHashes:pins,
     assertedDataTriples:data.length,localOntologyTriples:ontology.length,
     shapesBefore,shapesAfter,queries,
+    ...(domainProofGate?{domainProofGate}:{}),
     lineage:{inferredConclusion:conclusion,assertedBefore:before.facts.filter(f=>f.asserted).length,
       derivedBefore:before.facts.filter(f=>!f.asserted).length,
       removedEvidence:remove,lostConclusion:impact.lost.find(f=>equal(f,target)),

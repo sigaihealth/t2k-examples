@@ -13,7 +13,11 @@ The original illustrative evidence has four fictional assemblies. An assembly ha
 
 Remove only `ASSEMBLY-200 hasPart PART-02` in an isolated in-memory challenge. The `ASSEMBLY-200 containsPartFromLot LOT-A` conclusion must be lost; its classification becomes unknown, not safe. ASSEMBLY-100 and ASSEMBLY-400 retain their evidenced paths. The fixture and ontology are unchanged on disk. The original SPARQL path and SHACL minimum/maximum-one shape are provided for independent examination. A non-match here uses the bounded fictional single-path case, not a closed-world inference for real supply chains.
 
-See the repository's root run instructions for executing the actual Core proof/impact runner.
+Run from the repository root:
+```sh
+npm run example -- automotive --summary
+```
+The runner independently verifies Core's full lineage replay and direct proof rows, then consumes the inferred `containsPartFromLot` relations in an assembly-specific review gate. A unique inferred lot, direct proof witness, and no local assembly shape gap are required. Baseline: 100 and 200 are review candidates; 300 is unknown; 400 is a scoped recorded nonmatch. With the premise removed, 200 becomes unknown and 100 remains a candidate. The JSON report exposes each retained conclusion and its derivations (no authorization); the diagnostic SELECT separately evaluates the asserted property path. Neither method makes a real recall or safety decision.
 
 ## Public evidence and rights
 

@@ -92,3 +92,45 @@ test("exact decimal projection rejects precision loss even after deliberate loca
   const invalid=Buffer.from([0xff]),invalidPins={...lock.examples.utility,"data.ttl":createHash("sha256").update(invalid).digest("hex")};
   await assert.rejects(verifySnapshotInputs(invalidPins,name=>name==="data.ttl"?invalid:fs.readFile(new URL(name,dir))),/not valid UTF-8/);
 });
+
+test("automotive Core conclusion drives the assembly review gate, and lost proof becomes unknown",async()=>{
+  const r=await runExample("automotive");
+  const {baseline,afterRemovingEvidence:edited}=r.domainProofGate;
+  const labels=g=>g.rows.map(x=>[x.assembly.split("/").at(-1),x.status]);
+  assert.deepEqual(labels(baseline),[
+    ["ASSEMBLY-100","review_candidate"],["ASSEMBLY-200","review_candidate"],
+    ["ASSEMBLY-300","unknown"],["ASSEMBLY-400","scoped_recorded_nonmatch"]
+  ]);
+  assert.deepEqual(labels(edited),[
+    ["ASSEMBLY-100","review_candidate"],["ASSEMBLY-200","unknown"],
+    ["ASSEMBLY-300","unknown"],["ASSEMBLY-400","scoped_recorded_nonmatch"]
+  ]);
+  for(const gate of [baseline,edited]){
+    assert.equal(gate.authorization,"not_authorized");
+    assert(gate.exactReplayVerified&&gate.directProofRowsVerified);
+    for(const row of gate.rows) {
+      if(row.status==="unknown"){assert(!row.lot&&!row.proof);continue;}
+      assert(row.proof.derivations.some(d=>d.rule==="propertyChain"));
+      assert.equal(row.proof.conclusion.o,row.lot);
+    }
+  }
+});
+
+test("automotive gate rejects stale or forged lineage, withholding ambiguous and merely asserted lots",async()=>{
+  const {automotiveProofGate}=await import("./run.mjs");
+  const {deriveOwlLineage}=await import("@t2kai/core/owl-lineage");
+  const {DataFactory:f}=await import("n3");
+  const ns="https://t2k.ai/examples/automotive/";
+  const dir=new URL("../examples/automotive/",import.meta.url);
+  const [data,ontology,shapes]=await Promise.all(["fixture.ttl","ontology.ttl","shapes.ttl"].map(async n=>new Parser().parse(await fs.readFile(new URL(n,dir),"utf8"))));
+  const report=deriveOwlLineage([...data,...ontology]);
+  const changed=[...data,f.quad(f.namedNode(ns+"PART-02"),f.namedNode(ns+"fromLot"),f.namedNode(ns+"LOT-B"))];
+  await assert.rejects(automotiveProofGate(changed,ontology,shapes,report),/rejected altered report/);
+  const forged=structuredClone(report);forged.facts.find(r=>r.s===ns+"ASSEMBLY-200"&&r.p===ns+"containsPartFromLot").derivations[0].depth+=1;
+  await assert.rejects(automotiveProofGate(data,ontology,shapes,forged),/rejected altered report/);
+  const mixed=await automotiveProofGate(changed,ontology,shapes,deriveOwlLineage([...changed,...ontology]));
+  assert.equal(mixed.rows.find(r=>r.assembly===ns+"ASSEMBLY-200").status,"unknown");
+  const assertedOnly=[...data,f.quad(f.namedNode(ns+"ASSEMBLY-300"),f.namedNode(ns+"containsPartFromLot"),f.namedNode(ns+"LOT-A"))];
+  const gate=await automotiveProofGate(assertedOnly,ontology,shapes,deriveOwlLineage([...assertedOnly,...ontology]));
+  assert.equal(gate.rows.find(r=>r.assembly===ns+"ASSEMBLY-300").status,"unknown");
+});
