@@ -134,3 +134,35 @@ test("automotive gate rejects stale or forged lineage, withholding ambiguous and
   const gate=await automotiveProofGate(assertedOnly,ontology,shapes,deriveOwlLineage([...assertedOnly,...ontology]));
   assert.equal(gate.rows.find(r=>r.assembly===ns+"ASSEMBLY-300").status,"unknown");
 });
+
+test("industrial gate reconciles diagnostic w4 pass with duplicate identity and exact Core machine proof",async()=>{
+  const r=await runExample("industrial-manufacturing");
+  assert.equal(r.queries[0].baseline.find(row=>row.weld.endsWith("/w4")).disposition,"pass");
+  assert.equal(r.queries[1].baseline[0].recordCount,"2");
+  const states=gate=>gate.rows.map(row=>[row.weld.split("/").at(-1),row.status]);
+  assert.deepEqual(states(r.domainProofGate.baseline),[["w1","pass-record-supplied"],["w2","fail-record-supplied"],["w3","unknown"],["w4","unknown"]]);
+  assert.deepEqual(states(r.domainProofGate.afterRemovingEvidence),[["w1","unknown"],["w2","fail-record-supplied"],["w3","unknown"],["w4","unknown"]]);
+  assert.equal(r.domainProofGate.baseline.rows[3].reason,"duplicate_record_id");
+  assert.equal(r.domainProofGate.baseline.authorization,"not_authorized");
+  assert(r.domainProofGate.baseline.rows[0].proof.derivations.some(d=>d.rule==="propertyChain"));
+});
+
+test("industrial gate rejects altered proof and withholds missing provenance, future timestamp and conflicting label",async()=>{
+  const {manufacturingProofGate}=await import("./run.mjs");
+  const {deriveOwlLineage}=await import("@t2kai/core/owl-lineage");
+  const {DataFactory:f}=await import("n3");
+  const ns="https://example.org/t2k/story/manufacturing/";
+  const dir=new URL("../examples/industrial-manufacturing/",import.meta.url);
+  const [data,ontology,shapes]=await Promise.all(["data.ttl","ontology.ttl","shapes.ttl"].map(async n=>new Parser().parse(await fs.readFile(new URL(n,dir),"utf8"))));
+  const report=deriveOwlLineage([...data,...ontology]);
+  const without=p=>data.filter(q=>!(q.subject.value===ns+"e1"&&q.predicate.value===ns+p));
+  for(const change of [
+    without("sourceAnchor"),
+    [...without("observedAt"),f.quad(f.namedNode(ns+"e1"),f.namedNode(ns+"observedAt"),f.literal("2026-12-02T00:00:00Z",f.namedNode("http://www.w3.org/2001/XMLSchema#dateTime")))],
+    [...data,f.quad(f.namedNode(ns+"e1"),f.namedNode(ns+"disposition"),f.literal("fail"))],
+  ]){
+    await assert.rejects(manufacturingProofGate(change,ontology,shapes,report),/rejected altered report/);
+    const g=await manufacturingProofGate(change,ontology,shapes,deriveOwlLineage([...change,...ontology]));
+    assert.equal(g.rows.find(row=>row.weld===ns+"w1").status,"unknown");
+  }
+});

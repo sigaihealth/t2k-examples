@@ -114,6 +114,51 @@ export async function automotiveProofGate(data,ontology,shapes,report) {
     exactReplayVerified:true,directProofRowsVerified:true,localShapeConforms:conformance.conforms,rows};
 }
 
+// The manufacturing SELECT deliberately shows raw inspection labels. This
+// separate typed, evidence-gated view resolves IDs and withholds duplicates.
+export async function manufacturingProofGate(data,ontology,shapes,report) {
+  const ns="https://example.org/t2k/story/manufacturing/";
+  const type="http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
+  const xsd="http://www.w3.org/2001/XMLSchema#";
+  const asOf="2026-12-01T12:00:00Z";
+  const all=[...data,...ontology];
+  assert(verifyOwlLineage(all,report),"Manufacturing Core proof gate rejected altered report");
+  const direct=queryRows(storeFor(all),compileOwlProofs(all).query);
+  assert(direct.length>0&&direct.length<=2000&&verifyOwlProofs(all,direct),"Manufacturing direct proof checks failed");
+  const conformance=await checkShapes(data,shapes);
+  const values=(subject,predicate)=>data.filter(q=>q.subject.value===subject&&q.predicate.value===predicate).map(q=>q.object);
+  const one=(s,p)=>{const v=values(s,ns+p);return v.length===1?v[0]:undefined;};
+  const named=t=>t?.termType==="NamedNode";
+  const string=t=>t?.termType==="Literal"&&t.datatype.value===xsd+"string"&&!!t.value.trim();
+  const typed=(s,c)=>values(s,type).some(t=>named(t)&&t.value===ns+c);
+  const operations=[...new Set(data.filter(q=>q.predicate.value===type&&q.object.value===ns+"WeldOperation").map(q=>q.subject.value))].sort(compareStrings);
+  const ids=new Map();
+  for(const q of data.filter(q=>q.predicate.value===ns+"recordId")) ids.set(q.object.value,(ids.get(q.object.value)||0)+1);
+  const rows=operations.map(weld=>{
+    const unknown=reason=>({weld,status:"unknown",reason});
+    const machine=one(weld,"onMachine"), evidence=one(weld,"inspection");
+    if(!named(machine)||!typed(machine.value,"Machine")||!named(evidence)||!typed(evidence.value,"InspectionEvidence")) return unknown("missing_operation_or_inspection_link");
+    const e=evidence.value, back=one(e,"forOperation");
+    if(!named(back)||back.value!==weld) return unknown("unmatched_operation");
+    const id=one(e,"recordId"), owner=one(e,"sourceOwner"), anchor=one(e,"sourceAnchor"), outcome=one(e,"disposition"), observed=one(e,"observedAt");
+    if(![id,owner,anchor,outcome].every(string)||!["pass","fail"].includes(outcome.value)) return unknown("missing_or_conflicting_fields");
+    if(ids.get(id.value)!==1) return unknown("duplicate_record_id");
+    const date=observed?.termType==="Literal"&&observed.datatype.value===xsd+"dateTime"?observed.value:"";
+    const stamp=Date.parse(date);
+    if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(date)||!Number.isFinite(stamp)||new Date(stamp).toISOString().replace(".000Z","Z")!==date||stamp>Date.parse(asOf)) return unknown("invalid_or_future_observation");
+    if(conformance.violations.some(v=>v.focus===weld||v.focus===e)) return unknown("local_shape_gap");
+    const matches=report.facts.filter(f=>f.s===e&&f.p===ns+"inspectedMachine"&&!f.asserted&&f.derivations.some(d=>d.rule==="propertyChain"));
+    if(matches.length!==1||matches[0].o!==machine.value) return unknown("no_unique_machine_proof");
+    const match=matches[0];
+    assert(direct.some(row=>equal(row,match)),"Manufacturing evidence missing independently checked direct proof");
+    return {weld,status:outcome.value+"-record-supplied",recordId:id.value,sourceOwner:owner.value,sourceAnchor:anchor.value,observedAt:date,
+      evidence:e,proof:{conclusion:{s:match.s,p:match.p,o:match.o},derivations:match.derivations}};
+  });
+  return {status:"review_only",asOf,authorization:"not_authorized",
+    scope:"Synthetic supplied inspection labels only; no weld-condition prediction, safety clearance or production release.",
+    exactReplayVerified:true,directProofRowsVerified:true,localShapeConforms:conformance.conforms,rows};
+}
+
 export async function runExample(slug) {
   assert(EXAMPLES.includes(slug),"Unknown example; choose "+EXAMPLES.join(", "));
   const dir=path.join(root,"examples",slug);
@@ -206,6 +251,9 @@ export async function runExample(slug) {
   const domainProofGate=slug==="automotive"?{
     baseline:await automotiveProofGate(data,ontology,shapes,before),
     afterRemovingEvidence:await automotiveProofGate(editedData,ontology,shapes,after)
+  }:slug==="industrial-manufacturing"?{
+    baseline:await manufacturingProofGate(data,ontology,shapes,before),
+    afterRemovingEvidence:await manufacturingProofGate(editedData,ontology,shapes,after)
   }:undefined;
   await verifySnapshotInputs(pins,readBytes);
   return {
