@@ -1,6 +1,8 @@
 // Compare selected documented fields to the asserted local projection. This is
 // not an importer, source authentication, independent extraction, or completeness check.
 import assert from "node:assert/strict";
+import {exactNumeric} from "./exact-numeric.mjs";
+import {checkNdbcSnapshot} from "./ndbc-source.mjs";
 const XSD="http://www.w3.org/2001/XMLSchema#", RDF="http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 const PROV="http://www.w3.org/ns/prov#wasDerivedFrom";
 export function checkSourceProjection(slug,quads,verified){
@@ -15,9 +17,9 @@ export function checkSourceProjection(slug,quads,verified){
     const norm=rows.map(t=>{
       assert.equal(t.termType,iri?"NamedNode":"Literal","Source projection term kind differs: "+p);
       if(!iri){assert.equal(t.datatype.value,type,"Source projection datatype differs: "+p);assert.equal(t.language,"");}
-      return numeric?Number(t.value):t.value;
+      return numeric?exactNumeric(t.value,type):t.value;
     });
-    assert.deepEqual(norm.sort(),expected.map(v=>numeric?Number(v):String(v)).sort(),"Source projection value differs: "+s+" "+p);
+    assert.deepEqual(norm.sort(),expected.map(v=>numeric?exactNumeric(v,type):String(v)).sort(),"Source projection value differs: "+s+" "+p);
     checks++;
   }
   function typed(s,cls){assert(terms(s,RDF+"type").some(t=>t.termType==="NamedNode"&&t.value===cls),"Source projection missing type "+cls);checks++;}
@@ -64,11 +66,11 @@ export function checkSourceProjection(slug,quads,verified){
     }
   } else if(slug==="ocean"){
     const d=source("case-data.json"),ns="https://t2k.ai/examples/ndbc/",sosa="http://www.w3.org/ns/sosa/",qudt="http://qudt.org/schema/qudt/";
+    checkNdbcSnapshot(d);
     count(ns+"TemperatureReport",d.rows.length);
     for(const r of d.rows){
       const s=ns+"report"+r.station;typed(s,ns+"TemperatureReport");
       value(s,ns+"stationId",r.station);value(s,ns+"rawWTMP",r.rawWTMP);value(s,sosa+"resultTime",r.utc,dateTime);value(s,PROV,r.source,iri);
-      assert.equal(r.rawLine.trim().split(/\s+/)[r.header.trim().split(/\s+/).indexOf("WTMP")],r.rawWTMP,"NDBC raw field differs");
       const known=r.rawWTMP!=="MM",result=ns+"result"+r.station;
       value(s,sosa+"hasResult",known?result:null,iri);
       if(known){value(result,qudt+"numericValue",r.rawWTMP,decimal);value(result,qudt+"unit","http://qudt.org/vocab/unit/DEG_C",iri);}

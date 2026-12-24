@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
 import assert from "node:assert/strict";
+import {types} from "node:util";
 import {Parser,DataFactory} from "n3";
 import {compileOntologyPackSet} from "@t2kai/core/compiler";
 import {compileGraphFunction,executeGraphFunction,computeReasoningGraphHash} from "@t2kai/core/reasoning";
@@ -68,11 +69,33 @@ export function planRequest(question){
   return {tool:"unsupported"};
 }
 const allowedTools=new Set(["lookup_reviewed_manual","propose_note"]);
-function validPlan(plan){
-  return plan && typeof plan==="object" && Object.keys(plan).sort().join(",")==="arguments,tool" &&
-    allowedTools.has(plan.tool) && plan.arguments && typeof plan.arguments==="object" &&
-    Object.keys(plan.arguments).join(",")==="orderId" &&
-    typeof plan.arguments.orderId==="string" && /^WO-[0-9]{1,6}$/.test(plan.arguments.orderId);
+// The tool boundary accepts JSON-like plain own data properties only. Do not
+// invoke accessors or proxy traps, or keep references to untrusted input across
+// scope validation and execution. Production hosts must still decode serialized
+// messages, authenticate context, and never run arbitrary planner JavaScript.
+function ownDataFields(input,keys){
+  if(!input||typeof input!=="object"||types.isProxy(input))return null;
+  const prototype=Object.getPrototypeOf(input);
+  if(prototype!==Object.prototype&&prototype!==null)return null;
+  const descriptors=Object.getOwnPropertyDescriptors(input);
+  const actual=Reflect.ownKeys(descriptors);
+  if(actual.length!==keys.length||actual.some(k=>typeof k!=="string"||!keys.includes(k)))return null;
+  const output=Object.create(null);
+  for(const k of keys){
+    const d=descriptors[k];
+    if(!d.enumerable||!Object.hasOwn(d,"value"))return null;
+    output[k]=d.value;
+  }
+  return output;
+}
+function canonicalPlan(input){
+  try{
+    const plan=ownDataFields(input,["tool","arguments"]);
+    if(!plan||!allowedTools.has(plan.tool))return null;
+    const args=ownDataFields(plan.arguments,["orderId"]);
+    if(!args||typeof args.orderId!=="string"||!/^WO-[0-9]{1,6}$/.test(args.orderId))return null;
+    return Object.freeze({tool:plan.tool,arguments:Object.freeze({orderId:args.orderId})});
+  }catch{return null;}
 }
 const base=(status,reason,extra={})=>({status,reason,authorization:"not_authorized",writesPerformed:0,...extra});
 const ns="https://example.org/t2k/agent-maintenance/";
@@ -100,8 +123,9 @@ function makeAssociationProof(graph,result,row){
   return {report,target,premiseClaimIds:relations.map(c=>c.claimId).sort(),removedPremiseImpact:impact.lost.map(({s,p,o})=>({s,p,o})),exactReplay:true,changedGraphRejected:true};
 }
 // Tool/policy boundary. No caller can supply a query program or connector credentials.
-export function executePlan(plan,host){
-  if(!validPlan(plan))return base("denied","Unsupported or invalid tool plan");
+export function executePlan(untrustedPlan,host){
+  const plan=canonicalPlan(untrustedPlan);
+  if(!plan)return base("denied","Unsupported or invalid tool plan");
   if(!host||host.principal!=="operator-demo"||host.purpose!=="maintenance-document-lookup")return base("denied","Principal or purpose not authorized for this fixture");
   if(plan.arguments.orderId!=="WO-17")return base("abstain","Order is outside the authorized fixture; existence not asserted");
   if(plan.tool==="propose_note")return base("human_review","Only a proposal; a separately authenticated owner would have to authorize a future write. No writer exists.");
@@ -113,18 +137,37 @@ export function executePlan(plan,host){
   try { result=executeGraphFunction({compiled,graph:host.graph,arguments:plan.arguments,
     context:{graphKey,asOf:timestamp,expectedSnapshotHash:host.expectedSnapshotHash}}); }
   catch{return base("abstain","Core could not execute the authorized typed query");}
-  if(result.status!=="complete"||!Array.isArray(result.value)||result.value.length!==1)return base("abstain","Evidence incomplete or no unique reviewed reference",{result});
+  // Defense in depth: the public receipt never carries raw result rows,
+  // traces, exclusions, or considered evidence when abstaining.
+  if(Array.isArray(result.value)&&result.value.some(row=>row.orderId!==plan.arguments.orderId))return base("abstain","Result differs from authorized order scope");
+  if(result.status!=="complete"||!Array.isArray(result.value)||result.value.length!==1)return base("abstain","Evidence incomplete or no unique reviewed reference",{coreStatus:result.status==="complete"?"complete":"needs_review"});
   // Answer only the scoped document question; never issue operational instructions or dispatch.
   const [row]=result.value;
   let association;
   try{association=makeAssociationProof(host.graph,result,row);}
-  catch{return base("abstain","Association proof failed",{result});}
+  catch{return base("abstain","Association proof failed");}
   const claimed=new Set(result.supportingClaimIds);
+  // Even a successful Core result includes considered/excluded evidence. Only
+  // disclose supporting claims that match the one selected order/asset/manual.
+  const rowClaims=host.graph.claims.filter(c=>claimed.has(c.claimId));
+  const supportsRow=c=>c.status==="accepted"&&c.polarity==="positive"&&(
+    (c.subjectId===row.orderId&&c.predicateRef===refs.orderAsset&&c.objectId===row.assetId)||
+    (c.subjectId===row.assetId&&c.predicateRef===refs.assetManual&&c.objectId===row.manualId)||
+    (c.subjectId===row.manualId&&c.predicateRef===refs.manual+".approved"&&c.value===true)||
+    (c.subjectId===row.manualId&&c.predicateRef===refs.manual+".revision"&&c.value===row.revision));
+  const approved=rowClaims.some(c=>c.subjectId===row.manualId&&c.predicateRef===refs.manual+".approved"&&c.value===true);
+  const revision=rowClaims.some(c=>c.subjectId===row.manualId&&c.predicateRef===refs.manual+".revision"&&c.value===row.revision);
+  if(rowClaims.length!==claimed.size||!approved||!revision||!rowClaims.every(supportsRow))
+    return base("abstain","Result supporting evidence differs from selected record scope");
   const citations=result.evidence.filter(c=>claimed.has(c.claimId)).map(c=>({claimId:c.claimId,revision:c.revision,evidence:c.evidence}));
-  assert(citations.length&&citations.every(c=>c.evidence.length),"Supported claims must cite source locators");
+  if(citations.length!==claimed.size||!citations.every(c=>c.evidence.length))
+    return base("abstain","Selected result is missing source citations");
+  // Retain only public result metadata; the full Core trace, evidence, excluded
+  // rows and rejected claims stay within the trusted tool execution.
+  const resultSummary={status:result.status,authorization:result.authorization,binding:result.binding,resultHash:result.resultHash};
   return base("answered","Exactly one reviewed reference in this authorized synthetic view",{
     answer:{orderId:row.orderId,assetId:row.assetId,manualId:row.manualId,revision:row.revision},
-    citations,result,association,model:"deterministic mock planner (no LLM)"
+    citations,result:resultSummary,association,model:"deterministic mock planner (no LLM)"
   });
 }
 export function runAgent(question,host){return executePlan(planRequest(question),host);}

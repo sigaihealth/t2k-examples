@@ -12,29 +12,24 @@ import SHACLValidator from "rdf-validate-shacl";
 import {parseOntologyPackManifest,canonicalSourceMappingHash,executeSourceMapping} from "@t2kai/core";
 import {compileOntologyPackSet} from "@t2kai/core/compiler";
 import {deriveOwlLineage,verifyOwlLineage,compareOwlLineage,owlTriple} from "@t2kai/core/owl-lineage";
+import {checkNdbcSnapshot} from "../../scripts/ndbc-source.mjs";
+import {verifyFixtureInputs,assertSqlProjection,verifyMappedEvidence} from "./evidence-checks.mjs";
 
 const base=path.dirname(fileURLToPath(import.meta.url));
-const read=name=>readFileSync(path.join(base,name),"utf8");
+const readDisk=name=>readFileSync(path.join(base,name));
+const locked=JSON.parse(new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(readDisk("fixture-lock.json")));
+const snapshot=verifyFixtureInputs(locked,readDisk);
+const read=name=>{assert(snapshot.has(name),"Unpinned teaching artifact");return snapshot.get(name);};
 const fixture=JSON.parse(read("case-data.json"));
 const schema=read("schema.sql"), query=read("question.sql"), pack=JSON.parse(read("ontology-pack.json"));
 const h=x=>createHash("sha256").update(x).digest("hex");
-const locked=JSON.parse(read("fixture-lock.json"));
-for(const file of ["case-data.json","schema.sql","question.sql","ontology-pack.json","ontology.ttl","shapes.ttl","presence.rq"]) assert.equal(h(read(file)),locked.sha256[file],"Reviewed pattern input changed: "+file);
 const date="2026-12-24T04:30:00Z", params=[date,"46027","46041"];
 const ex="https://t2k.ai/examples/ndbc/",sosa="http://www.w3.org/ns/sosa/",qudt="http://qudt.org/schema/qudt/",prov="http://www.w3.org/ns/prov#",rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#",xsd="http://www.w3.org/2001/XMLSchema#";
 const unit="http://qudt.org/vocab/unit/DEG_C";
 const target={s:ex+"report46041",p:ex+"reportedTemperatureUnit",o:unit};
 const eq=(a,b)=>a.s===b.s&&a.p===b.p&&a.o===b.o;
 const rowKey=r=>r.station_id+"@"+r.reported_at;
-// Convert only the frozen explicitly supplied field. Verify header/row tokens.
-const frozen=fixture.rows.map(row=>{
- const headers=row.header.replace(/^#/,"").trim().split(/\s+/),units=row.unitHeader.replace(/^#/,"").trim().split(/\s+/),cols=row.rawLine.trim().split(/\s+/);
- const i=headers.indexOf("WTMP");assert(i>=0&&units[i]==="degC"&&cols[i]===row.rawWTMP);
- const timestamp=`${cols[0]}-${cols[1]}-${cols[2]}T${cols[3]}:${cols[4]}:00Z`;
- assert.equal(timestamp,row.utc);
- const temp=row.rawWTMP==="MM"?null:Number(row.rawWTMP);if(temp!==null)assert(Number.isFinite(temp));
- return {station_id:row.station,display_name:row.stationLabel,reported_at:row.utc,raw_wtmp:row.rawWTMP,temperature_c:temp,source_url:row.source,raw_row_sha256:h(row.header+"\n"+row.unitHeader+"\n"+row.rawLine)};
-});
+const frozen=checkNdbcSnapshot(fixture);
 const parsed=parseOntologyPackManifest(pack);assert(parsed,"Invalid pack");
 const compiled=compileOntologyPackSet({manifests:[pack],roots:[{ontologyId:parsed.ontologyId,version:parsed.ontologyVersion}],mode:"deployment"});
 assert.equal(compiled.status,"valid");
@@ -130,28 +125,41 @@ async function semantic(data){
 }
 export async function runRelational({postgresUrl}={}){
  const sql=postgresUrl?await readPostgres(postgresUrl):await readSqlite();
+ assertSqlProjection(sql,frozen,date);
  assert.equal(sql.rows.length,2);assert.deepEqual(sql.rows.map(r=>[r.station_id,r.temperature_c]),[["46027",null],["46041",11.8]]);
- const envelopes=sql.rows.map(toEnvelope),mapped=envelopes.map(e=>map(e));const afterMapped=sql.after.map(r=>map(toEnvelope(r)));
+ const envelopes=sql.rows.map(toEnvelope),mapped=envelopes.map(e=>map(e));
+ const afterEnvelopes=sql.after.map(toEnvelope),afterMapped=afterEnvelopes.map(e=>map(e));
+ mapped.forEach((m,i)=>verifyMappedEvidence(m,envelopes[i],mappingHash));
+ afterMapped.forEach((m,i)=>verifyMappedEvidence(m,afterEnvelopes[i],mappingHash));
  // Supply exact accepted idempotency receipt, not a bare key; replay is duplicate.
  const r=mapped[1].receipt;
  const duplicate=map(envelopes[1],{acceptedIdempotencyRecords:[{idempotencyKey:r.idempotencyKey,sourcePayloadHash:r.sourcePayloadHash,canonicalOutputHash:r.canonicalOutputHash}]});
  const drift=map({...envelopes[1],sourceSchemaVersion:"unreviewed-v2"});
+ const changedPayload=map({...envelopes[1],payload:{...envelopes[1].payload,temperature_c:999}},{
+   acceptedIdempotencyRecords:[{idempotencyKey:r.idempotencyKey,sourcePayloadHash:r.sourcePayloadHash,canonicalOutputHash:r.canonicalOutputHash}]});
  assert.equal(duplicate.receipt.status,"duplicate");assert.equal(drift.receipt.status,"quarantined");
+ assert.equal(changedPayload.receipt.status,"rejected","Changed payload cannot be an exact replay");
  const unknownFields=mapped[0].canonicalRecord.fields;assert(!unknownFields.some(f=>f.propertyRef==="temperature_c"));
  const before=await semantic(graph(mapped)),after=await semantic(graph(afterMapped));
  assert.equal(before.shapeGaps,1);assert.equal(before.shapeConformant,false);
  assert.equal(before.rows.find(x=>x.station==="46041")?.temperature,"11.8");
  assert.equal(before.rows.find(x=>x.station==="46027")?.temperature,undefined);
  assert.equal(after.rows.length,1);assert.equal(after.rows[0].temperature,undefined);
+ // Compare the complete returned selected RDF projection, including provenance.
+ const projected=rows=>rows.map(row=>({station:row.station_id,time:row.reported_at,source:row.source_url,
+   ...(row.temperature_c===null?{}:{temperature:String(row.temperature_c)})}));
+ assert.deepEqual(before.rows,projected(sql.rows),"RDF projection differs from SQL evidence");
+ assert.deepEqual(after.rows,projected(sql.after),"RDF counterexample projection differs from SQL evidence");
  const fact=before.lineage.facts.find(f=>eq(f,target));assert(fact&&!fact.asserted&&fact.derivations.length>0);
  const loss=compareOwlLineage(before.lineage,after.lineage).lost.find(f=>eq(f,target));assert(loss);
  assert(!verifyOwlLineage(after.source,before.lineage));
  const tampered=structuredClone(before.lineage);tampered.facts.find(f=>eq(f,target)).derivations[0].depth+=100;
  assert(!verifyOwlLineage(before.source,tampered));
+ verifyFixtureInputs(locked,readDisk);
  return {engine:sql.engine,authorization:"not_authorized",sourceFixtureSha256:h(read("case-data.json")),mappingHash,packCompilation:compiled.status,
   readOnlyQueryTransaction:sql.readOnlyTransaction,sqlRows:sql.rows,querySha256:h(query),
   mappingReceipts:mapped.map(m=>({sourceRecordKey:m.receipt.sourceRecordKey,status:m.receipt.status,receiptHash:m.receipt.receiptHash,sourcePayloadHash:m.receipt.sourcePayloadHash})),
-  duplicateStatus:duplicate.receipt.status,driftStatus:drift.receipt.status,
+  duplicateStatus:duplicate.receipt.status,driftStatus:drift.receipt.status,changedPayloadStatus:changedPayload.receipt.status,
   sparqlRows:before.rows,missingnessShapeGaps:before.shapeGaps,inferredConclusion:fact,
   counterexample:{scenario:"restrict query to station 46027 only; original SQL remains unchanged",sqlRows:sql.after,sparqlRows:after.rows,lostConclusion:loss,oldReceiptRejected:true},
   tamperRejected:true};

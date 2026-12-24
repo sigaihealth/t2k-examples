@@ -65,3 +65,30 @@ test("reviewed re-pin alone cannot hide divergence between selected factual fiel
     assert.throws(()=>checkSourceProjection(slug,q,new Map([[file,JSON.stringify(json)]])),/Source projection/);
   }
 });
+
+test("exact decimal projection rejects precision loss even after deliberate local re-pin",async()=>{
+  const {checkSourceProjection}=await import("./source-projection.mjs");
+  const {exactNumeric}=await import("./exact-numeric.mjs");
+  const {createHash}=await import("node:crypto");
+  const dir=new URL("../examples/utility/",import.meta.url);
+  const lock=JSON.parse(await fs.readFile(new URL("../snapshot-lock.json",import.meta.url),"utf8"));
+  const verified=await verifySnapshotInputs(lock.examples.utility,name=>fs.readFile(new URL(name,dir)));
+  const data=verified.get("data.ttl");
+  assert(checkSourceProjection("utility",new Parser().parse(data),verified).checks>0);
+  const changed=data.replace("151206.0","151206.000000000001");
+  assert.notEqual(changed,data);
+  // Same JS Number, different exact XSD decimal; not queried by the example's
+  // SPARQL, but part of the factual projection that must match.
+  assert.equal(Number("151206.0"),Number("151206.000000000001"));
+  const bytes=Buffer.from(changed);
+  const modifiedPins={...lock.examples.utility,"data.ttl":createHash("sha256").update(bytes).digest("hex")};
+  const repinned=await verifySnapshotInputs(modifiedPins,name=>name==="data.ttl"?bytes:fs.readFile(new URL(name,dir)));
+  assert.throws(()=>checkSourceProjection("utility",new Parser().parse(repinned.get("data.ttl")),repinned),/Source projection value differs/);
+  const xsd="http://www.w3.org/2001/XMLSchema#";
+  assert.equal(exactNumeric("+001.8000",xsd+"decimal"),exactNumeric("1.8",xsd+"decimal"));
+  assert.notEqual(exactNumeric("9007199254740992",xsd+"integer"),exactNumeric("9007199254740993",xsd+"integer"));
+  assert.throws(()=>exactNumeric("0x10",xsd+"integer"),/invalid integer/);
+  assert.throws(()=>exactNumeric("1e2",xsd+"decimal"),/invalid decimal/);
+  const invalid=Buffer.from([0xff]),invalidPins={...lock.examples.utility,"data.ttl":createHash("sha256").update(invalid).digest("hex")};
+  await assert.rejects(verifySnapshotInputs(invalidPins,name=>name==="data.ttl"?invalid:fs.readFile(new URL(name,dir))),/not valid UTF-8/);
+});

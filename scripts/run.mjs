@@ -37,7 +37,9 @@ export async function verifySnapshotInputs(pins,read) {
     assert(/^[a-f0-9]{64}$/.test(pins[name]),"Invalid snapshot hash");
     const bytes=await read(name);
     assert.equal(digest(bytes),pins[name],"Released snapshot input changed: "+name);
-    contents.set(name,bytes.toString("utf8"));
+    let text;try{text=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes);}
+    catch{throw new Error("Released snapshot input is not valid UTF-8: "+name);}
+    contents.set(name,text);
   }
   return contents;
 }
