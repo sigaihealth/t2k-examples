@@ -20,7 +20,7 @@ npm run example -- pharma --summary
 ```
 
 The shared runner validates local shapes and executes the declared SPARQL queries. The stable published Core
-`@t2kai/core@0.11.0` computes and replays bounded OWL lineage for the local
+`@t2kai/core@0.12.0` computes and replays bounded OWL lineage for the local
 ontology and exact RDF graph. No model, database or FDA login is required.
 
 Independently run the source projection, SHACL validation and SPARQL:
@@ -57,7 +57,7 @@ A product-master steward can ask **which selected package NDC has a
 source-supported assignment to which distinct listing and listed ingredient?**
 This is a narrow, review-only mapping candidate, not a product merge or
 certification. The shared runner exposes a separate `domainProofGate` for
-both snapshots. The gate uses the actual Core 0.11.0 lineage and independently
+both snapshots. The gate uses the actual Core lineage and independently
 verified direct proof query, not the diagnostic SPARQL count.
 
 | Selected package NDC | Recorded product NDC (baseline) | After deliberately removing one source premise |

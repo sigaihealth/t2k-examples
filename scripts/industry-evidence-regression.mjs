@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
+import {ENGINE} from "./core-release.mjs";
 import {EXAMPLES,runExample} from "./run.mjs";
 const U="unknown",R="review_candidate",N="scoped_recorded_nonmatch",P="pass-record-supplied",F="fail-record-supplied",B="linked_temperature_point",L="reported_listing_association",T="reviewed_fixture_total";
 const label=(status,value)=>({status,...(value===undefined?{}:{value})});
@@ -85,6 +86,6 @@ export async function runIndustryRegression(){
      for(const [id,outcome] of Object.entries(observed))cases.push({domain,state,id,...outcome,matched:true});
    }
  }
- return {format:"t2k.industry-evidence-regression.v1",engine:"@t2kai/core@0.11.0",scope:"Manually labeled deterministic offline example outcomes, not accuracy on representative data, generalization, source truth, LLM or performance comparison, or action authorization.",domains:EXAMPLES.length,tested:cases.length,matched:cases.filter(c=>c.matched).length,explicitUnknowns:cases.filter(c=>c.status===U).length,cases};
+ return {format:"t2k.industry-evidence-regression.v1",engine:ENGINE,scope:"Manually labeled deterministic offline example outcomes, not accuracy on representative data, generalization, source truth, LLM or performance comparison, or action authorization.",domains:EXAMPLES.length,tested:cases.length,matched:cases.filter(c=>c.matched).length,explicitUnknowns:cases.filter(c=>c.status===U).length,cases};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(await runIndustryRegression(),null,2));

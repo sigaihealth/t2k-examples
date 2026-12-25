@@ -12,6 +12,7 @@ import {
   deriveOwlLineage, verifyOwlLineage, compareOwlLineage, owlTriple
 } from "@t2kai/core/owl-lineage";
 import { compileOwlProofs, verifyOwlProofs } from "@t2kai/core/owl-proofs";
+import {CORE_BUILD_FILES,CORE_BUILD_HASH,CORE_VERSION,ENGINE} from "./core-release.mjs";
 import {checkSourceProjection} from "./source-projection.mjs";
 import {pharmaProofGate} from "./pharma-proof-gate.mjs";
 import {exactNumeric} from "./exact-numeric.mjs";
@@ -51,9 +52,9 @@ async function coreIdentity() {
   const require=createRequire(import.meta.url);
   const pkgPath=require.resolve("@t2kai/core/package.json");
   const meta=JSON.parse(await fs.readFile(pkgPath,"utf8"));
-  assert.equal(meta.version,"0.11.0","Unexpected installed Core version");
+  assert.equal(meta.version,CORE_VERSION,"Unexpected installed Core version");
   const build=meta.t2kReasoningBuild;
-  assert.equal(build?.buildHash,"e06c9d1d787f20637b7096940b4636f819a273d6eba7fdc7d8541f3dbbed5a59","Unexpected installed Core build");
+  assert.equal(build?.buildHash,CORE_BUILD_HASH,"Unexpected installed Core build");
   assert.equal(build.format,"t2k.reasoning-build.v1");
   const canonical=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==="object"&&!Array.isArray(item)
     ?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item);
@@ -68,10 +69,10 @@ async function coreIdentity() {
     }
   }
   await visit(path.join(packageRoot,"dist"));
-  assert.equal(Object.keys(actual).length,32,"Unexpected Core build inventory");
+  assert.equal(Object.keys(actual).length,CORE_BUILD_FILES,"Unexpected Core build inventory");
   assert.equal(canonical(actual),canonical(build.files),"Installed Core executable bytes differ from inventory");
   assert.equal(digest(canonical({files:actual,exports:meta.exports,dependencies:meta.dependencies??{}})),build.buildHash,"Installed Core build manifest mismatch");
-  return {engine:"@t2kai/core@"+meta.version,buildHash:build.buildHash};
+  return {engine:ENGINE,buildHash:build.buildHash};
 }
 function storeFor(quads) {
   const nq=new Writer({format:"N-Quads"}).quadsToString(quads);

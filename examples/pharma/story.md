@@ -62,7 +62,7 @@ Pistoia Alliance's public **IDMP-O 1.5.0** is verified at its actual source repo
 
 Only identifiers linked; no ontology axioms copied or imported; not a complete or certified IDMP mapping. Pistoia Alliance states pharmaceutical companies deploy IDMP-O for product master data, regulatory workflows and data quality. This is evidence of industry adoption of the **ontology**, not adoption of T2K or involvement of any company named in the data. Public source and attribution: [Pistoia Alliance project](https://pistoiaalliance.org/project/idmp-o/).
 
-**Visible status:** Selected historical public listing fields, reproducible local SHACL/SPARQL and published Core 0.10.0 proof-gated associations over the local projection, with a fictional counterfactual evidence-gap test. The wider ERP/RIM architecture remains proposed; no live connector, source authenticity, clinical decision, production writeback or compliance certification claim.
+**Visible status:** Selected historical public listing fields, reproducible local SHACL/SPARQL and published Core proof-gated associations over the local projection, with a fictional counterfactual evidence-gap test. The wider ERP/RIM architecture remains proposed; no live connector, source authenticity, clinical decision, production writeback or compliance certification claim.
 
 **CTA:** Bring a product-master export and a regulatory identifier crosswalk to a sandbox reconciliation workshop.
 
