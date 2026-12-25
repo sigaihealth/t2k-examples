@@ -5,6 +5,7 @@ import {DataFactory as f} from "n3";
 import {deriveOwlLineage,verifyOwlLineage} from "@t2kai/core/owl-lineage";
 import {parseScoped} from "./query-bindings.mjs";
 import {pharmaProofGate} from "./pharma-proof-gate.mjs";
+import {ENGINE} from "./core-release.mjs";
 import {runExample} from "./run.mjs";
 import {summarizeIndustry} from "./cli.mjs";
 
@@ -31,7 +32,7 @@ function abstained(gate,p,reason){
 }
 test("four exact selected package reports require actual Core direct property-chain proof; removing one link is unknown", async()=>{
   const report=await runExample("pharma");
-  assert.equal(report.engine,"@t2kai/core@0.11.0");
+  assert.equal(report.engine,ENGINE);
   const {baseline,afterRemovingEvidence:after}=report.domainProofGate;
   assert.equal(baseline.rows.length,4);assert.equal(after.rows.length,4);
   assert.deepEqual(baseline.rows.map(r=>[r.packageNdc,r.listing.productNdc,r.status]),[

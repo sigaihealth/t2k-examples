@@ -4,7 +4,7 @@
 
 [Industry stories](https://t2k.ai/industries/) · [Developer documentation](https://t2k.ai/developers/) · [T2K Core](https://github.com/sigaihealth/t2k-core) · [npm](https://www.npmjs.com/package/@t2kai/core)
 
-Each example uses the published **`@t2kai/core@0.11.0`** package, not a mocked implementation or an unreleased branch. Inspect the attributed public evidence, original domain RDF projection, OWL teaching axiom, SHACL shapes, SPARQL query, expected answers, and Core's actual evidence lineage. Some source facts are observed public records or published standards examples; some operational fixtures are deliberately fictional. The distinction is part of the example, not an inferred deployment or customer claim.
+Each example uses the published **`@t2kai/core@0.12.0`** package, not a mocked implementation or an unreleased branch. Inspect the attributed public evidence, original domain RDF projection, OWL teaching axiom, SHACL shapes, SPARQL query, expected answers, and Core's actual evidence lineage. Some source facts are observed public records or published standards examples; some operational fixtures are deliberately fictional. The distinction is part of the example, not an inferred deployment or customer claim.
 
 ## Core-backed review outcomes across nine industries
 
@@ -31,9 +31,9 @@ It checks **62 deliberately selected outcomes across nine examples**, including 
 
 All return review-only results with `authorization: "not_authorized"`. Local RDF, deterministic Core proofs and independent direct witnesses are not external source authentication or completeness guarantees. Public source snapshots and teaching data remain independently identified.
 
-## Start here: your first Core 0.11.0 answer
+## Start here: your first Core 0.12.0 answer
 
-Use **Node 22 or 24 LTS** and npm. The industry and architecture examples use the published Core 0.11.0. Node 20 remains a historical compatibility test lane only; its [official support ended April 30, 2026](https://github.com/nodejs/Release/blob/main/schedule.json). No database server, AI API key, cloud account, or production connector.
+Use **Node 22 or 24 LTS** and npm. The industry and architecture examples use the published Core 0.12.0. Node 20 remains a historical compatibility test lane only; its [official support ended April 30, 2026](https://github.com/nodejs/Release/blob/main/schedule.json). No database server, AI API key, cloud account, or production connector.
 
 ```bash
 git clone https://github.com/sigaihealth/t2k-examples.git
@@ -47,7 +47,7 @@ The first run should include these lines (excerpt from the actual local output):
 
 ```text
 Run status: PASSED reviewed fixture assertions, not a business decision.
-Engine: @t2kai/core@0.11.0 | authorization: not_authorized
+Engine: @t2kai/core@0.12.0 | authorization: not_authorized
 SHACL baseline: NONCONFORMANT (review gaps); 1 violation(s)
   assembly=https://t2k.ai/examples/automotive/ASSEMBLY-300 | lot=UNKNOWN (unbound)
 SHACL counterexample: NONCONFORMANT (review gaps); 2 violation(s)
@@ -72,7 +72,7 @@ Expected: `Status: abstain`, `Core status: needs_review`, zero writes, no answer
 
 ### What the runner checks
 
-The runner checks the installed Core package version and its executable/contract inventory against the pinned 0.11.0 release build, then compares the shipped local source, fixture, ontology, shapes, manifest and query bytes against `snapshot-lock.json`. It emits a JSON result with those local source-integrity checks, SPARQL rows, SHACL validation findings, the inferred conclusion and its premises/schema, and what changes when one asserted statement is removed. The test command runs all nine. After dependency installation, all examples run locally without network requests. Shape nonconformance is expected in several fixtures: an intentional evidence gap is not a test failure when it matches the declared expectation. Graph-local blank-node labels are normalized by occurrence for the exact artifact bytes to keep repeat runs deterministic; this is not canonicalization of arbitrary isomorphic RDF graphs. The read-only verification workflow pins action commits, disables persisted checkout credentials, uses a locked install without package scripts and records actual Node/npm versions. It runs an npm advisory audit on the supported Node 24 lane. The SELECT rows are diagnostic observations over the asserted graph, not a conformance certificate or an authorized business answer. A result can remain visible alongside a local shape failure, but do not interpret unsupported, unbound or missing paths as negative facts. The report separately identifies the actual Core-derived conclusion and its removed premise. Automotive additionally consumes the verified Core property-chain conclusions as a scoped assembly review gate: a unique proved lot and local per-assembly shape check yield a review candidate or scoped recorded nonmatch; missing/conflicting evidence yields unknown. This is not a safety clearance. A premise removal changes the gate as well as the independent diagnostic SELECT.
+The runner checks the installed Core package version and its executable/contract inventory against the release pinned in [scripts/core-release.mjs](scripts/core-release.mjs), then compares the shipped local source, fixture, ontology, shapes, manifest and query bytes against `snapshot-lock.json`. It emits a JSON result with those local source-integrity checks, SPARQL rows, SHACL validation findings, the inferred conclusion and its premises/schema, and what changes when one asserted statement is removed. The test command runs all nine. After dependency installation, all examples run locally without network requests. Shape nonconformance is expected in several fixtures: an intentional evidence gap is not a test failure when it matches the declared expectation. Graph-local blank-node labels are normalized by occurrence for the exact artifact bytes to keep repeat runs deterministic; this is not canonicalization of arbitrary isomorphic RDF graphs. The read-only verification workflow pins action commits, disables persisted checkout credentials, uses a locked install without package scripts and records actual Node/npm versions. It runs an npm advisory audit on the supported Node 24 lane. The SELECT rows are diagnostic observations over the asserted graph, not a conformance certificate or an authorized business answer. A result can remain visible alongside a local shape failure, but do not interpret unsupported, unbound or missing paths as negative facts. The report separately identifies the actual Core-derived conclusion and its removed premise. Automotive additionally consumes the verified Core property-chain conclusions as a scoped assembly review gate: a unique proved lot and local per-assembly shape check yield a review candidate or scoped recorded nonmatch; missing/conflicting evidence yields unknown. This is not a safety clearance. A premise removal changes the gate as well as the independent diagnostic SELECT.
 
 For the five record-derived examples (pharma, finance, payer, utility and ocean), the runner also independently compares selected local source JSON identity, values, scope and provenance fields to asserted RDF. For the four contextual/upstream examples, it verifies the released input bytes but does not pretend the external motivational data is joined to the model. These checks do not authenticate the original source, discover missing external records or guarantee completeness. The snapshot lock is a reviewable local fixture pin, not a signature or external attestation.
 
@@ -179,22 +179,24 @@ implied by this example.
 
 For SQL-first adaptation, see [the relational checklist](patterns/relational-first/README.md#adapt-the-sql-first-pattern) and the separate reviewed `fixture-lock.json` procedure. For agents, start with [the finite tool contract](patterns/governed-ai-agent/) and preserve the host-owned scope/identity/policy gate. No generic automatic ontology ingestion or production authorization is promised.
 
-## Package and tutorial versions
+## Versions
 
-This checkout uses Core 0.11.0. The earlier Core 0.10.0 release and its downloadable replay bundle are preserved at the [original example commit](https://github.com/sigaihealth/t2k-examples/tree/4366448a344e5fbf9c15a4ac5f1330e0734a04c7); use that exact commit or bundle for its original replay, not a mixed-version checkout. The Core upgrade changes the engine identity and verified build inventory; both labeled benchmark reports retain every prior result, including unknowns. Existing source/fixture/ontology/query/expected-result bytes and snapshot pins are unchanged.
+Everything here uses Core 0.12.0: the nine examples, both patterns and every test. [scripts/core-release.mjs](scripts/core-release.mjs) is the one place that sets the version, and a test fails while any code or text names another one.
 
-| Choose this | Tested release and boundary |
+| Package | Release | Do you need it here? |
+|---|---|---|
+| [`@t2kai/core`](https://www.npmjs.com/package/@t2kai/core/v/0.12.0) | 0.12.0 | Yes. `npm ci` installs it. Graph functions and inference are bounded and experimental. |
+| [`@t2kai/mcp`](https://www.npmjs.com/package/@t2kai/mcp/v/0.7.0) | 0.7.0, pins Core 0.12.0 | No. Local tools for an MCP host, read-only by default. |
+| [`create-t2k`](https://www.npmjs.com/package/create-t2k/v/0.8.0) | 0.8.0, pins Core 0.12.0 | No. Creates a decision-loop project: `npx create-t2k@0.8.0 my-loop`, then `cd my-loop && npm start`. Its optional stored lifecycle needs Docker. |
+
+All results are the same as with the two previous releases, every unknown included. Only the engine name and its build hash changed. The examples as they were with those releases:
+
+| Release | Commit |
 |---|---|
-| This repository, local OWL proof and typed graph functions | Published `@t2kai/core@0.11.0`; bounded/experimental graph and inference surfaces. |
-| Separate local MCP adapter | Published [`@t2kai/mcp@0.5.0`](https://www.npmjs.com/package/@t2kai/mcp/v/0.5.0), pins Core **0.8.0**. Default tools read/propose; not a transport for the 0.11.0 proof example without independently tested adaptation. |
-| Separate decision lifecycle scaffold | Published [`create-t2k@0.6.0`](https://www.npmjs.com/package/create-t2k/v/0.6.0), generated project pins Core **0.8.0**. `npx create-t2k@0.6.0 my-loop`, then `cd my-loop && npm start`. Optional persisted lifecycle needs Docker/local scratch DB. |
-| Historical tutorials | Crew browser demo Core 0.7.0; older decision-loop tutorial scaffold 0.5.0 and MCP 0.4.0/Core 0.5.0. Follow their tested pins, not a mixed upgrade. |
+| 0.11.0 | [129c540](https://github.com/sigaihealth/t2k-examples/tree/129c5409932a1bbc35769a803568af21ec03a3b4) |
+| 0.10.0 | [4366448](https://github.com/sigaihealth/t2k-examples/tree/4366448a344e5fbf9c15a4ac5f1330e0734a04c7) |
 
-No separate MCP or scaffold package is required to run these examples. Do not
-upgrade a pinned runtime without revalidating its executable inventory, proofs and
-receipts. Read [DATA-SOURCES.md](DATA-SOURCES.md) before copying fixtures and the
-Core [release documentation](https://github.com/sigaihealth/t2k-core/blob/core-v0.11.0/docs/releases/0.11.0.md)
-for the bounded profile and limitations.
+Do not change the pin without repeating that comparison. Read [DATA-SOURCES.md](DATA-SOURCES.md) before copying fixtures. The [release notes](https://github.com/sigaihealth/t2k-core/blob/core-v0.12.0/docs/releases/0.12.0.md) and the [list of supported OWL rules](https://github.com/sigaihealth/t2k-core/blob/core-v0.12.0/docs/releases/0.10.0.md#scope) state what Core can and cannot do.
 
 ## Licensing and contributions
 

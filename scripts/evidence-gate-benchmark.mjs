@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
+import {ENGINE} from "./core-release.mjs";
 import {runExample} from "./run.mjs";
 
 const expected={
@@ -35,7 +36,7 @@ export async function runEvidenceBenchmark(){
       for(const [id,status] of Object.entries(observed))cases.push({domain,snapshot,id,status,expected:expected[domain][snapshot][id],matched:true});
     }
   }
-  return {format:"t2k.evidence-gate-benchmark.v1",scope:"14 deliberately selected offline fixture outcomes across automotive and historical FHIR informative examples; no generalization, source truth, authorization, NLP, latency or model comparison claims.",engine:"@t2kai/core@0.11.0",
+  return {format:"t2k.evidence-gate-benchmark.v1",scope:"14 deliberately selected offline fixture outcomes across automotive and historical FHIR informative examples; no generalization, source truth, authorization, NLP, latency or model comparison claims.",engine:ENGINE,
     tested:cases.length,matched:cases.filter(c=>c.matched).length,explicitUnknowns:cases.filter(c=>c.status==="unknown").length,cases};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

@@ -1,6 +1,6 @@
 # Payer benefits: a reported allowance is not a remaining balance
 
-This read-only example uses the **published `@t2kai/core@0.11.0` package**
+This read-only example uses the **published `@t2kai/core@0.12.0` package**
 for OWL/RDF lineage derivation, proof verification and comparison; N3 parses
 local Turtle, rdf-validate-shacl checks original local shapes, and Oxigraph
 executes fixed SPARQL. It is an original local teaching mapping of *two
