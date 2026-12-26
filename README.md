@@ -4,7 +4,7 @@
 
 [Industry stories](https://t2k.ai/industries/) · [Developer documentation](https://t2k.ai/developers/) · [T2K Core](https://github.com/sigaihealth/t2k-core) · [npm](https://www.npmjs.com/package/@t2kai/core)
 
-Each example uses the published **`@t2kai/core@0.12.0`** package, not a mocked implementation or an unreleased branch. Inspect the attributed public evidence, original domain RDF projection, OWL teaching axiom, SHACL shapes, SPARQL query, expected answers, and Core's actual evidence lineage. Some source facts are observed public records or published standards examples; some operational fixtures are deliberately fictional. The distinction is part of the example, not an inferred deployment or customer claim.
+Each example uses the published **`@t2kai/core@0.12.1`** package, not a mocked implementation or an unreleased branch. Inspect the attributed public evidence, original domain RDF projection, OWL teaching axiom, SHACL shapes, SPARQL query, expected answers, and Core's actual evidence lineage. Some source facts are observed public records or published standards examples; some operational fixtures are deliberately fictional. The distinction is part of the example, not an inferred deployment or customer claim.
 
 ## Core-backed review outcomes across nine industries
 
@@ -31,9 +31,9 @@ It checks **62 deliberately selected outcomes across nine examples**, including 
 
 All return review-only results with `authorization: "not_authorized"`. Local RDF, deterministic Core proofs and independent direct witnesses are not external source authentication or completeness guarantees. Public source snapshots and teaching data remain independently identified.
 
-## Start here: your first Core 0.12.0 answer
+## Start here: your first Core 0.12.1 answer
 
-Use **Node 22 or 24 LTS** and npm. The industry and architecture examples use the published Core 0.12.0. Node 20 remains a historical compatibility test lane only; its [official support ended April 30, 2026](https://github.com/nodejs/Release/blob/main/schedule.json). No database server, AI API key, cloud account, or production connector.
+Use **Node 22 or 24 LTS** and npm. The industry and architecture examples use the published Core 0.12.1. Node 20 remains a historical compatibility test lane only; its [official support ended April 30, 2026](https://github.com/nodejs/Release/blob/main/schedule.json). No database server, AI API key, cloud account, or production connector.
 
 ```bash
 git clone https://github.com/sigaihealth/t2k-examples.git
@@ -47,7 +47,7 @@ The first run should include these lines (excerpt from the actual local output):
 
 ```text
 Run status: PASSED reviewed fixture assertions, not a business decision.
-Engine: @t2kai/core@0.12.0 | authorization: not_authorized
+Engine: @t2kai/core@0.12.1 | authorization: not_authorized
 SHACL baseline: NONCONFORMANT (review gaps); 1 violation(s)
   assembly=https://t2k.ai/examples/automotive/ASSEMBLY-300 | lot=UNKNOWN (unbound)
 SHACL counterexample: NONCONFORMANT (review gaps); 2 violation(s)
@@ -181,22 +181,23 @@ For SQL-first adaptation, see [the relational checklist](patterns/relational-fir
 
 ## Versions
 
-Everything here uses Core 0.12.0: the nine examples, both patterns and every test. [scripts/core-release.mjs](scripts/core-release.mjs) is the one place that sets the version, and a test fails while any code or text names another one.
+Everything here uses Core 0.12.1: the nine examples, both patterns and every test. [scripts/core-release.mjs](scripts/core-release.mjs) is the one place that sets the version, and a test fails while any code or text names another one.
 
 | Package | Release | Do you need it here? |
 |---|---|---|
-| [`@t2kai/core`](https://www.npmjs.com/package/@t2kai/core/v/0.12.0) | 0.12.0 | Yes. `npm ci` installs it. Graph functions and inference are bounded and experimental. |
-| [`@t2kai/mcp`](https://www.npmjs.com/package/@t2kai/mcp/v/0.7.0) | 0.7.0, pins Core 0.12.0 | No. Local tools for an MCP host, read-only by default. |
-| [`create-t2k`](https://www.npmjs.com/package/create-t2k/v/0.8.0) | 0.8.0, pins Core 0.12.0 | No. Creates a decision-loop project: `npx create-t2k@0.8.0 my-loop`, then `cd my-loop && npm start`. Its optional stored lifecycle needs Docker. |
+| [`@t2kai/core`](https://www.npmjs.com/package/@t2kai/core/v/0.12.1) | 0.12.1 | Yes. `npm ci` installs it. Graph functions and inference are bounded and experimental. |
+| [`@t2kai/mcp`](https://www.npmjs.com/package/@t2kai/mcp/v/0.7.1) | 0.7.1, pins Core 0.12.1 | No. Local tools for an MCP host, read-only by default. |
+| [`create-t2k`](https://www.npmjs.com/package/create-t2k/v/0.8.1) | 0.8.1, pins Core 0.12.1 | No. Creates a decision-loop project: `npx create-t2k@0.8.1 my-loop`, then `cd my-loop && npm start`. Its optional stored lifecycle needs Docker. |
 
-All results are the same as with the two previous releases, every unknown included. Only the engine name and its build hash changed. The examples as they were with those releases:
+The nine industry fixtures keep the same 62 expected outcomes, including 31 unknowns. The table links to earlier source snapshots for replay.
 
 | Release | Commit |
 |---|---|
+| 0.12.0 | [ac060b8](https://github.com/sigaihealth/t2k-examples/tree/ac060b8b336149dcfe526fc028e6c8c65b22ec07) |
 | 0.11.0 | [129c540](https://github.com/sigaihealth/t2k-examples/tree/129c5409932a1bbc35769a803568af21ec03a3b4) |
 | 0.10.0 | [4366448](https://github.com/sigaihealth/t2k-examples/tree/4366448a344e5fbf9c15a4ac5f1330e0734a04c7) |
 
-Do not change the pin without repeating that comparison. Read [DATA-SOURCES.md](DATA-SOURCES.md) before copying fixtures. The [release notes](https://github.com/sigaihealth/t2k-core/blob/core-v0.12.0/docs/releases/0.12.0.md) and the [list of supported OWL rules](https://github.com/sigaihealth/t2k-core/blob/core-v0.12.0/docs/releases/0.10.0.md#scope) state what Core can and cannot do.
+Do not change the pin without repeating that comparison. Read [DATA-SOURCES.md](DATA-SOURCES.md) before copying fixtures. The [release notes](https://github.com/sigaihealth/t2k-core/blob/core-v0.12.1/docs/releases/0.12.1.md) and the [list of supported OWL rules](https://github.com/sigaihealth/t2k-core/blob/core-v0.12.1/docs/releases/0.10.0.md#scope) state what Core can and cannot do.
 
 ## Licensing and contributions
 

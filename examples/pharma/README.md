@@ -20,7 +20,7 @@ npm run example -- pharma --summary
 ```
 
 The shared runner validates local shapes and executes the declared SPARQL queries. The stable published Core
-`@t2kai/core@0.12.0` computes and replays bounded OWL lineage for the local
+`@t2kai/core@0.12.1` computes and replays bounded OWL lineage for the local
 ontology and exact RDF graph. No model, database or FDA login is required.
 
 Independently run the source projection, SHACL validation and SPARQL:
