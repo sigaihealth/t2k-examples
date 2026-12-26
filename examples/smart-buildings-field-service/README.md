@@ -8,7 +8,7 @@ From the repository root, after `npm ci`:
 npm run example -- smart-buildings-field-service
 ```
 
-Shared runner uses the published `@t2kai/core@0.12.0` lineage API, local RDF parser, SHACL and SPARQL. It must report:
+Shared runner uses the published `@t2kai/core@0.12.1` lineage API, local RDF parser, SHACL and SPARQL. It must report:
 
 - SHACL **not conformant** because our narrow local point-evidence shape expects one explicit air-temperature sensor at each VAV, and RVAV2 has none in the reference graph. This is not full upstream validation.
 - `question.rq`: four room rows. Room1/Room2 share RVAV1's linked sensor, not two independent room measurements. Room3/Room4 have an unbound temperature point, not a negative assertion.
